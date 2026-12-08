@@ -2969,19 +2969,19 @@ function renderDfcCsvTable() {
       { label: "完整作答全部題目", value: fullAnsweredUsers, color: "#10b981" },
       { label: "部分題目作答", value: partialAnsweredUsers, color: "#f59e0b" },
       ...(noneAnsweredUsers > 0 ? [{ label: "未填答", value: noneAnsweredUsers, color: "#94a3b8" }] : []),
-    ], { title: "🥧 問卷作答完整度圓餅圖", unit: "人" });
+    ], { title: "問卷作答完整度圓餅圖", unit: "人" });
 
     const watchPieHtml = buildSvgPieChart([
       { label: "完整觀看 (≥90%)", value: watchHigh, color: "#0284c7" },
       { label: "大部分觀看 (50~89%)", value: watchMid, color: "#38bdf8" },
       { label: "部分觀看 (<50%)", value: watchLow, color: "#f97316" },
-    ], { title: "🥧 影片觀看完成度圓餅圖", unit: "人" });
+    ], { title: "影片觀看完成度圓餅圖", unit: "人" });
 
     const devicePieHtml = buildSvgPieChart([
       { label: "電腦 / 桌機", value: desktopCount, color: "#6366f1" },
       { label: "手機行動端", value: mobileCount, color: "#ec4899" },
       { label: "平板裝置", value: tabletCount, color: "#14b8a6" },
-    ], { title: "🥧 填答者裝置佔比圓餅圖", unit: "人" });
+    ], { title: "填答者裝置佔比圓餅圖", unit: "人" });
 
     overallPieBar.innerHTML = completionPieHtml + watchPieHtml + devicePieHtml;
   }
@@ -2993,8 +2993,8 @@ function renderDfcCsvTable() {
     const allBtn = document.createElement("button");
     allBtn.type = "button";
     allBtn.className = "chip-btn" + (dfcSelectedQuestionFilter === "all" ? " active" : "");
-    allBtn.style.cssText = dfcSelectedQuestionFilter === "all" ? "background:#0f172a;color:#fff;border-color:#0f172a" : "";
-    allBtn.textContent = `🥧 全部題目圓餅圖總覽 (${cps.length})`;
+    allBtn.style.cssText = dfcSelectedQuestionFilter === "all" ? "background:var(--blue);color:#fff;border-color:var(--blue)" : "";
+    allBtn.textContent = `全部題目圓餅圖總覽 (${cps.length})`;
     allBtn.onclick = () => {
       dfcSelectedQuestionFilter = "all";
       renderDfcCsvTable();
@@ -3466,8 +3466,8 @@ function renderDfcCsvTable() {
   // 4. 渲染回傳結果主資料表 (dfcCsvTable)
   const isRemote = currentCsvData?.source === "google_remote";
   $("csvSourceHint").textContent = isRemote
-    ? `🟢 目前顯示：從 Google 試算表即時拉取之遠端 CSV 結果（共 ${currentCsvData.rows.length} 筆）`
-    : `🔵 目前顯示：本站精細化收集與匯入之完整互動紀錄（共 ${formResps.length} 筆）`;
+    ? `目前顯示：從 Google 試算表即時拉取之遠端 CSV 結果（共 ${currentCsvData.rows.length} 筆）`
+    : `目前顯示：本站精細化收集與匯入之完整互動紀錄（共 ${formResps.length} 筆）`;
 
   const thead = $("dfcCsvThead");
   const tbody = $("dfcCsvTbody");
@@ -3563,7 +3563,7 @@ function renderDfcCsvTable() {
       html += `<td style="font-size:12.5px">${esc(text || "—")}</td>`;
     }
 
-    html += `<td style="white-space:nowrap"><button type="button" class="btn ghost sm view-resp-btn">👁️ 詳情</button></td>`;
+    html += `<td style="white-space:nowrap"><button type="button" class="btn ghost sm view-resp-btn">詳情</button></td>`;
     if (isSuper()) {
       html += `<td style="white-space:nowrap"><button type="button" class="btn danger sm del-resp-btn" data-id="${esc(r.id)}">刪除</button></td>`;
     }
@@ -3880,7 +3880,7 @@ function drawStudioCanvas(t) {
   ctx.fillStyle = "#fff";
   ctx.font = "700 22px system-ui, sans-serif";
   ctx.textAlign = "center";
-  ctx.fillText("🎬 DFC 互動影片工作室預覽", w / 2, h / 2 - 10);
+  ctx.fillText("DFC 互動影片工作室預覽", w / 2, h / 2 - 10);
 
   ctx.fillStyle = "#38bdf8";
   ctx.font = "600 15px monospace";
@@ -3947,15 +3947,14 @@ function renderCheckpointEditors() {
   if (!editingFormObj.checkpoints || editingFormObj.checkpoints.length === 0) {
     wrap.innerHTML = `
       <div style="text-align:center;padding:48px 20px;background:var(--card);border:2px dashed var(--line);border-radius:12px;margin:12px 0;color:var(--ink-secondary)">
-        <div style="font-size:36px;margin-bottom:12px">📝</div>
         <div style="font-weight:700;font-size:16px;color:var(--ink);margin-bottom:6px">目前尚未建立任何題目</div>
         <div style="font-size:13px;color:var(--muted);max-width:460px;margin:0 auto 18px;line-height:1.6">
-          預設示範內容已刪除。您可以點擊「➕ 新增時間點題目」逐題建立，或使用「📥 匯入題目 (CSV / Excel)」一次快速批次匯入！
+          預設示範內容已刪除。您可以點擊「新增時間點題目」逐題建立，或使用「批次匯入 (CSV)」一次快速匯入。
         </div>
         <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-          <button type="button" class="btn sm" id="emptyAddCpBtn">➕ 新增第一道題目</button>
-          <button type="button" class="btn ghost sm" id="emptyImportCsvBtn">📥 匯入題目 (CSV / Excel)</button>
-          <button type="button" class="btn ghost sm" id="emptyDownloadTplBtn">📤 下載題目範本 (CSV)</button>
+          <button type="button" class="btn sm" id="emptyAddCpBtn">新增第一道題目</button>
+          <button type="button" class="btn ghost sm" id="emptyImportCsvBtn">匯入題目 (CSV / Excel)</button>
+          <button type="button" class="btn ghost sm" id="emptyDownloadTplBtn">下載題目範本 (CSV)</button>
         </div>
       </div>
     `;

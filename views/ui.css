@@ -9269,6 +9269,15 @@ html[data-device-ui="mobile"] .canvas-zoom-hint {
   margin-right: 6px;
   vertical-align: middle;
 }
+.studio-video-card .btn.ghost {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #f8fafc !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+.studio-video-card .btn.ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.36) !important;
+}
 .ig-status-ok {
   background: rgba(36, 138, 61, 0.12) !important;
   color: #1d7a32 !important;
