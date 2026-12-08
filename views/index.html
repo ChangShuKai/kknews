@@ -1286,7 +1286,7 @@
         isVerifyingTurnstile = false;
         if (fb) {
           fb.style.color = "var(--red)";
-          fb.innerHTML = '⚠️ 驗證服務連線異常。<button type="button" class="btn ghost sm" id="tsRetryBtn" style="margin-left:8px;padding:2px 8px;font-size:12px">點此重試</button>';
+          fb.innerHTML = '驗證服務連線異常。<button type="button" class="btn ghost sm" id="tsRetryBtn" style="margin-left:8px;padding:2px 8px;font-size:12px">點此重試</button>';
           const btn = $("tsRetryBtn");
           if (btn) btn.onclick = () => {
             if (window.turnstile && turnstileWidgetId != null) {
@@ -1307,7 +1307,7 @@
       const fb = $("turnstileStatus");
       if (fb) {
         fb.style.color = "var(--red)";
-        fb.innerHTML = '⚠️ 人機安全驗證載入失敗或受網路阻擋。<button type="button" class="btn ghost sm" id="tsReloadBtn" style="margin-left:8px;padding:2px 8px;font-size:12px">點此重試</button>';
+        fb.innerHTML = '人機安全驗證載入失敗或受網路阻擋。<button type="button" class="btn ghost sm" id="tsReloadBtn" style="margin-left:8px;padding:2px 8px;font-size:12px">點此重試</button>';
         const btn = $("tsReloadBtn");
         if (btn) btn.onclick = () => {
           if (window.turnstile && turnstileWidgetId != null) {
@@ -5679,7 +5679,7 @@
       if ($("diagErrCount")) $("diagErrCount").textContent = String(errCount);
       if ($("diagNaCount")) $("diagNaCount").textContent = String(naCount);
       if ($("hubDiagBadge")) {
-        $("hubDiagBadge").textContent = errCount > 0 ? `⚠️ ${errCount} 項異常` : `✅ ${okCount} 項通過`;
+        $("hubDiagBadge").textContent = errCount > 0 ? `${errCount} 項異常` : `${okCount} 項通過`;
       }
 
       const q = currentDiagSearch.trim().toLowerCase();
@@ -5707,7 +5707,7 @@
       }
 
       if (!categories.length) {
-        container.innerHTML = `<div class="admin-empty-state" style="padding:40px 20px;text-align:center"><div style="font-size:28px;margin-bottom:8px">🔍</div><div style="font-weight:700;color:var(--ink)">沒有符合篩選條件的檢測項目</div><div style="font-size:13px;color:var(--ink-secondary);margin-top:4px">請切換上方狀態標籤或清除搜尋關鍵字</div></div>`;
+        container.innerHTML = `<div class="admin-empty-state" style="padding:40px 20px;text-align:center"><div style="font-weight:700;color:var(--ink)">沒有符合篩選條件的檢測項目</div><div style="font-size:13px;color:var(--ink-secondary);margin-top:4px">請切換上方狀態標籤或清除搜尋關鍵字</div></div>`;
         return;
       }
 
@@ -5717,15 +5717,15 @@
         const gNa = group.items.filter(i => i.status === "na").length;
         const rowsHtml = group.items.map(item => {
           let badgeClass = "status-na";
-          let badgeIcon = "❓";
+          let badgeIcon = "?";
           let badgeText = "未實作 / 未加上";
           if (item.status === "ok") {
             badgeClass = "status-ok";
-            badgeIcon = "✅";
+            badgeIcon = "✓";
             badgeText = "正常運作";
           } else if (item.status === "err") {
             badgeClass = "status-err";
-            badgeIcon = "❌";
+            badgeIcon = "✕";
             badgeText = "檢測異常";
           }
           return `

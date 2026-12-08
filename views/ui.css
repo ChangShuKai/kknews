@@ -1824,6 +1824,11 @@ h1, h2, h3 {
   transition: transform 0.22s var(--spring-smooth), opacity 0.2s ease, filter 0.2s ease;
   transform-origin: 100px 100px;
   cursor: pointer;
+  stroke: var(--surface-solid);
+}
+.pie-empty-ring {
+  fill: var(--surface-muted);
+  stroke: var(--line-strong);
 }
 .pie-slice-path:hover {
   transform: scale(1.045);
@@ -8756,6 +8761,25 @@ html[data-device-ui="mobile"] .q-chart-split {
 html[data-device-ui="mobile"] .cp-card-actions {
   flex-wrap: wrap !important;
   gap: 6px !important;
+}
+html[data-device-ui="mobile"] .cp-tools {
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+}
+html[data-device-ui="mobile"] .grid-2,
+html[data-device-ui="mobile"] .grid-3 {
+  grid-template-columns: 1fr !important;
+  gap: 10px !important;
+}
+@media (max-width: 680px) {
+  .grid-2,
+  .grid-3 {
+    grid-template-columns: 1fr !important;
+  }
+  .cp-tools {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
 }
 html[data-device-ui="mobile"] .user-card-ops {
   width: 100% !important;

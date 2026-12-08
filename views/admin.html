@@ -2751,7 +2751,7 @@ const PIE_PALETTE = [
   "#8b5cf6", "#14b8a6", "#f97316", "#06b6d4", "#84cc16"
 ];
 
-function buildSvgPieChart(slices = [], { title = "🥧 選項佔比圓餅圖", unit = "票" } = {}) {
+function buildSvgPieChart(slices = [], { title = "選項佔比圓餅圖", unit = "票" } = {}) {
   const safeSlices = (slices || []).map((s, idx) => ({
     label: String(s.label ?? `項目 ${idx + 1}`),
     value: Math.max(0, Number(s.value) || 0),
@@ -2763,16 +2763,16 @@ function buildSvgPieChart(slices = [], { title = "🥧 選項佔比圓餅圖", u
 
   if (total <= 0) {
     svgInner = `
-      <circle cx="${cx}" cy="${cy}" r="${r - 2}" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 4"></circle>
-      <text x="${cx}" y="${cy - 6}" text-anchor="middle" fill="#64748b" font-size="12.5" font-weight="700">尚無填答數據</text>
-      <text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="600">0 ${esc(unit)}</text>
+      <circle cx="${cx}" cy="${cy}" r="${r - 2}" class="pie-empty-ring" stroke-width="2" stroke-dasharray="6 4"></circle>
+      <text x="${cx}" y="${cy - 6}" text-anchor="middle" fill="var(--ink-secondary)" font-size="12.5" font-weight="700">尚無填答數據</text>
+      <text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="var(--ink-tertiary)" font-size="11" font-weight="600">0 ${esc(unit)}</text>
     `;
   } else {
     const positiveSlices = safeSlices.filter(s => s.value > 0);
     if (positiveSlices.length === 1) {
       const only = positiveSlices[0];
       svgInner = `
-        <circle cx="${cx}" cy="${cy}" r="${r}" fill="${esc(only.color)}" stroke="#ffffff" stroke-width="2" class="pie-slice-path">
+        <circle cx="${cx}" cy="${cy}" r="${r}" fill="${esc(only.color)}" stroke-width="2" class="pie-slice-path">
           <title>${esc(only.label)}：${only.value} ${esc(unit)} (100%)</title>
         </circle>
         <text x="${cx}" y="${cy}" class="pie-slice-label" style="font-size:13px">100%</text>
@@ -2794,7 +2794,7 @@ function buildSvgPieChart(slices = [], { title = "🥧 選項佔比圓餅圖", u
 
         pathsHtml += `
           <path d="M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2} Z"
-                fill="${esc(s.color)}" stroke="#ffffff" stroke-width="2" class="pie-slice-path">
+                fill="${esc(s.color)}" stroke-width="2" class="pie-slice-path">
             <title>${esc(s.label)}：${s.value} ${esc(unit)} (${pct}%)</title>
           </path>
         `;
@@ -3026,7 +3026,7 @@ function renderDfcCsvTable() {
       : cps.filter(c => c.id === dfcSelectedQuestionFilter);
 
     if (!cps.length) {
-      analyticsWrap.innerHTML = `<div style="text-align:center;padding:30px;color:var(--ink-secondary);background:#fff;border-radius:12px;border:1px dashed var(--line)">此問卷尚未設定任何時間點題目（請點擊上方「⚙️ 編輯問卷與時間點」新增題目）</div>`;
+      analyticsWrap.innerHTML = `<div style="text-align:center;padding:30px;color:var(--ink-secondary);background:var(--surface-solid);border-radius:12px;border:1px dashed var(--line)">此問卷尚未設定任何時間點題目（請點擊上方「題庫工作室」新增題目）</div>`;
     }
 
     visibleCps.forEach((cp) => {
@@ -3055,12 +3055,12 @@ function renderDfcCsvTable() {
       const answerRate = formResps.length > 0 ? Math.round((answeredCount / formResps.length) * 100) : 0;
       const avgSpent = spentCount > 0 ? (sumSpent / spentCount).toFixed(1) : "—";
 
-      let typeBadge = "🔘 單選題";
-      if (cp.type === "checkbox") typeBadge = "☑️ 複選題";
-      else if (cp.type === "rating") typeBadge = "⭐ 5星評分";
-      else if (cp.type === "boolean") typeBadge = "⚖️ 是非題";
-      else if (cp.type === "dropdown") typeBadge = "▾ 下拉選單";
-      else if (cp.type === "text" || cp.type === "textarea") typeBadge = "📝 簡答/想法題";
+      let typeBadge = "單選題";
+      if (cp.type === "checkbox") typeBadge = "複選題";
+      else if (cp.type === "rating") typeBadge = "5 星評分";
+      else if (cp.type === "boolean") typeBadge = "是非題";
+      else if (cp.type === "dropdown") typeBadge = "下拉選單";
+      else if (cp.type === "text" || cp.type === "textarea") typeBadge = "簡答 / 想法題";
 
       let chartAndTableHtml = "";
 
@@ -3091,7 +3091,7 @@ function renderDfcCsvTable() {
           value: counts[opt] || 0,
           color: PIE_PALETTE[oIdx % PIE_PALETTE.length],
         }));
-        const pieChartHtml = buildSvgPieChart(pieSlices, { title: "🥧 各選項得票佔比圓餅圖", unit: "票" });
+        const pieChartHtml = buildSvgPieChart(pieSlices, { title: "各選項得票佔比圓餅圖", unit: "票" });
 
         // 視覺長條圖表與對應色票
         let barsHtml = "";
@@ -3134,7 +3134,7 @@ function renderDfcCsvTable() {
               <td><b style="color:${optColor}">${c}</b> 人次</td>
               <td><b style="color:var(--ink)">${pct}%</b></td>
               <td>
-                <div style="height:7px;background:#e2e8f0;border-radius:99px;overflow:hidden;width:120px">
+                <div style="height:7px;background:var(--line);border-radius:99px;overflow:hidden;width:120px">
                   <div style="height:100%;width:${pct}%;background:${optColor}"></div>
                 </div>
               </td>
@@ -3978,13 +3978,13 @@ function renderCheckpointEditors() {
     };
 
     const typeOptions = [
-      { val: "radio", label: "🔘 單選題 (Single Choice)" },
-      { val: "checkbox", label: "☑️ 多選題 (Multiple Choice)" },
-      { val: "rating", label: "⭐ 5星評分量表 (1~5 Stars)" },
-      { val: "dropdown", label: "▾ 下拉選單 (Dropdown)" },
-      { val: "boolean", label: "⚖️ 是非題 (是 / 否)" },
-      { val: "text", label: "💬 簡答題 (Short Text)" },
-      { val: "textarea", label: "📝 詳答題 (Paragraph)" },
+      { val: "radio", label: "單選題 (Single Choice)" },
+      { val: "checkbox", label: "多選題 (Multiple Choice)" },
+      { val: "rating", label: "5 星評分量表 (1~5 Stars)" },
+      { val: "dropdown", label: "下拉選單 (Dropdown)" },
+      { val: "boolean", label: "是非題 (是 / 否)" },
+      { val: "text", label: "簡答題 (Short Text)" },
+      { val: "textarea", label: "詳答題 (Paragraph)" },
     ];
 
     const hasOptions = ["radio", "checkbox", "dropdown"].includes(cp.type);
@@ -3994,16 +3994,16 @@ function renderCheckpointEditors() {
       <div class="cp-card-head">
         <div class="cp-card-meta">
           <strong style="font-size:14.5px">問題 #${idx + 1}</strong>
-          <span class="cp-time-badge">⏱️ ${formatMmSs(cpTimeVal)} (${cpTimeVal}秒)</span>
+          <span class="cp-time-badge">${formatMmSs(cpTimeVal)} (${cpTimeVal}s)</span>
           <span class="cp-badge-type">${esc(cp.type)}</span>
         </div>
         <div class="cp-tools">
           <button type="button" class="btn ghost sm preview-cp" title="跳至此秒數試播">▶ 試播此時間點</button>
-          <button type="button" class="btn ghost sm cap-cp" title="填入播放器當前秒數">⚡ 抓取當前秒數</button>
-          <button type="button" class="btn ghost sm mv-up" title="上移此題" ${idx === 0 ? "disabled" : ""}>⬆</button>
-          <button type="button" class="btn ghost sm mv-down" title="下移此題" ${idx === editingFormObj.checkpoints.length - 1 ? "disabled" : ""}>⬇</button>
-          <button type="button" class="btn ghost sm dup-cp" title="複製此題">📑</button>
-          <button type="button" class="btn danger sm rm-cp" title="移除此題">🗑️</button>
+          <button type="button" class="btn ghost sm cap-cp" title="填入播放器當前秒數">抓取當前秒數</button>
+          <button type="button" class="btn ghost sm mv-up" title="上移此題" ${idx === 0 ? "disabled" : ""}>↑</button>
+          <button type="button" class="btn ghost sm mv-down" title="下移此題" ${idx === editingFormObj.checkpoints.length - 1 ? "disabled" : ""}>↓</button>
+          <button type="button" class="btn ghost sm dup-cp" title="複製此題">複製</button>
+          <button type="button" class="btn danger sm rm-cp" title="移除此題">移除</button>
         </div>
       </div>
 
@@ -5110,7 +5110,7 @@ function renderAdminsPanel() {
     let actionsHtml = "";
     if (isSuper() && !a.isPrimary) {
       actionsHtml = `
-        <div style="display:flex;align-items:center;gap:8px">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
           <select class="input role-sel" style="width:auto;padding:5px 8px;font-size:12.5px">
             <option value="admin" ${!isSup ? "selected" : ""}>一般管理員</option>
             <option value="super_admin" ${isSup ? "selected" : ""}>Super Admin</option>
