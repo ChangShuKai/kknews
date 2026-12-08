@@ -3646,6 +3646,15 @@ html[data-layout="mobile"] .spoiler-vault-card {
   align-items: center;
   gap: 8px;
 }
+.card-lightbox-actions .btn.ghost {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+}
+.card-lightbox-actions .btn.ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+}
 .card-lightbox-close {
   display: inline-grid;
   place-items: center;
@@ -9202,6 +9211,15 @@ html[data-device-ui="mobile"] .canvas-zoom-hint {
 }
 [data-theme="dark"] .cp-bool-no {
   color: #ff6961 !important;
+}
+.dot-ok-inline {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+  margin-right: 6px;
+  vertical-align: middle;
 }
 .ig-status-ok {
   background: rgba(36, 138, 61, 0.12) !important;

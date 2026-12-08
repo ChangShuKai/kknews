@@ -3193,7 +3193,7 @@
       setDfcPlaying(false);
 
       $("dfcStage").classList.add("split-active");
-      if ($("dfcToggleQBtn")) $("dfcToggleQBtn").textContent = "✕ 收合問卷";
+      if ($("dfcToggleQBtn")) $("dfcToggleQBtn").textContent = "收合問卷";
       $("dfcPlayBtn").disabled = true;
 
       // 支援同一時段多題：計算本時段題數與題號
@@ -3224,7 +3224,7 @@
       if (!isLastInGroup) {
         $("dfcAnswerBtn").textContent = `下一步：作答本時段下一題 (${subIdx}/${groupTotal}) →`;
       } else if (isOverallLast) {
-        $("dfcAnswerBtn").textContent = "完成全部作答並送出問卷 ✨";
+        $("dfcAnswerBtn").textContent = "完成全部作答並送出問卷";
       } else {
         $("dfcAnswerBtn").textContent = "確認作答，繼續觀看 →";
       }
@@ -3328,8 +3328,8 @@
         wrap.className = "dfc-bool-group";
 
         const opts = [
-          { val: "是", icon: "👍", label: "是 / 贊成" },
-          { val: "否", icon: "👎", label: "否 / 反對" }
+          { val: "是", icon: '<svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>', label: "是 / 贊成" },
+          { val: "否", icon: '<svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg>', label: "否 / 反對" }
         ];
 
         opts.forEach(o => {
@@ -6615,7 +6615,7 @@
         diagRunning = false;
         if (runBtn) {
           runBtn.disabled = false;
-          runBtn.textContent = "🔄 重新執行全系統檢測";
+          runBtn.textContent = "重新執行全系統檢測";
         }
       }
     }
@@ -6744,11 +6744,11 @@
       if (banner) {
         if (currentUser && currentUser.email) {
           banner.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-            <span>🟢 已登入教育帳號：<strong>${escapeHtml(currentUser.name || currentUser.email)}</strong> (${escapeHtml(currentUser.email)})</span>
+            <span><span class="dot-ok-inline"></span>已登入教育帳號：<strong>${escapeHtml(currentUser.name || currentUser.email)}</strong> (${escapeHtml(currentUser.email)})</span>
             <span style="font-size:11.5px;color:var(--ok);font-weight:700">可綁定新裝置</span>
           </div>`;
         } else {
-          banner.innerHTML = `<div style="color:var(--ink-secondary)">💡 請先使用 Google 教育帳號 (<code>@hlc.edu.tw</code>) 登入一次，即可將當前裝置的 Face ID / Touch ID 綁定為通行密鑰；若已綁定過，可直接點擊「測試 Passkey 生物辨識登入」。</div>`;
+          banner.innerHTML = `<div style="color:var(--ink-secondary)">請先使用 Google 教育帳號 (<code>@hlc.edu.tw</code>) 登入一次，即可將當前裝置的 Face ID / Touch ID 綁定為通行密鑰；若已綁定過，可直接點擊「測試 Passkey 登入」。</div>`;
         }
       }
       if (!listWrap) return;
@@ -6763,7 +6763,7 @@
         listWrap.innerHTML = keys.map(k => `
           <div class="passkey-item-row">
             <div>
-              <div style="font-weight:700;font-size:13px;color:var(--ink)">🔑 ${escapeHtml(k.deviceName || "Passkey 通行密鑰")}</div>
+              <div style="font-weight:700;font-size:13px;color:var(--ink);display:flex;align-items:center;gap:6px"><svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg><span>${escapeHtml(k.deviceName || "Passkey 通行密鑰")}</span></div>
               <div style="font-size:11.5px;color:var(--ink-tertiary)">${escapeHtml(k.email)} · 建立於 ${escapeHtml((k.createdAt || "").slice(0, 10))} · 驗證 ${Number(k.signCount) || 1} 次</div>
             </div>
             <button type="button" class="btn ghost sm del-user-pk-btn" data-pk-id="${escapeHtml(k.id)}" style="color:var(--red);font-size:11.5px">移除</button>
@@ -6803,12 +6803,12 @@
         return;
       }
       const btn = $("bindUserPasskeyBtn");
-      const orig = btn.textContent;
+      const origHtml = btn.innerHTML;
       btn.disabled = true;
-      btn.textContent = "🔑 請驗證 Face ID / Touch ID...";
+      btn.textContent = "請驗證 Face ID / Touch ID...";
       try {
         await KKShared.registerPasskey("user");
-        showPasskeyAlert("🎉 Passkey (Face ID / Touch ID) 綁定成功！下次可免密碼一鍵登入。", true);
+        showPasskeyAlert("Passkey (Face ID / Touch ID) 綁定成功！下次可免密碼一鍵登入。", true);
         say("✓ 已綁定 Passkey 生物辨識通行密鑰", true);
         refreshUserPasskeyList();
       } catch (e) {
@@ -6819,7 +6819,7 @@
         }
       } finally {
         btn.disabled = false;
-        btn.textContent = orig;
+        btn.innerHTML = origHtml;
       }
     }
 
@@ -6832,7 +6832,7 @@
       const origHtml = pkBtn ? pkBtn.innerHTML : "";
       if (pkBtn) {
         pkBtn.disabled = true;
-        pkBtn.textContent = "🔑 正在喚起 Face ID / Touch ID...";
+        pkBtn.textContent = "正在喚起 Face ID / Touch ID...";
       }
       try {
         const vj = await KKShared.authenticatePasskey({ scope: "user" });
@@ -6840,7 +6840,7 @@
         renderMe(currentUser, vj.dfcAccess || { allowed: true, mode: "whitelist" });
         await loadDfcConfig();
         $("passkeyModal")?.classList.add("hide");
-        say(`🎉 歡迎回來，${vj.name || vj.email} (Passkey 驗證通過)`, true);
+        say(`歡迎回來，${vj.name || vj.email} (Passkey 驗證通過)`, true);
         navigateToTab("home", false);
       } catch (e) {
         const msg = e.name === "NotAllowedError"
