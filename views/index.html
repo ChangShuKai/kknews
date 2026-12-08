@@ -1422,16 +1422,16 @@
       const isNaturalMobile916 = vw <= 740 || (aspectRatio <= 0.78 && vw <= 920) || (isMobileUA && vw <= 920);
 
       let layout = "desktop";
-      let label = "💻 簡約電腦版";
+      let label = "簡約電腦版";
       if (userUiModePreference === "mobile" || (userUiModePreference === "auto" && isNaturalMobile916)) {
         layout = "mobile";
-        label = "📱 9:16 手機專屬版";
+        label = "9:16 手機專屬版";
       } else if (userUiModePreference === "desktop") {
         layout = "desktop";
-        label = "💻 簡約電腦版";
+        label = "簡約電腦版";
       } else if (vw < 1024 || isTabletUA) {
         layout = "tablet";
-        label = "📟 平板簡約版";
+        label = "平板簡約版";
       }
 
       const activeUiMode = layout === "mobile" ? "mobile" : "desktop";
@@ -1749,10 +1749,10 @@
 
     const PAGE_LABELS = {
       home: { title: "首頁總覽", short: "首頁", hint: "切換空間" },
-      post: { title: "✍️ 格言工坊", short: "格言工坊", hint: "返回首頁" },
-      dfc: { title: "🎬 DFC 互動劇院", short: "DFC 劇院", hint: "返回首頁" },
-      status: { title: "📊 雲端遙測", short: "雲端狀態", hint: "返回首頁" },
-      diag: { title: "🩺 系統檢測中心", short: "系統檢測", hint: "返回首頁" },
+      post: { title: "格言工坊", short: "格言工坊", hint: "返回首頁" },
+      dfc: { title: "DFC 互動劇院", short: "DFC 劇院", hint: "返回首頁" },
+      status: { title: "雲端遙測", short: "雲端狀態", hint: "返回首頁" },
+      diag: { title: "系統檢測中心", short: "系統檢測", hint: "返回首頁" },
     };
 
     let currentTab = "home";
@@ -2311,7 +2311,7 @@
               currentCardStyle.accent = matchedPalette.accent;
               syncCardStyleUi();
               renderLivePreviewCard();
-              say(`🎨 已套用「${preset.name}」主題風格套餐！`, true);
+              say(`已套用「${preset.name}」主題風格`, true);
               logAction("套用風格套餐", preset.name);
             };
           });

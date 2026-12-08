@@ -905,10 +905,10 @@ s1120002
               <!-- 關鍵秒數抓取按鈕列 -->
               <div style="display:flex;gap:10px;flex-wrap:wrap">
                 <button type="button" class="btn sm" id="studioCaptureBtn" style="background:#0071e3;border-color:#0071e3;color:#fff" title="將當前播放頭時間填入正在編輯的題目">
-                  📍 擷取當前播放頭秒數填入題目
+                  擷取當前播放頭秒數
                 </button>
                 <button type="button" class="btn ghost sm" id="studioAddAtPlayheadBtn" style="background:#1e293b;border-color:#334155;color:#f8fafc" title="在此秒數直接建立新問題">
-                  ➕ 於當前秒數建立新題目
+                  於當前秒數建立新題目
                 </button>
               </div>
             </div>
@@ -1668,7 +1668,7 @@ function initInstagramControls() {
         });
         const resJson = await resp.json().catch(() => ({}));
         btn.disabled = false;
-        btn.textContent = "🧪 測試連線與授權";
+        btn.textContent = "測試 API 連線";
         if (resp.ok && resJson.ok) {
           const acc = resJson.account;
           toast(`✓ IG 連線成功！已連接帳號 @${acc.username || acc.name} (ID: ${acc.id})`);
@@ -1681,7 +1681,7 @@ function initInstagramControls() {
         }
       } catch (err) {
         btn.disabled = false;
-        btn.textContent = "🧪 測試連線與授權";
+        btn.textContent = "測試 API 連線";
         toast("連線錯誤: " + err.message, true);
       }
     };
@@ -1706,7 +1706,7 @@ function initInstagramControls() {
             });
             const resJson = await resp.json().catch(() => ({}));
             btn.disabled = false;
-            btn.textContent = "🚀 發布測試卡片至 Instagram";
+            btn.textContent = "發布測試卡片至 Instagram";
             if (resp.ok && resJson.ok && resJson.testPost?.posted) {
               const link = resJson.testPost.permalink;
               toast(`✓ 測試卡片已成功發布至 Instagram！${link ? ` (連結: ${link})` : ''}`);
@@ -1717,7 +1717,7 @@ function initInstagramControls() {
             }
           } catch (err) {
             btn.disabled = false;
-            btn.textContent = "🚀 發布測試卡片至 Instagram";
+            btn.textContent = "發布測試卡片至 Instagram";
             toast("發布錯誤: " + err.message, true);
           }
         }
@@ -2366,13 +2366,13 @@ function renderDfcAccessControlUi() {
   if (countLbl) countLbl.textContent = `${(dfcAllowedEmails || []).length} 個授權規則`;
   if (badge) {
     if (dfcAccessMode === "all_school") {
-      badge.textContent = "🏫 全校開放模式";
+      badge.textContent = "全校開放模式";
       badge.className = "role-chip";
     } else if (dfcAccessMode === "closed") {
-      badge.textContent = "⛔ 完全封閉防暴雷模式";
+      badge.textContent = "完全封閉防暴雷模式";
       badge.className = "role-chip readonly";
     } else {
-      badge.textContent = `🔒 白名單防暴雷 (${(dfcAllowedEmails || []).length} 人)`;
+      badge.textContent = `白名單防暴雷 (${(dfcAllowedEmails || []).length} 人)`;
       badge.className = "role-chip";
     }
   }
@@ -3148,13 +3148,13 @@ function renderDfcCsvTable() {
             <div class="q-chart-split">
               ${pieChartHtml}
               <div>
-                <h5 style="margin:0 0 12px;font-size:12.5px;color:var(--ink-secondary)">📊 各選項得票佔比與分佈明細</h5>
+                <h5 style="margin:0 0 12px;font-size:12.5px;color:var(--ink-secondary)">各選項得票佔比與分佈明細</h5>
                 ${barsHtml}
               </div>
             </div>
           </div>
           <div>
-            <h5 style="margin:14px 0 8px;font-size:12.5px;color:var(--ink-secondary)">📋 本題選項數據與選擇填答者對應表格</h5>
+            <h5 style="margin:14px 0 8px;font-size:12.5px;color:var(--ink-secondary)">本題選項數據與選擇填答者對應表格</h5>
             <table class="mini-tbl">
               <thead>
                 <tr>
@@ -3193,7 +3193,7 @@ function renderDfcCsvTable() {
           value: starCounts[s] || 0,
           color: starColors[s],
         }));
-        const pieChartHtml = buildSvgPieChart(ratingSlices, { title: "🥧 星級評分佔比圓餅圖", unit: "人" });
+        const pieChartHtml = buildSvgPieChart(ratingSlices, { title: "星級評分佔比圓餅圖", unit: "人" });
 
         let barsHtml = "";
         let tableRowsHtml = "";
@@ -5592,13 +5592,13 @@ function getAdminDeviceMetrics() {
   const isPortrait916 = vw <= 740 || (aspectRatio <= 0.78 && vw <= 920) || (isMobileUA && vw <= 920);
 
   let layout = "desktop";
-  let label = "💻 電腦版面";
+  let label = "電腦版面";
   if (isPortrait916) {
     layout = "mobile";
-    label = "📱 9:16 手機版";
+    label = "9:16 手機版";
   } else if (vw < 1024 || isTabletUA) {
     layout = "tablet";
-    label = "📟 平板版面";
+    label = "平板版面";
   }
   return { layout, label, vw, vh, sw, sh, dpr, isMobileUA, isTabletUA, isPortrait916, aspectRatio };
 }
@@ -5706,7 +5706,7 @@ function initAdminZoomControls() {
     const next = cur === "mobile" ? "desktop" : "mobile";
     applyAdminUiMode(next);
     detectAdminDeviceLayout();
-    toast(next === "mobile" ? "📱 已切換至 9:16 手機專屬後台版面" : "💻 已切換至桌面寬螢幕後台版面");
+    toast(next === "mobile" ? "已切換至 9:16 手機專屬後台版面" : "已切換至桌面寬螢幕後台版面");
   });
 
   document.querySelectorAll("#uiModeSegmented .ui-mode-seg-btn").forEach(btn => {
@@ -5716,9 +5716,9 @@ function initAdminZoomControls() {
       applyAdminUiMode(mode);
       detectAdminDeviceLayout();
       const msgMap = {
-        auto: "🔄 已設為自動偵測裝置比例",
-        mobile: "📱 已切換為 9:16 手機專屬後台版面",
-        desktop: "💻 已切換為桌面簡約後台版面"
+        auto: "已設為自動偵測裝置比例",
+        mobile: "已切換為 9:16 手機專屬後台版面",
+        desktop: "已切換為桌面簡約後台版面"
       };
       toast(msgMap[mode] || "已更新版面模式");
     });
