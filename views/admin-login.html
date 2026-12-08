@@ -52,7 +52,6 @@
     text-align: center;
     margin-bottom: 28px;
   }
-<<<<<<< Updated upstream
   .login-emblem-squircle {
     width: 60px;
     height: 60px;
@@ -63,7 +62,7 @@
     place-items: center;
     margin-bottom: 16px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
-=======
+  }
   .login-brand img {
     width: 26px;
     height: 26px;
@@ -76,7 +75,6 @@
       padding: 28px 20px 24px;
       border-radius: var(--r-lg);
     }
->>>>>>> Stashed changes
   }
   .login-emblem-squircle img {
     width: 38px !important;
@@ -280,20 +278,7 @@ function applyLoginDeviceProfile() {
 applyLoginDeviceProfile();
 window.addEventListener("resize", applyLoginDeviceProfile);
 
-const themeBtn = $("themeToggleBtn");
-if (themeBtn) {
-  const updateThemeBtn = () => {
-    themeBtn.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "☀️" : "🌙";
-  };
-  updateThemeBtn();
-  themeBtn.onclick = () => {
-    const cur = document.documentElement.getAttribute("data-theme") || "light";
-    const next = cur === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    try { localStorage.setItem("kk_theme", next); } catch {}
-    updateThemeBtn();
-  };
-}
+KKShared.initThemeController();
 
 $("togglePwBtn").onclick = () => {
   const isPw = $("pw").type === "password";
@@ -490,21 +475,6 @@ $("otpCode").addEventListener("input", e => {
 });
 
 // Apple Passkey (WebAuthn Face ID / Touch ID) 免密碼登入
-function b64urlToUint8(b64url) {
-  const pad = "=".repeat((4 - (b64url.length % 4)) % 4);
-  const b64 = (b64url + pad).replace(/-/g, "+").replace(/_/g, "/");
-  const raw = atob(b64);
-  const out = new Uint8Array(raw.length);
-  for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
-  return out;
-}
-function bufToB64url(buf) {
-  const bytes = new Uint8Array(buf);
-  let bin = "";
-  for (let i = 0; i < bytes.byteLength; i++) bin += String.fromCharCode(bytes[i]);
-  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
-}
-
 if ($("adminPasskeyLoginBtn")) {
   $("adminPasskeyLoginBtn").onclick = async () => {
     sayErr("");
@@ -518,53 +488,7 @@ if ($("adminPasskeyLoginBtn")) {
     pkBtn.disabled = true;
     pkBtn.textContent = "🔑 正在喚起 Face ID / Touch ID 驗證...";
     try {
-      const optRes = await fetch("/api/passkey/login-options", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "X-Requested-With": "fetch" },
-        body: JSON.stringify({ scope: "admin", email: ($("email")?.value || "").trim() }),
-      });
-      const opts = await optRes.json().catch(() => ({}));
-      if (!optRes.ok || !opts.challenge) {
-        throw new Error(opts.error || "無法初始化 Passkey 挑戰");
-      }
-
-      const publicKey = {
-        challenge: b64urlToUint8(opts.challenge),
-        rpId: opts.rpId || location.hostname,
-        timeout: opts.timeout || 60000,
-        userVerification: "required",
-      };
-      if (Array.isArray(opts.allowCredentials) && opts.allowCredentials.length > 0) {
-        publicKey.allowCredentials = opts.allowCredentials.map(c => ({
-          id: b64urlToUint8(c.id),
-          type: "public-key",
-          transports: c.transports || ["internal", "hybrid"],
-        }));
-      }
-
-      const assertion = await navigator.credentials.get({ publicKey });
-      if (!assertion) throw new Error("已取消 Passkey 驗證");
-
-      const verifyRes = await fetch("/api/passkey/login-verify", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "X-Requested-With": "fetch" },
-        body: JSON.stringify({
-          challengeToken: opts.challengeToken,
-          credential: {
-            id: assertion.id,
-            rawId: bufToB64url(assertion.rawId),
-            type: assertion.type,
-            clientDataJSON: bufToB64url(assertion.response.clientDataJSON),
-            authenticatorData: bufToB64url(assertion.response.authenticatorData),
-            signature: bufToB64url(assertion.response.signature),
-            userHandle: assertion.response.userHandle ? bufToB64url(assertion.response.userHandle) : "",
-          },
-        }),
-      });
-      const vj = await verifyRes.json().catch(() => ({}));
-      if (!verifyRes.ok || !vj.ok) {
-        throw new Error(vj.error || "Passkey 驗證未通過，請確認是否已於後台綁定此裝置");
-      }
+      await KKShared.authenticatePasskey({ scope: "admin", email: ($("email")?.value || "").trim() });
       sayOk("✓ Passkey 生物辨識通過，正在進入管理中心...");
       setTimeout(() => location.replace("/adminusercontrol"), 300);
     } catch (e) {

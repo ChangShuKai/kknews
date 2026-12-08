@@ -1239,33 +1239,7 @@ s1120002
 <script src="/adminusercontrol/jszip.js"></script>
 <script>
 const $ = id => document.getElementById(id);
-function initThemeController() {
-  try {
-    const saved = localStorage.getItem("kk_theme");
-    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const theme = saved || (prefersDark ? "dark" : "light");
-    document.documentElement.setAttribute("data-theme", theme);
-    const updateBtn = () => {
-      const btn = $("themeToggleBtn");
-      if (!btn) return;
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      btn.textContent = isDark ? "☀️" : "🌙";
-      btn.title = isDark ? "切換為淺色模式" : "切換為深色模式";
-    };
-    updateBtn();
-    const btn = $("themeToggleBtn");
-    if (btn) {
-      btn.onclick = () => {
-        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-        const next = isDark ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", next);
-        localStorage.setItem("kk_theme", next);
-        updateBtn();
-      };
-    }
-  } catch (e) {}
-}
-initThemeController();
+KKShared.initThemeController();
 
 window.addEventListener("error", (e) => {
   if (e.target && e.target.tagName === "IMG") {
@@ -1340,7 +1314,6 @@ function safeImgSrc(url) {
 function openLightbox(src) {
   const safe = safeImgSrc(src);
   if (!safe) return;
-<<<<<<< Updated upstream
   const img = $("lightboxImg");
   const fb = $("lightboxFallback");
   img.classList.remove("hide");
@@ -1350,34 +1323,25 @@ function openLightbox(src) {
     if (fb) fb.classList.remove("hide");
   };
   img.src = safe;
-=======
-  const lbImg = $("lightboxImg");
-  lbImg.onerror = () => {
-    lbImg.src = "/icon.svg";
-    lbImg.style.objectFit = "contain";
-    lbImg.style.padding = "24px";
-    if (typeof toast === "function") toast("圖片載入失敗，已切換預設圖示", true);
-  };
-  lbImg.src = safe;
->>>>>>> Stashed changes
   $("lightbox").classList.remove("hide");
 }
 $("lightbox").onclick = () => {
   $("lightbox").classList.add("hide");
-<<<<<<< Updated upstream
-  $("lightboxImg").src = "";
-  $("lightboxImg").classList.remove("hide");
+  const lbImg = $("lightboxImg");
+  lbImg.src = "";
+  lbImg.onerror = null;
+  lbImg.classList.remove("hide");
   $("lightboxFallback")?.classList.add("hide");
 };
 $("lightboxCloseBtn")?.addEventListener("click", (e) => {
   e.stopPropagation();
-  $("lightbox").classList.add("hide");
+  $("lightbox").onclick();
 });
 
 window.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     if (!$("lightbox")?.classList.contains("hide")) {
-      $("lightbox").classList.add("hide");
+      $("lightbox").onclick();
     } else if (!$("confirmModal")?.classList.contains("hide")) {
       pendingConfirmFn = null;
       $("confirmModal").classList.add("hide");
@@ -1403,14 +1367,6 @@ window.addEventListener("keydown", (e) => {
     else if (e.key === "5") switchAdminDock("status");
   }
 });
-=======
-  const lbImg = $("lightboxImg");
-  lbImg.src = "";
-  lbImg.onerror = null;
-  lbImg.style.objectFit = "";
-  lbImg.style.padding = "";
-};
->>>>>>> Stashed changes
 
 function applyRoleUi(role, email) {
   const changed = currentRole !== role || currentEmail !== email;
@@ -1467,394 +1423,14 @@ const THEME_NAMES = {
   custom: "自訂調色",
 };
 
-function isColorDark(hex) {
-  if (!hex || typeof hex !== "string") return false;
-  let c = hex.replace("#", "");
-  if (c.length === 3) c = c.split("").map(x => x + x).join("");
-  const num = parseInt(c, 16);
-  if (isNaN(num)) return false;
-  return ((num >> 16) & 255) * 0.299 + ((num >> 8) & 255) * 0.587 + (num & 255) * 0.114 < 128;
-}
-
-const NO_LINE_START = new Set("，。、！？；：）》」』】〕…,.!?:;)]}");
-
-function drawCinnabarSeal(ctx, name, x, y, size = 42) {
-  const clean = String(name || "").replace(/^[—\-\s@✦]+|[✦\s]+$/g, "").trim();
-  if (!clean || clean === "署名") return;
-
-  ctx.save();
-  const sealRed = "#b91c1c";
-  ctx.strokeStyle = sealRed;
-  ctx.fillStyle = sealRed;
-  ctx.lineWidth = 2.4;
-
-  const r = 5;
-  ctx.beginPath();
-  ctx.roundRect(x, y, size, size, r);
-  ctx.stroke();
-
-  ctx.lineWidth = 0.8;
-  ctx.beginPath();
-  ctx.roundRect(x + 2.5, y + 2.5, size - 5, size - 5, r - 1.5);
-  ctx.stroke();
-
-  const chars = Array.from(clean).slice(0, 4);
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-
-  if (chars.length === 1) {
-    ctx.font = `900 ${Math.round(size * 0.52)}px "Noto Serif TC", serif`;
-    ctx.fillText(chars[0], x + size / 2, y + size / 2 + 1);
-  } else if (chars.length === 2) {
-    ctx.font = `900 ${Math.round(size * 0.42)}px "Noto Serif TC", serif`;
-    const half = size / 2;
-    ctx.fillText(chars[0], x + size / 2, y + half * 0.54);
-    ctx.fillText(chars[1], x + size / 2, y + half * 1.48);
-  } else if (chars.length === 3) {
-    ctx.font = `900 ${Math.round(size * 0.35)}px "Noto Serif TC", serif`;
-    ctx.fillText(chars[0], x + size * 0.72, y + size * 0.32);
-    ctx.fillText(chars[1], x + size * 0.72, y + size * 0.72);
-    ctx.fillText(chars[2], x + size * 0.28, y + size * 0.32);
-    ctx.fillText("印", x + size * 0.28, y + size * 0.72);
-  } else {
-    ctx.font = `900 ${Math.round(size * 0.35)}px "Noto Serif TC", serif`;
-    ctx.fillText(chars[0], x + size * 0.72, y + size * 0.32);
-    ctx.fillText(chars[1], x + size * 0.72, y + size * 0.72);
-    ctx.fillText(chars[2], x + size * 0.28, y + size * 0.32);
-    ctx.fillText(chars[3], x + size * 0.28, y + size * 0.72);
-  }
-  ctx.restore();
-}
-
-function wrapText(ctx, text, maxW) {
-  const lines = [];
-  for (const para of String(text || "").split("\n")) {
-    if (!para) { lines.push(""); continue; }
-    let tokens;
-    if (typeof Intl !== "undefined" && Intl.Segmenter) {
-      const seg = new Intl.Segmenter("zh-Hant", { granularity: "word" });
-      tokens = [];
-      for (const s of seg.segment(para)) {
-        const t = s.segment;
-        if (/^[\u4e00-\u9fa5]+$/.test(t) && t.length > 1) {
-          tokens.push(...t.split(""));
-        } else {
-          tokens.push(t);
-        }
-      }
-    } else {
-      tokens = Array.from(para);
-    }
-    let line = "";
-    for (let i = 0; i < tokens.length; i++) {
-      const token = tokens[i];
-      const test = line + token;
-      if (ctx.measureText(test).width > maxW && line) {
-        const firstChar = token[0];
-        if (NO_LINE_START.has(firstChar) && line.length > 1) {
-          const lastChar = line.slice(-1);
-          lines.push(line.slice(0, -1));
-          line = lastChar + token;
-        } else {
-          lines.push(line);
-          line = token.trimStart();
-        }
-      } else {
-        line = test;
-      }
-    }
-    if (line) lines.push(line);
-  }
-  return lines;
-}
-
 function drawCard(canvas, text, author, style = {}) {
-  const W = 768, H = 1024; canvas.width = W; canvas.height = H;
-  const ctx = canvas.getContext("2d");
-  ctx.clearRect(0, 0, W, H);
-
-  const layout = style?.layout || "classic";
-  const cardFont = (FONT_MAP && FONT_MAP[style?.font]) || FONT;
-  const sScale = Number(style?.sizeScale) || 1.0;
-  const showSeal = style?.showSeal !== false;
-  const bg = style?.bg || "#f4f2ee";
-  const dark = isColorDark(bg);
-  const textClr = style?.text || (dark ? "#f4f4f5" : "#1c1917");
-  const subClr = style?.sub || (dark ? "#a1a1aa" : "#6b665d");
-  const accentClr = style?.accent || (dark ? "#38bdf8" : "#0071e3");
-
-  const rawText = String(text || "").trim();
-  const rawAuthor = String(author || "").trim();
-  const displayText = rawText || "寫下你想說的一句話";
-  const displayAuthor = rawAuthor || "署名";
-  const isPlaceholder = !rawText;
-
-  const CX = 32, CY = 18, CW = 704, CH = 988, CR = 36;
-  ctx.save();
-  ctx.shadowColor = dark ? "rgba(0,0,0,0.5)" : "rgba(0,0,0,0.18)";
-  ctx.shadowBlur = 24;
-  ctx.shadowOffsetX = 4;
-  ctx.shadowOffsetY = 10;
-  ctx.fillStyle = bg;
-  ctx.beginPath();
-  ctx.roundRect(CX, CY, CW, CH, CR);
-  ctx.fill();
-  ctx.restore();
-
-  ctx.save();
-  ctx.font = '700 22px -apple-system, system-ui, sans-serif';
-  ctx.fillStyle = isPlaceholder ? subClr : textClr;
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'top';
-  ctx.fillText('KKNews', CX + 44, CY + 44);
-  const kw = ctx.measureText('KKNews').width;
-  ctx.beginPath();
-  ctx.arc(CX + 44 + kw + 8, CY + 54, 3.5, 0, Math.PI * 2);
-  ctx.fillStyle = accentClr;
-  ctx.fill();
-  ctx.restore();
-
-  ctx.save();
-  ctx.font = '600 16px -apple-system, system-ui, "Noto Serif TC", sans-serif';
-  ctx.fillStyle = subClr;
-  ctx.textAlign = 'right';
-  ctx.textBaseline = 'bottom';
-  ctx.fillText('自動投稿系統', CX + CW - 44, CY + CH - 42);
-  ctx.restore();
-
-  if (layout === "vertical") {
-    let colLen = displayText.length > 50 ? 12 : displayText.length > 30 ? 10 : 8;
-    const colChars = [];
-    for (const p of displayText.split("\n")) {
-      const chars = Array.from(p);
-      if (!chars.length) { colChars.push([]); continue; }
-      for (let i = 0; i < chars.length; i += colLen) colChars.push(chars.slice(i, i + colLen));
-    }
-    let vSize = FONT_SIZE ? Math.round(FONT_SIZE * 0.78) : 54;
-    if (displayText.length > 60) vSize = Math.round(vSize * 0.75);
-    else if (displayText.length > 35) vSize = Math.round(vSize * 0.86);
-    vSize = Math.round(vSize * sScale);
-
-    const charSpacing = vSize * 1.28;
-    const colSpacing = vSize * 1.55;
-    const totalCols = colChars.length + 1;
-    const totalW = (totalCols - 1) * colSpacing;
-    const startX = CX + CW / 2 + totalW / 2;
-    const maxColLength = Math.max(...colChars.map(c => c.length), 1);
-    const totalH = maxColLength * charSpacing;
-    const startY = CY + CH / 2 - totalH / 2;
-
-    ctx.font = `${vSize}px ${cardFont}`;
-    ctx.fillStyle = isPlaceholder ? subClr : textClr;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-
-    colChars.forEach((col, cIdx) => {
-      const x = startX - cIdx * colSpacing;
-      col.forEach((ch, rIdx) => {
-        if (/[，。、；：？！]/.test(ch)) {
-          ctx.fillText(ch, x + vSize * 0.28, startY + rIdx * charSpacing + charSpacing * 0.3);
-        } else {
-          ctx.fillText(ch, x, startY + rIdx * charSpacing + charSpacing / 2);
-        }
-      });
-    });
-
-    const authorColX = startX - colChars.length * colSpacing;
-    const aSize = Math.max(22, Math.round(vSize * 0.52));
-    ctx.font = `${aSize}px ${cardFont}`;
-    ctx.fillStyle = subClr;
-    const authorChars = Array.from("—" + displayAuthor);
-    const authorH = authorChars.length * (aSize * 1.25);
-    const aStartY = Math.min(CY + CH - 160 - authorH, startY + totalH - authorH + 20);
-    authorChars.forEach((ch, idx) => {
-      ctx.fillText(ch, authorColX, aStartY + idx * (aSize * 1.25) + aSize / 2);
-    });
-    if (showSeal && !isPlaceholder && displayAuthor !== "署名") {
-      drawCinnabarSeal(ctx, displayAuthor, authorColX - 21, aStartY + authorH + 16, 42);
-    }
-
-  } else if (layout === "quote") {
-    const contentX = CX + 72, contentW = CW - 144;
-    let qSize = FONT_SIZE ? Math.round(FONT_SIZE * 0.88) : 62;
-    if (displayText.length > 60) qSize = Math.round(qSize * 0.68);
-    else if (displayText.length > 35) qSize = Math.round(qSize * 0.8);
-    qSize = Math.round(qSize * sScale);
-
-    ctx.font = `${qSize}px ${cardFont}`;
-    const qLines = wrapText(ctx, displayText, contentW);
-    const qLh = qSize * 1.44;
-    const qTotalH = qLines.length * qLh;
-    const qStartY = CY + CH / 2 - qTotalH / 2;
-
-    ctx.save();
-    ctx.font = '700 130px Georgia, serif';
-    ctx.fillStyle = accentClr;
-    ctx.globalAlpha = 0.22;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'top';
-    ctx.fillText('“', contentX - 24, qStartY - 84);
-    ctx.restore();
-
-    ctx.fillStyle = isPlaceholder ? subClr : textClr;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    qLines.forEach((l, i) => {
-      ctx.fillText(l, contentX, qStartY + i * qLh + qLh / 2);
-    });
-
-    const divY = qStartY + qTotalH + 24;
-    ctx.fillStyle = accentClr;
-    ctx.beginPath();
-    ctx.roundRect(contentX, divY, 68, 4, 2);
-    ctx.fill();
-
-    const asQuote = Math.max(24, Math.round(qSize * 0.5));
-    ctx.font = `600 ${asQuote}px system-ui, "Noto Serif TC", sans-serif`;
-    ctx.fillStyle = subClr;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'top';
-    ctx.fillText("— " + displayAuthor, contentX, divY + 16);
-    if (showSeal && !isPlaceholder && displayAuthor !== "署名") {
-      const authW = ctx.measureText("— " + displayAuthor).width;
-      drawCinnabarSeal(ctx, displayAuthor, contentX + authW + 18, divY + 8, 38);
-    }
-
-  } else if (layout === "framed") {
-    const FX = CX + 36, FY = CY + 36, FW = CW - 72, FH = CH - 72;
-    ctx.save();
-    ctx.strokeStyle = subClr;
-    ctx.globalAlpha = 0.35;
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(FX, FY, FW, FH);
-    ctx.globalAlpha = 0.2;
-    ctx.lineWidth = 1;
-    ctx.strokeRect(FX + 8, FY + 8, FW - 16, FH - 16);
-    ctx.restore();
-
-    let fSize = FONT_SIZE ? Math.round(FONT_SIZE * 0.88) : 62;
-    if (displayText.length > 60) fSize = Math.round(fSize * 0.68);
-    else if (displayText.length > 35) fSize = Math.round(fSize * 0.8);
-    fSize = Math.round(fSize * sScale);
-
-    ctx.font = `${fSize}px ${cardFont}`;
-    const fLines = wrapText(ctx, displayText, FW - 80);
-    const fLh = fSize * 1.4;
-    const fTotalH = fLines.length * fLh;
-    const fStartY = CY + CH / 2 - fTotalH / 2 - 12;
-
-    ctx.fillStyle = isPlaceholder ? subClr : textClr;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    fLines.forEach((l, i) => {
-      ctx.fillText(l, CX + CW / 2, fStartY + i * fLh + fLh / 2);
-    });
-
-    const fas = Math.max(24, Math.round(fSize * 0.48));
-    ctx.font = `${fas}px ${cardFont}`;
-    ctx.fillStyle = subClr;
-    ctx.textAlign = 'center';
-    ctx.fillText(`✦   ${displayAuthor}   ✦`, CX + CW / 2, fStartY + fTotalH + fas * 1.2);
-    if (showSeal && !isPlaceholder && displayAuthor !== "署名") {
-      drawCinnabarSeal(ctx, displayAuthor, CX + CW / 2 - 21, fStartY + fTotalH + fas * 1.8, 42);
-    }
-
-  } else if (layout === "poster") {
-    ctx.save();
-    ctx.fillStyle = accentClr;
-    ctx.beginPath();
-    ctx.roundRect(CX, CY, 16, CH, [CR, 0, 0, CR]);
-    ctx.fill();
-    ctx.restore();
-
-    const pX = CX + 64, pY = CY + 130;
-    ctx.save();
-    ctx.font = '700 15px system-ui, -apple-system, sans-serif';
-    const tagText = "✦ KKNEWS · 每日一句";
-    const tw = ctx.measureText(tagText).width;
-    ctx.fillStyle = accentClr;
-    ctx.globalAlpha = 0.15;
-    ctx.beginPath();
-    ctx.roundRect(pX, pY, tw + 24, 30, 15);
-    ctx.fill();
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = accentClr;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(tagText, pX + 12, pY + 15);
-    ctx.restore();
-
-    let pSize = FONT_SIZE ? Math.round(FONT_SIZE * 0.92) : 64;
-    if (displayText.length > 60) pSize = Math.round(pSize * 0.68);
-    else if (displayText.length > 35) pSize = Math.round(pSize * 0.8);
-    pSize = Math.round(pSize * sScale);
-
-    ctx.font = `${pSize}px ${cardFont}`;
-    const pLines = wrapText(ctx, displayText, CW - 130);
-    const pLh = pSize * 1.38;
-    const pTotalH = pLines.length * pLh;
-    const pStartY = CY + CH / 2 - pTotalH / 2 + 10;
-
-    ctx.fillStyle = isPlaceholder ? subClr : textClr;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    pLines.forEach((l, i) => {
-      ctx.fillText(l, pX, pStartY + i * pLh + pLh / 2);
-    });
-
-    const pas = Math.max(22, Math.round(pSize * 0.45));
-    ctx.save();
-    ctx.font = `700 ${pas}px system-ui, -apple-system, sans-serif`;
-    const authorStr = "@ " + displayAuthor;
-    const aw = ctx.measureText(authorStr).width;
-    const aBadgeY = pStartY + pTotalH + 28;
-    ctx.fillStyle = isPlaceholder ? subClr : textClr;
-    ctx.beginPath();
-    ctx.roundRect(pX, aBadgeY, aw + 28, pas + 20, 12);
-    ctx.fill();
-    ctx.fillStyle = bg;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(authorStr, pX + 14, aBadgeY + (pas + 20) / 2);
-    ctx.restore();
-    if (showSeal && !isPlaceholder && displayAuthor !== "署名") {
-      drawCinnabarSeal(ctx, displayAuthor, pX + aw + 38, aBadgeY + (pas + 20) / 2 - 20, 40);
-    }
-
-  } else {
-    let size = FONT_SIZE || 70;
-    const tLen = displayText.length;
-    if (tLen > 65) size = Math.round(size * 0.64);
-    else if (tLen > 40) size = Math.round(size * 0.75);
-    else if (tLen > 25) size = Math.round(size * 0.86);
-    size = Math.round(size * sScale);
-
-    const maxLineW = CW - 120;
-    ctx.font = `${size}px ${cardFont}`;
-    const lines = wrapText(ctx, displayText, maxLineW);
-    const lh = size * 1.38;
-    const totalH = lines.length * lh;
-    const startY = CY + CH / 2 - totalH / 2 - 10;
-    let widest = 0;
-    lines.forEach(l => { widest = Math.max(widest, ctx.measureText(l).width); });
-    const startX = CX + (CW - widest) / 2;
-
-    ctx.fillStyle = isPlaceholder ? subClr : textClr;
-    ctx.textBaseline = "middle";
-    ctx.textAlign = "left";
-    lines.forEach((l, i) => {
-      ctx.fillText(l, startX, startY + lh * i + lh / 2);
-    });
-
-    const as = Math.max(24, Math.round(size * 0.48));
-    ctx.font = `${as}px ${cardFont}`;
-    ctx.textAlign = "right";
-    ctx.fillStyle = subClr;
-    ctx.fillText("— " + displayAuthor, startX + widest, startY + totalH + as * 1.1);
-    if (showSeal && !isPlaceholder && displayAuthor !== "署名") {
-      drawCinnabarSeal(ctx, displayAuthor, startX + widest + 16, startY + totalH + as * 0.5, 40);
-    }
-  }
+  KKShared.drawProverbCard(canvas, text, author, style, {
+    fontMap: FONT_MAP,
+    defaultFont: FONT,
+    baseFontSize: FONT_SIZE || 70,
+    shadowBlur: 24,
+    shadowOffsetY: 10,
+  });
 }
 async function ensureFont(text) { try { await document.fonts.load(`40px ${FONT}`, text); } catch {} }
 
@@ -2244,10 +1820,18 @@ async function load(forceRender = false) {
   }
 }
 
+let lastAdminLoadAt = 0;
+const origLoadRef = load;
+load = async function(forceRender = false) {
+  lastAdminLoadAt = Date.now();
+  return origLoadRef(forceRender);
+};
 setInterval(() => {
   if (!document.hidden) load(false);
-}, 30000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) load(false); });
+}, 60000);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && Date.now() - lastAdminLoadAt > 15000) load(false);
+});
 
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fname = r => `${r.id}_${(r.user_email || "").split("@")[0]}.png`;
@@ -2662,16 +2246,10 @@ function renderUsers() {
     const avImgEl = el.querySelector(".u-av-img");
     if (avImgEl) {
       avImgEl.addEventListener("error", () => {
-<<<<<<< Updated upstream
         avImgEl.classList.add("hide");
         if (!el.querySelector(".user-avatar-fallback")) {
           avImgEl.insertAdjacentHTML("afterend", `<div class="user-avatar-circle user-avatar-fallback">${esc(displayName[0]?.toUpperCase() || "U")}</div>`);
         }
-=======
-        avImgEl.src = "/icon.svg";
-        avImgEl.style.objectFit = "contain";
-        avImgEl.style.padding = "4px";
->>>>>>> Stashed changes
       }, { once: true });
     }
     el.querySelectorAll(".u-strip-img").forEach(img => {
@@ -5479,7 +5057,7 @@ if ($("revokeMyDeviceBtn")) {
   $("revokeMyDeviceBtn").onclick = async () => {
     if (!confirm("確定要撤銷此裝置的信任狀態嗎？撤銷後將自動登出，下次登入必須重新輸入驗證碼。")) return;
     try {
-      await fetch("/api/admin/devices/revoke-current", { method: "POST" });
+      await fetch("/api/admin/devices/revoke-current", { method: "POST", headers: H });
       location.replace("/adminusercontrol");
     } catch {
       toast("撤銷失敗，請稍後再試");
@@ -5491,7 +5069,7 @@ if ($("revokeAllDevicesBtn")) {
   $("revokeAllDevicesBtn").onclick = async () => {
     if (!confirm("確定要【強制所有裝置重新驗證】嗎？\n\n所有管理員（包含您與其他管理員）下次登入時，都必須重新向主管信箱取得 6 位數一次性驗證碼。")) return;
     try {
-      const r = await fetch("/api/admin/devices/revoke-all", { method: "POST" });
+      const r = await fetch("/api/admin/devices/revoke-all", { method: "POST", headers: H });
       const j = await r.json().catch(() => ({}));
       if (r.ok) {
         toast("已強制所有裝置下次登入須重新通過驗證碼授權！");
@@ -6237,21 +5815,6 @@ if (fab) {
 }
 
 /* ---------- 管理員 Apple Passkey (WebAuthn) 綁定與管理 ---------- */
-function adminB64urlToUint8(b64url) {
-  const pad = "=".repeat((4 - (b64url.length % 4)) % 4);
-  const b64 = (b64url + pad).replace(/-/g, "+").replace(/_/g, "/");
-  const raw = atob(b64);
-  const out = new Uint8Array(raw.length);
-  for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
-  return out;
-}
-function adminBufToB64url(buf) {
-  const bytes = new Uint8Array(buf);
-  let bin = "";
-  for (let i = 0; i < bytes.byteLength; i++) bin += String.fromCharCode(bytes[i]);
-  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
-}
-
 async function refreshAdminPasskeys() {
   const wrap = $("adminPasskeyListWrap");
   if (!wrap) return;
@@ -6300,67 +5863,7 @@ if ($("bindAdminPasskeyBtn")) {
     btn.disabled = true;
     btn.textContent = "🔑 請在系統視窗驗證 Face ID / Touch ID...";
     try {
-      const optRes = await fetch("/api/passkey/register-options", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "X-Requested-With": "fetch" },
-        body: JSON.stringify({ scope: "admin" }),
-      });
-      const opts = await optRes.json().catch(() => ({}));
-      if (!optRes.ok || !opts.challenge) throw new Error(opts.error || "無法初始化 Passkey 綁定");
-
-      const publicKey = {
-        challenge: adminB64urlToUint8(opts.challenge),
-        rp: opts.rp,
-        user: {
-          id: adminB64urlToUint8(opts.user.id),
-          name: opts.user.name,
-          displayName: opts.user.displayName,
-        },
-        pubKeyCredParams: opts.pubKeyCredParams,
-        authenticatorSelection: opts.authenticatorSelection,
-        timeout: opts.timeout || 60000,
-      };
-      if (Array.isArray(opts.excludeCredentials) && opts.excludeCredentials.length) {
-        publicKey.excludeCredentials = opts.excludeCredentials.map(c => ({
-          id: adminB64urlToUint8(c.id),
-          type: "public-key",
-        }));
-      }
-
-      const cred = await navigator.credentials.create({ publicKey });
-      if (!cred) throw new Error("已取消 Passkey 綁定");
-
-      let pubKeyB64 = "";
-      let pubKeyAlg = -7;
-      try {
-        if (cred.response.getPublicKey) {
-          const pkBuf = cred.response.getPublicKey();
-          if (pkBuf) pubKeyB64 = adminBufToB64url(pkBuf);
-        }
-        if (cred.response.getPublicKeyAlgorithm) {
-          pubKeyAlg = cred.response.getPublicKeyAlgorithm();
-        }
-      } catch {}
-
-      const verRes = await fetch("/api/passkey/register-verify", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "X-Requested-With": "fetch" },
-        body: JSON.stringify({
-          challengeToken: opts.challengeToken,
-          credential: {
-            id: cred.id,
-            rawId: adminBufToB64url(cred.rawId),
-            type: cred.type,
-            clientDataJSON: adminBufToB64url(cred.response.clientDataJSON),
-            attestationObject: adminBufToB64url(cred.response.attestationObject),
-            publicKey: pubKeyB64,
-            publicKeyAlgorithm: pubKeyAlg,
-            transports: cred.response.getTransports ? cred.response.getTransports() : ["internal", "hybrid"],
-          },
-        }),
-      });
-      const vj = await verRes.json().catch(() => ({}));
-      if (!verRes.ok || !vj.ok) throw new Error(vj.error || "Passkey 儲存失敗");
+      await KKShared.registerPasskey("admin");
       toast("✓ 已成功綁定 Passkey 通行密鑰！下次可直接以 Face ID / Touch ID 登入後台");
       refreshAdminPasskeys();
     } catch (e) {

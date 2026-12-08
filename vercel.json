@@ -1,7 +1,7 @@
 {
   "functions": {
     "api/index.js": {
-      "includeFiles": "{views/**,icon.svg,node_modules/jszip/dist/jszip.min.js}"
+      "includeFiles": "{views/**,node_modules/jszip/dist/jszip.min.js}"
     }
   },
   "headers": [

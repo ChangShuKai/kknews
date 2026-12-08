@@ -296,9 +296,6 @@ html {
   -webkit-text-size-adjust: 100%;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   scroll-behavior: smooth;
-}
-
-html {
   zoom: var(--app-zoom, 1);
   overflow-x: hidden;
   box-sizing: border-box;
@@ -2012,7 +2009,6 @@ img {
   color: var(--ink-tertiary);
   font-style: italic;
 }
-<<<<<<< Updated upstream
 img.brand-icon, .brand-icon {
   width: 28px !important;
   height: 28px !important;
@@ -2029,7 +2025,8 @@ img.entry-gate-icon, .entry-gate-icon {
   max-height: 40px !important;
   border-radius: 12px;
   object-fit: contain;
-=======
+  flex-shrink: 0;
+}
 /* 向量圖、Icon 與標章保持完整等比不被裁切或變形 */
 img[src$=".svg"],
 img[src*=".svg?"],
@@ -2039,7 +2036,6 @@ img.entry-gate-icon,
 .brand svg,
 .login-brand img {
   object-fit: contain !important;
->>>>>>> Stashed changes
   flex-shrink: 0;
 }
 img.av,

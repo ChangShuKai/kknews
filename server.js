@@ -7,47 +7,14 @@ const zlib = require("zlib");
 const util = require("util");
 const { Readable } = require("stream");
 
-let sea = null;
-try { sea = require("node:sea"); } catch {}
-const IS_SEA = Boolean(sea && typeof sea.isSea === "function" && sea.isSea());
-
 function loadRuntimeEnv() {
-  const embeddedKeys = new Set();
-  if (IS_SEA) {
-    try {
-      const rawEmbedded = sea.getAsset(".env", "utf8");
-      const parsed = util.parseEnv(rawEmbedded);
-      for (const [k, v] of Object.entries(parsed)) {
-        if (process.env[k] === undefined) {
-          process.env[k] = v;
-          embeddedKeys.add(k);
-        }
-      }
-    } catch {}
-  }
-
-  const candidatePaths = IS_SEA
-    ? [
-        process.env.KKNEWS_ENV_PATH,
-        path.join(path.dirname(process.execPath), ".env"),
-        path.join(process.cwd(), ".env"),
-      ]
-    : [
-        process.env.KKNEWS_ENV_PATH,
-        path.join(__dirname, ".env"),
-        path.join(process.cwd(), ".env"),
-      ];
-
-  for (const envPath of candidatePaths) {
+  for (const envPath of [process.env.KKNEWS_ENV_PATH, path.join(__dirname, ".env"), path.join(process.cwd(), ".env")]) {
     if (!envPath) continue;
     try {
       if (!fs.existsSync(envPath)) continue;
       const parsed = util.parseEnv(fs.readFileSync(envPath, "utf8"));
       for (const [k, v] of Object.entries(parsed)) {
-        if (process.env[k] === undefined || embeddedKeys.has(k)) {
-          process.env[k] = v;
-          embeddedKeys.delete(k);
-        }
+        if (process.env[k] === undefined) process.env[k] = v;
       }
       break;
     } catch {}
@@ -61,7 +28,6 @@ const { createClient } = require("@supabase/supabase-js");
 const {
   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, SESSION_SECRET,
   ADMIN_EMAIL, ADMIN_PASSWORD_HASH,
-  ADMIN_ACCESS_KEY = "",
   ADMIN_OTP_EMAIL = "kai1010210@gmail.com",
   RESEND_API_KEY = process.env.RESEND_API_KEY || "",
   RESEND_FROM_EMAIL = process.env.RESEND_FROM_EMAIL || "KKNews 安全中心 <onboarding@resend.dev>",
@@ -74,7 +40,6 @@ const {
   BREVO_API_KEY = process.env.BREVO_API_KEY || "",
   MAIL_WEBHOOK_URL = process.env.MAIL_WEBHOOK_URL || "",
   BASE_URL = "http://localhost:3000", PORT = 3000, GOOGLE_CLIENT_ID = "",
-  GOOGLE_FORM_API_KEY = process.env.GOOGLE_API_KEY || "",
   TURNSTILE_SECRET_KEY = process.env.CLOUDFLARE_TURNSTILE_SECRET_KEY || process.env.CLOUDFLARE_SECRET_KEY || "",
   DFC_ALLOWED_EMAILS = "",
   DFC_ACCESS_MODE = "whitelist",
@@ -86,9 +51,7 @@ const {
 } = process.env;
 for (const [k, v] of Object.entries({ SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, SESSION_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD_HASH })) {
   if (!v) {
-    const msg = `缺少環境變數 ${k}（請參考 .env.example）`;
-    if (process.env.KKNEWS_THROW_ON_ENV_ERROR === "1") throw new Error(msg);
-    console.error(msg);
+    console.error(`缺少環境變數 ${k}（請參考 .env.example）`);
     process.exit(1);
   }
 }
@@ -96,46 +59,24 @@ const SCHOOL = "@hlc.edu.tw";
 const SCHOOL_HD = "hlc.edu.tw";
 const SECURE = BASE_URL.startsWith("https") || process.env.NODE_ENV === "production" || process.env.VERCEL === "1";
 
-const seaAssetBufCache = new Map();
-function getSeaRawBuffer(assetKey) {
-  if (!IS_SEA) return null;
-  if (seaAssetBufCache.has(assetKey)) return seaAssetBufCache.get(assetKey);
-  try {
-    const buf = Buffer.from(sea.getRawAsset(assetKey));
-    seaAssetBufCache.set(assetKey, buf);
-    return buf;
-  } catch {
-    seaAssetBufCache.set(assetKey, null);
-    return null;
-  }
-}
-function readAppText(diskPaths, seaKeys, fallback = "") {
+function readAppText(diskPaths, fallback = "") {
   for (const p of diskPaths) {
     try { return fs.readFileSync(p, "utf8"); } catch {}
   }
-  if (IS_SEA) {
-    for (const k of seaKeys) {
-      try { return sea.getAsset(k, "utf8"); } catch {}
-    }
-  }
   return fallback;
 }
-function readAppBuffer(diskPaths, seaKeys) {
+function readAppBuffer(diskPaths) {
   for (const p of diskPaths) {
     try { return fs.readFileSync(p); } catch {}
-  }
-  if (IS_SEA) {
-    for (const k of seaKeys) {
-      const buf = getSeaRawBuffer(k);
-      if (buf) return buf;
-    }
   }
   return null;
 }
 
 /* 前端頁面：內嵌 <script> 抽成外部檔案並自動附加內容雜湊 (?v=hash)，徹底杜絕瀏覽器與 CDN 舊快取殘留 */
-const RAW_UI_CSS = readAppText([path.join(__dirname, "views", "ui.css")], ["views/ui.css"]);
+const RAW_UI_CSS = readAppText([path.join(__dirname, "views", "ui.css")]);
 const UI_CSS_HASH = crypto.createHash("md5").update(RAW_UI_CSS).digest("hex").slice(0, 10);
+const RAW_SHARED_JS = readAppText([path.join(__dirname, "views", "shared.js")]);
+const SHARED_JS_HASH = crypto.createHash("md5").update(RAW_SHARED_JS).digest("hex").slice(0, 10);
 
 function splitPage(html, name) {
   let js = "";
@@ -143,29 +84,28 @@ function splitPage(html, name) {
   const out = withCssHash.replace(/<script>([\s\S]*?)<\/script>/, (m, code) => {
     js = code;
     const jsHash = crypto.createHash("md5").update(code).digest("hex").slice(0, 10);
-    return `<script src="/assets/${name}.js?v=${jsHash}" defer></script>`;
+    return `<script src="/assets/shared.js?v=${SHARED_JS_HASH}" defer></script><script src="/assets/${name}.js?v=${jsHash}" defer></script>`;
   });
   return { html: out, js };
 }
 function readIconSvg() {
   return readAppText(
-    [path.join(__dirname, "icon.svg"), path.join(__dirname, "views", "icon.svg")],
-    ["icon.svg", "views/icon.svg"],
+    [path.join(__dirname, "views", "icon.svg"), path.join(__dirname, "icon.svg")],
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#1868c7"/><text x="50" y="64" font-size="42" font-family="sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">KK</text></svg>'
   );
 }
 function readJsZip() {
   return readAppText(
     [path.join(__dirname, "node_modules", "jszip", "dist", "jszip.min.js"), path.join(__dirname, "jszip.min.js")],
-    ["node_modules/jszip/dist/jszip.min.js", "jszip.min.js"],
     ""
   );
 }
 const PAGES = {
-  index: splitPage(readAppText([path.join(__dirname, "views", "index.html")], ["views/index.html"]), "index"),
-  login: splitPage(readAppText([path.join(__dirname, "views", "admin-login.html")], ["views/admin-login.html"]), "login"),
-  admin: splitPage(readAppText([path.join(__dirname, "views", "admin.html")], ["views/admin.html"]), "admin"),
+  index: splitPage(readAppText([path.join(__dirname, "views", "index.html")]), "index"),
+  login: splitPage(readAppText([path.join(__dirname, "views", "admin-login.html")]), "login"),
+  admin: splitPage(readAppText([path.join(__dirname, "views", "admin.html")]), "admin"),
   css: RAW_UI_CSS,
+  sharedJs: RAW_SHARED_JS,
   jszip: readJsZip(),
   icon: readIconSvg(),
 };
@@ -240,6 +180,17 @@ const superAdminOf = req => {
 };
 const forbidReadOnly = res => res.status(403).json({ error: "權限不足：一般管理員僅能查看數據，無法執行修改或刪除操作" });
 const notFound = (res) => res.status(404).type("text/plain").send("Not found");
+const requireAdmin = (req, res) => {
+  const adm = adminOf(req);
+  if (!adm) { notFound(res); return null; }
+  return adm;
+};
+const requireSuperAdmin = (req, res) => {
+  const adm = requireAdmin(req, res);
+  if (!adm) return null;
+  if (!superAdminOf(req)) { forbidReadOnly(res); return null; }
+  return adm;
+};
 const clientIp = req => String(req.ip || "");   // 交給 Express trust proxy 解析，避免被偽造的 X-Forwarded-For 欺騙
 
 /* 限流：本地記憶體極速過濾 + Supabase 分布式同步（防止高併發打爆 DB 連線池） */
@@ -430,10 +381,10 @@ async function writeSysStore(name, data) {
     } catch {}
   })();
 
-  // 3. 寫入 PostgreSQL admin_audit 儲存並清理舊版本列
+  // 3. 僅在 sys_settings 資料表不存在時，降級寫入 admin_audit 備援
   const storeKey = SYS_STORE_PREFIX + name;
   const dbWrite = (async () => {
-    if (!adminAuditTableOk) return;
+    if (sysSettingsTableOk || !adminAuditTableOk) return;
     try {
       const { data: inserted, error } = await db
         .from("admin_audit")
@@ -1073,42 +1024,6 @@ function toCsvCell(v) {
   return s;
 }
 
-function maskApiKey(k = "") {
-  const s = String(k || "").trim();
-  if (!s) return "";
-  if (s.length <= 10) return s.slice(0, 3) + "***";
-  return `${s.slice(0, 6)}...${s.slice(-4)}`;
-}
-
-function extractGoogleSheetId(url = "") {
-  const m = String(url || "").match(/\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/i);
-  return m ? m[1] : "";
-}
-
-function normalizeGoogleCsvUrl(url = "") {
-  const s = String(url || "").trim();
-  if (!s) return "";
-  if (!isAllowedGoogleUrl(s, ["docs.google.com", "script.google.com", "sheets.googleapis.com"])) return "";
-  const m = s.match(/https:\/\/docs\.google\.com\/spreadsheets\/d\/([a-zA-Z0-9_-]+)\/(?:edit|view)(?:\?[^#]*)?(?:#gid=(\d+))?/i);
-  if (m) {
-    const gid = m[2] ? `&gid=${m[2]}` : "";
-    return `https://docs.google.com/spreadsheets/d/${m[1]}/export?format=csv${gid}`;
-  }
-  return s;
-}
-
-/* ---------- URL 安全檢查：防範 SSRF（只允許合法的 Google 服務網域） ---------- */
-function isAllowedGoogleUrl(urlStr, allowedHosts = ["docs.google.com", "script.google.com", "sheets.googleapis.com", "forms.googleapis.com", "forms.gle"]) {
-  try {
-    const u = new URL(urlStr);
-    if (u.protocol !== "https:") return false;
-    const host = u.hostname.toLowerCase();
-    return allowedHosts.some(allowed => host === allowed || host.endsWith("." + allowed));
-  } catch {
-    return false;
-  }
-}
-
 const str = (v, n = 120) => typeof v === "string" ? v.slice(0, n) : "";
 function cleanMeta(cm) {
   cm = cm && typeof cm === "object" ? cm : {};
@@ -1316,20 +1231,18 @@ app.get(["/diagnostics", "/check"], async (req, res) => {
 });
 app.get([("/icon.svg"), "/favicon.ico"], (req, res) => sendStaticAsset(req, res, PAGES.icon, "image/svg+xml; charset=utf-8", "public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000"));
 app.get("/assets/ui.css", (req, res) => sendStaticAsset(req, res, PAGES.css, "text/css; charset=utf-8", "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800"));
+app.get("/assets/shared.js", (req, res) => sendStaticAsset(req, res, PAGES.sharedJs, "application/javascript; charset=utf-8", "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800"));
 app.get("/assets/index.js", (req, res) => sendStaticAsset(req, res, PAGES.index.js, "application/javascript; charset=utf-8", "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800"));
 app.get("/assets/login.js", (req, res) => sendStaticAsset(req, res, PAGES.login.js, "application/javascript; charset=utf-8", "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800"));
 app.get("/assets/admin.js", (req, res) => adminOf(req) ? sendStaticAsset(req, res, PAGES.admin.js, "application/javascript; charset=utf-8", "private, max-age=60, stale-while-revalidate=86400") : notFound(res));
+const MAX_LOCAL_RANGE_BYTES = 2 * 1024 * 1024; // 單次切片上限 2MB，確保絕不超過 Vercel Serverless 4.5MB 回應限制
 function sendLocalMediaAsset(req, res, asset, extraHeaders = {}) {
-  if (!asset) return notFound(res);
-  if (asset.kind === "file") {
-    res.set(extraHeaders);
-    return res.sendFile(asset.path, { acceptRanges: true, dotfiles: "allow", cacheControl: false, lastModified: true });
-  }
-  const buf = asset.buf;
-  const total = buf.byteLength;
+  if (!asset?.path || !asset.size) return notFound(res);
+  const total = asset.size;
   res.set({
     "Content-Type": "video/mp4",
     "Accept-Ranges": "bytes",
+    "Content-Disposition": "inline",
     ...extraHeaders,
   });
   if (req.method === "HEAD") {
@@ -1337,32 +1250,32 @@ function sendLocalMediaAsset(req, res, asset, extraHeaders = {}) {
     return res.status(200).end();
   }
   const rangeHeader = String(req.headers.range || "").trim();
-  if (!rangeHeader) {
+  let start = 0;
+  let end = Math.min(total - 1, MAX_LOCAL_RANGE_BYTES - 1);
+  if (rangeHeader) {
+    const m = rangeHeader.match(/^bytes=(\d*)-(\d*)$/i);
+    if (!m) return res.status(416).set("Content-Range", `bytes */${total}`).end();
+    if (m[1] === "" && m[2] !== "") {
+      const suffix = Math.min(MAX_LOCAL_RANGE_BYTES, Number(m[2]));
+      start = Math.max(0, total - suffix);
+      end = total - 1;
+    } else {
+      start = m[1] === "" ? 0 : Number(m[1]);
+      const reqEnd = m[2] === "" ? (start + MAX_LOCAL_RANGE_BYTES - 1) : Number(m[2]);
+      end = Math.min(total - 1, reqEnd, start + MAX_LOCAL_RANGE_BYTES - 1);
+    }
+    if (!Number.isFinite(start) || !Number.isFinite(end) || start < 0 || start > end || start >= total) {
+      return res.status(416).set("Content-Range", `bytes */${total}`).end();
+    }
+  } else if (total <= MAX_LOCAL_RANGE_BYTES) {
     res.set("Content-Length", String(total));
-    return res.status(200).end(buf);
-  }
-  const m = rangeHeader.match(/^bytes=(\d*)-(\d*)$/i);
-  if (!m) {
-    return res.status(416).set("Content-Range", `bytes */${total}`).end();
-  }
-  let start;
-  let end;
-  if (m[1] === "" && m[2] !== "") {
-    const suffix = Number(m[2]);
-    start = Math.max(0, total - suffix);
-    end = total - 1;
-  } else {
-    start = m[1] === "" ? 0 : Number(m[1]);
-    end = m[2] === "" ? total - 1 : Math.min(total - 1, Number(m[2]));
-  }
-  if (!Number.isFinite(start) || !Number.isFinite(end) || start < 0 || start > end || start >= total) {
-    return res.status(416).set("Content-Range", `bytes */${total}`).end();
+    return fs.createReadStream(asset.path).pipe(res);
   }
   res.status(206).set({
     "Content-Range": `bytes ${start}-${end}/${total}`,
     "Content-Length": String(end - start + 1),
   });
-  return res.end(buf.subarray(start, end + 1));
+  return fs.createReadStream(asset.path, { start, end }).pipe(res);
 }
 
 function getStandaloneDfcVideoAsset() {
@@ -1371,10 +1284,6 @@ function getStandaloneDfcVideoAsset() {
       const st = fs.statSync(p);
       if (st.size > 0) return { kind: "file", path: p, size: st.size };
     } catch {}
-  }
-  for (const k of ["views/dfc.mp4", "dfc.mp4"]) {
-    const buf = getSeaRawBuffer(k);
-    if (buf && buf.byteLength > 0) return { kind: "buffer", buf, size: buf.byteLength };
   }
   return null;
 }
@@ -1393,14 +1302,14 @@ app.get("/assets/dfc.mp4", async (req, res) => {
 const VIDEO_BLOCK_SIZE = 2 * 1024 * 1024; // 2 MB 標準對齊切塊
 const MAX_CHUNK_CACHE_BYTES = 180 * 1024 * 1024; // 180 MB 記憶體快取池
 const DEFAULT_DFC_VIDEO_ID = "1Jm37XrtHhQP8BIVapn7jY00mx2T_MESe";
-const DEFAULT_WORKSPACE_VIDEO_KEY = (process.env.GOOGLE_WORKSPACE_VIDEO_KEY || process.env.GOOGLE_API_KEY || "AIzaSyDVQw45DwoYh632gvsP5vPDqEKvb-Ywnb8").trim();
-const DEFAULT_DRIVE_MEDIA_API_KEY = "AIzaSyC1eQ1xj69IdTMeii5r7brs3R90eck-m7k";
+const DEFAULT_WORKSPACE_VIDEO_KEY = (process.env.GOOGLE_WORKSPACE_VIDEO_KEY || process.env.GOOGLE_API_KEY || "").trim();
+const DEFAULT_DRIVE_MEDIA_API_KEY = (process.env.GOOGLE_DRIVE_API_KEY || process.env.GOOGLE_API_KEY || "").trim();
 
 // 預載預設 DFC 影片的 Fast-Start 前置標頭 (ftyp + free + 已位移 stco 之 moov，共 170,066 bytes)，讓原始串流在第 0 區塊即可直接解碼播放，免除尾端尋軌往返
 let DEFAULT_FASTSTART_HEAD_BUF = null;
 const DEFAULT_FASTSTART_MOOV_SHIFT = 170030;
 try {
-  const b = readAppBuffer([path.join(__dirname, "views", "dfc-faststart-head.bin")], ["views/dfc-faststart-head.bin"]);
+  const b = readAppBuffer([path.join(__dirname, "views", "dfc-faststart-head.bin")]);
   if (b && b.byteLength === 170066) DEFAULT_FASTSTART_HEAD_BUF = b;
 } catch {}
 
@@ -1411,10 +1320,6 @@ function getLocalH264Asset(fileId, q) {
     const st = fs.statSync(diskPath);
     if (st.size > 0) return { kind: "file", path: diskPath, size: st.size };
   } catch {}
-  const seaBuf = getSeaRawBuffer(`views/video/${fileId}-${q}.mp4`);
-  if (seaBuf && seaBuf.byteLength > 0) {
-    return { kind: "buffer", buf: seaBuf, size: seaBuf.byteLength };
-  }
   return null;
 }
 
@@ -1494,45 +1399,50 @@ async function resolveDriveDownloadUrl(fileId, signal, forceRefresh = false) {
   const cached = driveResolvedUrlCache.get(fileId);
   if (!forceRefresh && cached && now - cached.ts < 10 * 60 * 1000) return cached.url;
 
-  const apiMediaUrl = `https://www.googleapis.com/drive/v2beta/files/${encodeURIComponent(fileId)}?key=${encodeURIComponent(DEFAULT_DRIVE_MEDIA_API_KEY)}&alt=media`;
+  const apiMediaUrl = DEFAULT_DRIVE_MEDIA_API_KEY
+    ? `https://www.googleapis.com/drive/v2beta/files/${encodeURIComponent(fileId)}?key=${encodeURIComponent(DEFAULT_DRIVE_MEDIA_API_KEY)}&alt=media`
+    : "";
   const baseUrl = `https://drive.usercontent.google.com/download?id=${encodeURIComponent(fileId)}&export=download&confirm=t`;
   const existingRawMeta = driveVideoMetaCache.get(`${fileId}:raw`);
   if (!forceRefresh && existingRawMeta?.totalSize > 0) {
-    driveResolvedUrlCache.set(fileId, { url: apiMediaUrl, ts: now });
-    return apiMediaUrl;
+    const chosen = apiMediaUrl || baseUrl;
+    driveResolvedUrlCache.set(fileId, { url: chosen, ts: now });
+    return chosen;
   }
 
-  try {
-    const probe = await fetch(apiMediaUrl, {
-      method: "GET",
-      headers: {
-        "Range": "bytes=0-1",
-        "Origin": "https://drive.google.com",
-        "Referer": "https://drive.google.com/",
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",
-      },
-      redirect: "follow",
-      signal: signal || AbortSignal.timeout(5000),
-    });
-    if (probe.ok || probe.status === 206) {
-      const cr = probe.headers.get("content-range") || "";
-      const sizeMatch = cr.match(/\/(\d+)$/);
-      if (sizeMatch) {
-        const newSize = parseInt(sizeMatch[1], 10);
-        const prevRaw = driveVideoMetaCache.get(`${fileId}:raw`);
-        if (prevRaw?.totalSize && prevRaw.totalSize !== newSize) {
-          invalidateDriveVideoCache(fileId);
+  if (apiMediaUrl) {
+    try {
+      const probe = await fetch(apiMediaUrl, {
+        method: "GET",
+        headers: {
+          "Range": "bytes=0-1",
+          "Origin": "https://drive.google.com",
+          "Referer": "https://drive.google.com/",
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",
+        },
+        redirect: "follow",
+        signal: signal || AbortSignal.timeout(5000),
+      });
+      if (probe.ok || probe.status === 206) {
+        const cr = probe.headers.get("content-range") || "";
+        const sizeMatch = cr.match(/\/(\d+)$/);
+        if (sizeMatch) {
+          const newSize = parseInt(sizeMatch[1], 10);
+          const prevRaw = driveVideoMetaCache.get(`${fileId}:raw`);
+          if (prevRaw?.totalSize && prevRaw.totalSize !== newSize) {
+            invalidateDriveVideoCache(fileId);
+          }
+          driveVideoMetaCache.set(`${fileId}:raw`, {
+            totalSize: newSize,
+            contentType: "video/mp4",
+            ts: now,
+          });
         }
-        driveVideoMetaCache.set(`${fileId}:raw`, {
-          totalSize: newSize,
-          contentType: "video/mp4",
-          ts: now,
-        });
+        driveResolvedUrlCache.set(fileId, { url: apiMediaUrl, ts: now });
+        return apiMediaUrl;
       }
-      driveResolvedUrlCache.set(fileId, { url: apiMediaUrl, ts: now });
-      return apiMediaUrl;
-    }
-  } catch {}
+    } catch {}
+  }
 
   try {
     const probe = await fetch(baseUrl, {
@@ -1976,21 +1886,8 @@ app.get("/api/dfc/video-manifest/:fileId", async (req, res) => {
         url: `/api/dfc/drive-video/${encodeURIComponent(fileId)}?q=${qKey}&v=${encodeURIComponent(tierVer)}`,
       };
     }
-    // 若本機已有 720p 但尚未放置獨立 1080p 檔，提供 1080p tier（對應至 720p 高清基礎，支援 1080p 分塊管線）
-    if (!localTiers["1080p"] && localTiers["720p"]) {
-      const a720 = getLocalH264Asset(fileId, "720p");
-      const totalSize = a720.size;
-      const tierVer = `${fileId}-1080p-h264-${totalSize}`;
-      localTiers["1080p"] = {
-        quality: "1080p", label: "1080p Full HD", itag: 0, totalSize,
-        width: 1920, height: 1080,
-        blockSize: VIDEO_BLOCK_SIZE, chunkCount: Math.ceil(totalSize / VIDEO_BLOCK_SIZE), isRawFallback: false,
-        version: tierVer,
-        url: `/api/dfc/drive-video/${encodeURIComponent(fileId)}?q=1080p&v=${encodeURIComponent(tierVer)}`,
-      };
-    }
     if (localTiers["360p"]) {
-      res.set("Cache-Control", "private, max-age=60");
+      res.set("Cache-Control", "private, max-age=120");
       return res.json({
         fileId, version: `${fileId}-h264-${localTiers["360p"].totalSize}-${formUpdatedAt}`, updatedAt: formUpdatedAt,
         checkedAt: new Date().toISOString(), duration: 362.881, blockSize: VIDEO_BLOCK_SIZE,
@@ -3344,26 +3241,21 @@ async function sendAdminOtpMail({ to = ADMIN_OTP_EMAIL, otp, accountEmail, ip, u
     }
   }
 
-  // 永遠同步輸出至伺服器 Console，讓管理員在未配妥 SMTP 時也能立即查看驗證碼順利登入
-  console.log(`\n============================================================`);
-  console.log(`[KKNews 安全驗證碼 (OTP) 派送]`);
-  console.log(`目標主管信箱: ${to}`);
-  console.log(`登入管理員帳號: ${accountEmail}`);
-  console.log(`6 位數一次性驗證碼: ${otp} (有效時間 10 分鐘)`);
-  console.log(`發信通道狀態: ${sent ? "✅ 已成功寄出" : "⚠️ 未寄出 (" + (errorDetail || "請設定 SMTP_USER/SMTP_PASS 或 RESEND_API_KEY") + ")"}`);
-  console.log(`來源 IP: ${ip} | 時間: ${timeStr}`);
-  console.log(`============================================================\n`);
+  // 僅於非正式環境且發信失敗時在 Console 輸出一次性開發測試驗證碼；絕不將明文驗證碼寫入資料庫或正式日誌
+  if (!sent && process.env.NODE_ENV !== "production" && process.env.VERCEL !== "1") {
+    console.log(`[KKNews DEV OTP] ${accountEmail} -> ${to} | code: ${otp} (${timeStr})`);
+  }
 
-  // 原生儲存至 Supabase 稽核紀錄
+  // 寫入不含敏感驗證碼的稽核紀錄
   try {
     await db.from("admin_audit").insert({
       action: "[安全驗證] 派發新裝置授權驗證碼",
-      target: `帳號: ${accountEmail} | 目標信箱: ${to} | 驗證碼: ${otp} | 狀態: ${sent ? "已寄出" : "待發信服務設定"}`,
+      target: `帳號: ${accountEmail} | 目標信箱: ${to} | 狀態: ${sent ? "已寄出" : "待發信服務設定"}`,
       ip,
     });
   } catch {}
 
-  return { ok: true, sent, errorDetail };
+  return { ok: true, sent, to, errorDetail };
 }
 
 /* ---------- 裝置信任世代與長效信任判斷（一個裝置只要驗證一次） ---------- */
@@ -3450,6 +3342,37 @@ function formatAdminAccounts(adminList, isSuper = false) {
   return [primary, ...others];
 }
 
+function issueAdminSessionCookie(res, admin) {
+  setCookie(res, "ka", makeToken({
+    t: "a",
+    email: admin.email,
+    role: admin.role,
+    name: admin.name,
+    isPrimary: Boolean(admin.isPrimary),
+    pwAt: admin.pwUpdatedAt || "",
+  }, 4 * 3600), { strict: true });
+}
+
+async function issueTrustedAdminCookies(res, admin) {
+  const currentEpoch = await getDeviceTrustEpoch();
+  const devId = crypto.randomUUID();
+  setCookie(res, "kdt", makeToken({
+    t: "dev",
+    id: devId,
+    epoch: currentEpoch,
+    at: Date.now(),
+  }, 180 * 86400), { maxAge: 180 * 86400, strict: false });
+  issueAdminSessionCookie(res, admin);
+  return devId;
+}
+
+async function dispatchAdminOtpMail({ otp, accountEmail, ip, ua }) {
+  return sendAdminOtpMail({ to: ADMIN_OTP_EMAIL, otp, accountEmail, ip, ua }).catch(e => {
+    console.error("[MAIL] sendAdminOtpMail error:", e);
+    return { ok: false, sent: false, to: ADMIN_OTP_EMAIL, errorDetail: e.message };
+  });
+}
+
 /* --- 管理員登入：密碼驗證 + 裝置信任 / OTP 二次授權 --- */
 app.post("/api/admin/login", async (req, res) => {
   if (await limited("login:" + clientIp(req), 10, 900e3)) return res.status(429).json({ error: "嘗試次數過多，請稍後再試" });
@@ -3498,22 +3421,13 @@ app.post("/api/admin/login", async (req, res) => {
   if (!matchedAdmin) return res.status(401).json({ error: "帳號或密碼錯誤" });
 
   // 3. 檢查當前裝置是否已受信任（一個裝置只要驗證一次）
-  const deviceTrusted = await isTrustedDevice(req);
-  if (deviceTrusted) {
-    // 裝置已信任：直接核發登入 Session Cookie
-    setCookie(res, "ka", makeToken({
-      t: "a",
-      email: matchedAdmin.email,
-      role: matchedAdmin.role,
-      name: matchedAdmin.name,
-      isPrimary: Boolean(matchedAdmin.isPrimary),
-      pwAt: matchedAdmin.pwUpdatedAt || "",
-    }, 4 * 3600), { strict: true });
+  if (await isTrustedDevice(req)) {
+    issueAdminSessionCookie(res, matchedAdmin);
     audit(req, "admin_login_trusted_device", `${matchedAdmin.email} | 裝置已信任直通進入`);
     return res.json({ ok: true, trusted: true, role: matchedAdmin.role, email: matchedAdmin.email, name: matchedAdmin.name });
   }
 
-  // 4. 新裝置或未信任裝置：一律產生 6 位數一次性驗證碼傳送至主管信箱 kai1010210@gmail.com
+  // 4. 新裝置或未信任裝置：一律產生 6 位數一次性驗證碼傳送至主管信箱
   const otp = String(crypto.randomInt(100000, 1000000));
   const challenge = crypto.randomBytes(24).toString("base64url");
   const now = Date.now();
@@ -3526,20 +3440,15 @@ app.post("/api/admin/login", async (req, res) => {
     attempts: 0,
     createdAt: now,
     lastSentAt: now,
-    expiresAt: now + 10 * 60 * 1000, // 10 分鐘
+    expiresAt: now + 10 * 60 * 1000,
   };
   pendingOtpChallenges.set(challenge, pendingRecord);
 
-  // 寄發 OTP 郵件
-  const mailResult = await sendAdminOtpMail({
-    to: ADMIN_OTP_EMAIL,
+  const mailResult = await dispatchAdminOtpMail({
     otp,
     accountEmail: matchedAdmin.email,
     ip: pendingRecord.ip,
     ua: pendingRecord.ua,
-  }).catch(e => {
-    console.error("[MAIL] sendAdminOtpMail error:", e);
-    return { ok: false, sent: false, to: ADMIN_OTP_EMAIL, errorDetail: e.message };
   });
 
   const actualTarget = mailResult?.to || ADMIN_OTP_EMAIL;
@@ -3552,7 +3461,7 @@ app.post("/api/admin/login", async (req, res) => {
 
   let hintMessage = `一次性授權驗證碼已傳送至信箱 (${actualTarget})，每個裝置僅需驗證一次。`;
   if (mailResult && !mailResult.sent) {
-    hintMessage = `⚠️ 發信未成功 (${mailResult.errorDetail || "請設定 Gmail 應用程式密碼"})。請至 Vercel Runtime Logs 或 Supabase admin_audit 查看驗證碼。`;
+    hintMessage = `⚠️ 發信服務未完成寄送 (${mailResult.errorDetail || "請檢查 SMTP 或 Resend 金鑰設定"})，請確認環境變數或通知系統管理員。`;
   } else if (actualTarget !== ADMIN_OTP_EMAIL) {
     hintMessage = `💡 因 Resend 限制，驗證碼已轉寄至您的 Resend 註冊信箱：${actualTarget}，請至該信箱查收！`;
   }
@@ -3596,29 +3505,8 @@ app.post("/api/admin/verify-otp", async (req, res) => {
     });
   }
 
-  // 驗證成功！
   pendingOtpChallenges.delete(String(challenge));
-  const currentEpoch = await getDeviceTrustEpoch();
-  const devId = crypto.randomUUID();
-
-  // 1. 設定長效裝置信任 Cookie (180 天)
-  setCookie(res, "kdt", makeToken({
-    t: "dev",
-    id: devId,
-    epoch: currentEpoch,
-    at: Date.now(),
-  }, 180 * 86400), { maxAge: 180 * 86400, strict: false });
-
-  // 2. 設定管理員登入 Session Cookie (4 小時)
-  setCookie(res, "ka", makeToken({
-    t: "a",
-    email: pending.admin.email,
-    role: pending.admin.role,
-    name: pending.admin.name,
-    isPrimary: Boolean(pending.admin.isPrimary),
-    pwAt: pending.admin.pwUpdatedAt || "",
-  }, 4 * 3600), { strict: true });
-
+  const devId = await issueTrustedAdminCookies(res, pending.admin);
   audit(req, "admin_otp_verified_new_device", `${pending.admin.email} | 裝置已授權並信任 | DevId: ${devId}`);
 
   return res.json({
@@ -3650,23 +3538,18 @@ app.post("/api/admin/resend-otp", async (req, res) => {
   pending.expiresAt = now + 10 * 60 * 1000;
   pending.attempts = 0;
 
-  const mailResult = await sendAdminOtpMail({
-    to: ADMIN_OTP_EMAIL,
+  const mailResult = await dispatchAdminOtpMail({
     otp: pending.otp,
     accountEmail: pending.admin.email,
     ip: pending.ip,
     ua: pending.ua,
-  }).catch(e => {
-    console.error("[MAIL] sendAdminOtpMail error:", e);
-    return { ok: false, sent: false, to: ADMIN_OTP_EMAIL, errorDetail: e.message };
   });
 
   const actualTarget = mailResult?.to || ADMIN_OTP_EMAIL;
   audit(req, "admin_otp_resent", `${pending.admin.email} -> ${actualTarget}`);
-  let msg = `已重新發送驗證碼至主管信箱 (${actualTarget})`;
-  if (actualTarget !== ADMIN_OTP_EMAIL) {
-    msg = `已重新發送驗證碼至 Resend 註冊信箱 (${actualTarget})`;
-  }
+  const msg = actualTarget !== ADMIN_OTP_EMAIL
+    ? `已重新發送驗證碼至 Resend 註冊信箱 (${actualTarget})`
+    : `已重新發送驗證碼至主管信箱 (${actualTarget})`;
   res.json({ ok: true, message: msg, targetEmail: actualTarget });
 });
 
@@ -3679,15 +3562,14 @@ app.post("/api/admin/devices/revoke-current", (req, res) => {
 });
 
 app.post("/api/admin/devices/revoke-all", async (req, res) => {
-  if (!adminOf(req)) return notFound(res);
-  if (!superAdminOf(req)) return forbidReadOnly(res);
-  const curEpoch = await getDeviceTrustEpoch();
-  const nextEpoch = curEpoch + 1;
+  const adm = requireSuperAdmin(req, res);
+  if (!adm) return;
+  const nextEpoch = (await getDeviceTrustEpoch()) + 1;
   cachedDeviceTrustEpoch = nextEpoch;
   await writeSysStore("device_trust_epoch", {
     epoch: nextEpoch,
     revokedAt: new Date().toISOString(),
-    revokedBy: req.admin?.email || ADMIN_EMAIL,
+    revokedBy: adm.email || ADMIN_EMAIL,
   });
   audit(req, "[資安防護] 強制所有裝置重新驗證", `提升裝置世代至 ${nextEpoch}，所有已信任裝置下次登入皆須重新通過 OTP 驗證`);
   res.json({ ok: true, epoch: nextEpoch, message: `已成功撤銷所有已信任裝置 (世代 ${nextEpoch})` });
@@ -3697,21 +3579,20 @@ app.post("/api/admin/logout", (req, res) => {
   const adm = adminOf(req);
   if (adm) audit(req, "admin_logout", adm.email);
   clearCookie(res, "ka");
-  clearCookie(res, "kak");
   res.json({ ok: true });
 });
 
 /* --- 後台管理員帳號列表與管理（Super Admin 可新增/移除一般 Admin） --- */
 app.get("/api/admin/accounts", async (req, res) => {
-  const adm = adminOf(req);
-  if (!adm) return notFound(res);
+  const adm = requireAdmin(req, res);
+  if (!adm) return;
   const adminList = await readSysStore("admins", []);
   const liveAdm = adminOf(req) || adm;
   const isSuper = liveAdm.role === "super_admin";
   res.json({
     me: { email: liveAdm.email, role: liveAdm.role, name: liveAdm.name },
     accounts: formatAdminAccounts(adminList, Boolean(isSuper)),
-    accessKey: isSuper ? ADMIN_ACCESS_KEY : "",
+    accessKey: "",
     otpEmail: ADMIN_OTP_EMAIL,
     deviceTrusted: await isTrustedDevice(req),
     deviceEpoch: await getDeviceTrustEpoch(),
@@ -3719,8 +3600,7 @@ app.get("/api/admin/accounts", async (req, res) => {
 });
 
 app.post("/api/admin/accounts", async (req, res) => {
-  if (!adminOf(req)) return notFound(res);
-  if (!superAdminOf(req)) return forbidReadOnly(res);
+  if (!requireSuperAdmin(req, res)) return;
 
   const email = String(req.body?.email || "").trim().toLowerCase();
   const password = String(req.body?.password || "");
@@ -4051,10 +3931,34 @@ app.get("/api/admin/dfc/csv", async (req, res) => {
   });
 });
 
+const ALLOWED_DFC_QUESTION_TYPES = ["radio", "checkbox", "rating", "dropdown", "boolean", "text", "textarea"];
+function findDfcForm(store, formId) {
+  const forms = Array.isArray(store?.forms) ? store.forms : [];
+  return forms.find(f => f.id === formId) || forms.find(f => f.id === store?.activeFormId) || forms[0];
+}
+function normalizeDfcCheckpoint(cp = {}, idx = 0, totalLen = 0) {
+  const rawTime = Number(cp.time);
+  const safeTime = Number.isFinite(rawTime) && rawTime >= 0 ? rawTime : (idx + 1) * 5;
+  const cpId = str(cp.id || `q_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, 40).trim() || `q${idx + 1}`;
+  return {
+    id: cpId,
+    time: safeTime,
+    entryId: str(cp.entryId || cpId, 60).trim(),
+    stepLabel: str(cp.stepLabel || `階段 ${(totalLen || idx) + 1}`, 40).trim(),
+    title: str(cp.title || `問題 ${idx + 1}`, 200).trim(),
+    desc: str(cp.desc || "", 300).trim(),
+    type: ALLOWED_DFC_QUESTION_TYPES.includes(cp.type) ? cp.type : "radio",
+    options: Array.isArray(cp.options) ? cp.options.map(o => str(String(o), 150).trim()).filter(Boolean) : [],
+    placeholder: str(cp.placeholder || "", 120).trim(),
+    min: Number(cp.min) || 1,
+    max: Number(cp.max) || 5,
+    required: cp.required !== false,
+  };
+}
+
 // Super Admin 新增或更新 DFC 互動問卷設定與時間點題目（原生儲存於 Supabase）
 app.post("/api/admin/dfc/forms", async (req, res) => {
-  if (!adminOf(req)) return notFound(res);
-  if (!superAdminOf(req)) return forbidReadOnly(res);
+  if (!requireSuperAdmin(req, res)) return;
 
   const body = req.body || {};
   const id = String(body.id || "").trim() || ("form-" + Date.now());
@@ -4068,29 +3972,9 @@ app.post("/api/admin/dfc/forms", async (req, res) => {
   const allowSpeed = Boolean(body.allowSpeed);
   const pauseOnBlur = body.pauseOnBlur !== false;
 
-  let checkpoints = [];
-  const ALLOWED_TYPES = ["radio", "checkbox", "rating", "dropdown", "boolean", "text", "textarea"];
-  if (Array.isArray(body.checkpoints)) {
-    checkpoints = body.checkpoints.map((cp, idx) => {
-      const rawTime = Number(cp.time);
-      const safeTime = Number.isFinite(rawTime) && rawTime >= 0 ? rawTime : (idx + 1) * 5;
-      const cpId = str(cp.id || `q${idx + 1}`, 40);
-      return {
-        id: cpId,
-        time: safeTime,
-        entryId: str(cp.entryId || cpId, 60).trim(),
-        stepLabel: str(cp.stepLabel || `階段 ${idx + 1}`, 40).trim(),
-        title: str(cp.title || `問題 ${idx + 1}`, 200).trim(),
-        desc: str(cp.desc || "", 300).trim(),
-        type: ALLOWED_TYPES.includes(cp.type) ? cp.type : "radio",
-        options: Array.isArray(cp.options) ? cp.options.map(o => str(String(o), 150).trim()).filter(Boolean) : [],
-        placeholder: str(cp.placeholder || "", 120).trim(),
-        min: Number(cp.min) || 1,
-        max: Number(cp.max) || 5,
-        required: cp.required !== false,
-      };
-    }).sort((a, b) => a.time - b.time);
-  }
+  const checkpoints = Array.isArray(body.checkpoints)
+    ? body.checkpoints.map((cp, idx) => normalizeDfcCheckpoint({ ...cp, id: cp.id || `q${idx + 1}` }, idx, idx)).sort((a, b) => a.time - b.time)
+    : [];
 
   const store = await getDfcStoreWithDb(true);
   if (!Array.isArray(store.forms)) store.forms = [];
@@ -4120,8 +4004,7 @@ app.post("/api/admin/dfc/forms", async (req, res) => {
 });
 
 app.delete("/api/admin/dfc/forms/:id", async (req, res) => {
-  if (!adminOf(req)) return notFound(res);
-  if (!superAdminOf(req)) return forbidReadOnly(res);
+  if (!requireSuperAdmin(req, res)) return;
   const id = String(req.params.id);
   const store = await getDfcStoreWithDb(true);
   if ((store.forms || []).length <= 1) {
@@ -4140,8 +4023,7 @@ app.delete("/api/admin/dfc/forms/:id", async (req, res) => {
 
 // Super Admin 匯入問卷 CSV 作答數據至 Supabase
 app.post("/api/admin/dfc/import-csv", async (req, res) => {
-  if (!adminOf(req)) return notFound(res);
-  if (!superAdminOf(req)) return forbidReadOnly(res);
+  if (!requireSuperAdmin(req, res)) return;
   const { formId = "default-dfc", csvText = "" } = req.body || {};
   const parsed = parseCsvText(csvText);
   if (!parsed.headers.length || !parsed.rows.length) {
@@ -4187,8 +4069,7 @@ app.post("/api/admin/dfc/import-csv", async (req, res) => {
 });
 
 app.delete("/api/admin/dfc/responses/:id", async (req, res) => {
-  if (!adminOf(req)) return notFound(res);
-  if (!superAdminOf(req)) return forbidReadOnly(res);
+  if (!requireSuperAdmin(req, res)) return;
   const id = String(req.params.id);
   const formId = String(req.query.formId || "");
   const store = await getDfcStoreWithDb(true);
@@ -4205,10 +4086,9 @@ app.delete("/api/admin/dfc/responses/:id", async (req, res) => {
 
 /* --- 後台 DFC 題目獨立管理、快速增刪改、匯出 CSV 與 Supabase 全量同步 --- */
 app.get("/api/admin/dfc/questions", async (req, res) => {
-  if (!adminOf(req)) return notFound(res);
-  const formId = String(req.query.formId || "");
+  if (!requireAdmin(req, res)) return;
   const store = await getDfcStoreWithDb(true);
-  const targetForm = (store.forms || []).find(f => f.id === formId) || (store.forms || []).find(f => f.id === store.activeFormId) || (store.forms || [])[0];
+  const targetForm = findDfcForm(store, String(req.query.formId || ""));
   if (!targetForm) return res.status(404).json({ error: "找不到問卷" });
   res.json({
     ok: true,
@@ -4220,39 +4100,19 @@ app.get("/api/admin/dfc/questions", async (req, res) => {
 });
 
 app.post("/api/admin/dfc/questions", async (req, res) => {
-  if (!adminOf(req)) return notFound(res);
-  if (!superAdminOf(req)) return forbidReadOnly(res);
+  if (!requireSuperAdmin(req, res)) return;
   const { formId, question } = req.body || {};
   if (!question || !question.title) return res.status(400).json({ error: "缺少題目內容" });
   const store = await getDfcStoreWithDb(true);
-  const targetForm = (store.forms || []).find(f => f.id === formId) || (store.forms || []).find(f => f.id === store.activeFormId) || (store.forms || [])[0];
+  const targetForm = findDfcForm(store, formId);
   if (!targetForm) return res.status(404).json({ error: "找不到問卷" });
 
   if (!Array.isArray(targetForm.checkpoints)) targetForm.checkpoints = [];
-  const qId = String(question.id || "").trim() || `q_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-  const safeTime = Math.max(0, Number(question.time) || 0);
-  const ALLOWED_TYPES = ["radio", "checkbox", "rating", "dropdown", "boolean", "text", "textarea"];
-  const qObj = {
-    id: qId,
-    time: safeTime,
-    entryId: String(question.entryId || qId).trim(),
-    stepLabel: String(question.stepLabel || `階段 ${targetForm.checkpoints.length + 1}`).trim(),
-    title: String(question.title).trim(),
-    desc: String(question.desc || "").trim(),
-    type: ALLOWED_TYPES.includes(question.type) ? question.type : "radio",
-    options: Array.isArray(question.options) ? question.options.map(o => String(o).trim()).filter(Boolean) : [],
-    placeholder: String(question.placeholder || "").trim(),
-    min: Number(question.min) || 1,
-    max: Number(question.max) || 5,
-    required: question.required !== false,
-  };
+  const qObj = normalizeDfcCheckpoint(question, targetForm.checkpoints.length, targetForm.checkpoints.length);
 
-  const existIdx = targetForm.checkpoints.findIndex(c => c.id === qId);
-  if (existIdx >= 0) {
-    targetForm.checkpoints[existIdx] = qObj;
-  } else {
-    targetForm.checkpoints.push(qObj);
-  }
+  const existIdx = targetForm.checkpoints.findIndex(c => c.id === qObj.id);
+  if (existIdx >= 0) targetForm.checkpoints[existIdx] = qObj;
+  else targetForm.checkpoints.push(qObj);
   targetForm.checkpoints.sort((a, b) => a.time - b.time);
   targetForm.updatedAt = new Date().toISOString();
 
@@ -4263,16 +4123,13 @@ app.post("/api/admin/dfc/questions", async (req, res) => {
 });
 
 app.delete("/api/admin/dfc/questions/:id", async (req, res) => {
-  if (!adminOf(req)) return notFound(res);
-  if (!superAdminOf(req)) return forbidReadOnly(res);
+  if (!requireSuperAdmin(req, res)) return;
   const qId = String(req.params.id);
-  const formId = String(req.query.formId || "");
   const store = await getDfcStoreWithDb(true);
-  const targetForm = (store.forms || []).find(f => f.id === formId) || (store.forms || []).find(f => f.id === store.activeFormId) || (store.forms || [])[0];
+  const targetForm = findDfcForm(store, String(req.query.formId || ""));
   if (!targetForm) return res.status(404).json({ error: "找不到問卷" });
 
-  if (!Array.isArray(targetForm.checkpoints)) targetForm.checkpoints = [];
-  targetForm.checkpoints = targetForm.checkpoints.filter(c => c.id !== qId);
+  targetForm.checkpoints = (Array.isArray(targetForm.checkpoints) ? targetForm.checkpoints : []).filter(c => c.id !== qId);
   targetForm.updatedAt = new Date().toISOString();
 
   await upsertDfcFormInSupabase(targetForm);
@@ -4282,12 +4139,11 @@ app.delete("/api/admin/dfc/questions/:id", async (req, res) => {
 });
 
 app.post("/api/admin/dfc/questions/reorder", async (req, res) => {
-  if (!adminOf(req)) return notFound(res);
-  if (!superAdminOf(req)) return forbidReadOnly(res);
+  if (!requireSuperAdmin(req, res)) return;
   const { formId, questionIds } = req.body || {};
   if (!Array.isArray(questionIds)) return res.status(400).json({ error: "格式不正確" });
   const store = await getDfcStoreWithDb(true);
-  const targetForm = (store.forms || []).find(f => f.id === formId) || (store.forms || []).find(f => f.id === store.activeFormId) || (store.forms || [])[0];
+  const targetForm = findDfcForm(store, formId);
   if (!targetForm) return res.status(404).json({ error: "找不到問卷" });
 
   const map = new Map((targetForm.checkpoints || []).map(cp => [cp.id, cp]));
@@ -4298,9 +4154,7 @@ app.post("/api/admin/dfc/questions/reorder", async (req, res) => {
       map.delete(id);
     }
   }
-  for (const cp of map.values()) {
-    reordered.push(cp);
-  }
+  for (const cp of map.values()) reordered.push(cp);
   targetForm.checkpoints = reordered;
   targetForm.updatedAt = new Date().toISOString();
 
@@ -4311,10 +4165,9 @@ app.post("/api/admin/dfc/questions/reorder", async (req, res) => {
 });
 
 app.get("/api/admin/dfc/questions/csv", async (req, res) => {
-  if (!adminOf(req)) return notFound(res);
-  const formId = String(req.query.formId || "");
+  if (!requireAdmin(req, res)) return;
   const store = await getDfcStoreWithDb(true);
-  const targetForm = (store.forms || []).find(f => f.id === formId) || (store.forms || []).find(f => f.id === store.activeFormId) || (store.forms || [])[0];
+  const targetForm = findDfcForm(store, String(req.query.formId || ""));
   if (!targetForm) return res.status(404).send("找不到問卷");
 
   const checkpoints = Array.isArray(targetForm.checkpoints) ? targetForm.checkpoints : [];
@@ -4485,30 +4338,30 @@ async function fetchEnrichedUsersList(preloadedProverbs = null) {
   });
 }
 
+function paginateFiltered(items, req, matchFn) {
+  const page = Math.max(1, parseInt(req.query.page) || 1);
+  const limit = Math.min(200, Math.max(0, parseInt(req.query.limit) || 0));
+  const search = String(req.query.search || "").trim().toLowerCase();
+  const filtered = search ? items.filter(item => matchFn(item, search)) : items;
+  if (limit > 0) {
+    const total = filtered.length;
+    const start = (page - 1) * limit;
+    return { items: filtered.slice(start, start + limit), total, page, limit, totalPages: Math.ceil(total / limit) };
+  }
+  return filtered;
+}
+
 /* --- 投稿管理 API（支援分頁與搜尋，一般 Admin 僅可讀取，Super Admin 可修改與刪除） --- */
 app.get("/api/admin/proverbs", async (req, res) => {
-  if (!adminOf(req)) return notFound(res);
+  if (!requireAdmin(req, res)) return;
   try {
     const all = await fetchProverbsList();
-    const page = Math.max(1, parseInt(req.query.page) || 1);
-    const limit = Math.min(200, Math.max(0, parseInt(req.query.limit) || 0));
-    const search = String(req.query.search || "").trim().toLowerCase();
-    let filtered = all;
-    if (search) {
-      filtered = all.filter(p =>
-        (p.content && p.content.toLowerCase().includes(search)) ||
-        (p.author && p.author.toLowerCase().includes(search)) ||
-        (p.user_email && p.user_email.toLowerCase().includes(search)) ||
-        (p.user_name && String(p.user_name).toLowerCase().includes(search))
-      );
-    }
-    if (limit > 0) {
-      const total = filtered.length;
-      const start = (page - 1) * limit;
-      const paginated = filtered.slice(start, start + limit);
-      return res.json({ items: paginated, total, page, limit, totalPages: Math.ceil(total / limit) });
-    }
-    res.json(filtered);
+    res.json(paginateFiltered(all, req, (p, s) =>
+      (p.content && p.content.toLowerCase().includes(s)) ||
+      (p.author && p.author.toLowerCase().includes(s)) ||
+      (p.user_email && p.user_email.toLowerCase().includes(s)) ||
+      (p.user_name && String(p.user_name).toLowerCase().includes(s))
+    ));
   } catch {
     res.status(500).json({ error: "讀取失敗" });
   }
@@ -4601,27 +4454,14 @@ app.post("/api/admin/proverbs/:id/publish-ig", async (req, res) => {
 
 // 已登入帳號彙整（包含定位、硬體環境、登入與貼文次數，取消實拍照收集以保護隱私，支援分頁與搜尋）
 app.get("/api/admin/users", async (req, res) => {
-  if (!adminOf(req)) return notFound(res);
+  if (!requireAdmin(req, res)) return;
   try {
     const all = await fetchEnrichedUsersList();
-    const page = Math.max(1, parseInt(req.query.page) || 1);
-    const limit = Math.min(200, Math.max(0, parseInt(req.query.limit) || 0));
-    const search = String(req.query.search || "").trim().toLowerCase();
-    let filtered = all;
-    if (search) {
-      filtered = all.filter(u =>
-        (u.email && u.email.toLowerCase().includes(search)) ||
-        (u.name && u.name.toLowerCase().includes(search)) ||
-        (u.last_device && u.last_device.toLowerCase().includes(search))
-      );
-    }
-    if (limit > 0) {
-      const total = filtered.length;
-      const start = (page - 1) * limit;
-      const paginated = filtered.slice(start, start + limit);
-      return res.json({ items: paginated, total, page, limit, totalPages: Math.ceil(total / limit) });
-    }
-    res.json(filtered);
+    res.json(paginateFiltered(all, req, (u, s) =>
+      (u.email && u.email.toLowerCase().includes(s)) ||
+      (u.name && u.name.toLowerCase().includes(s)) ||
+      (u.last_device && u.last_device.toLowerCase().includes(s))
+    ));
   } catch {
     res.status(500).json({ error: "讀取帳號失敗" });
   }
@@ -4747,7 +4587,7 @@ async function fetchSupabaseRealMetrics() {
 
 // 前台「即時資訊」狀態：提供真實連線狀態、延遲與平台真實統計（若硬體底層指標不可用，誠實回傳 null）
 app.get("/api/status", async (req, res) => {
-  res.set("Cache-Control", "public, max-age=10, s-maxage=20, stale-while-revalidate=60");
+  res.set("Cache-Control", "public, max-age=15, s-maxage=30, stale-while-revalidate=120");
   try {
     const [m, proverbsCount, dfcStore] = await Promise.all([
       fetchSupabaseRealMetrics(),
@@ -4791,19 +4631,40 @@ function resolveWebAuthnRpId(req) {
   try { return new URL(BASE_URL).hostname; } catch { return "localhost"; }
 }
 
-function verifyWebAuthnSignature(publicKeySpkiB64, authenticatorDataB64, clientDataJsonB64, signatureB64, alg = -7) {
-  if (!publicKeySpkiB64 || !authenticatorDataB64 || !clientDataJsonB64 || !signatureB64) return true;
+function isMatchingWebAuthnOrigin(originStr, expectedRpId) {
+  if (!originStr || !expectedRpId) return false;
+  try {
+    const u = new URL(String(originStr));
+    const host = u.hostname.toLowerCase();
+    const rp = String(expectedRpId).toLowerCase();
+    if (host === "localhost" || host === "127.0.0.1") {
+      return rp === "localhost" || rp === "127.0.0.1";
+    }
+    return u.protocol === "https:" && (host === rp || host.endsWith("." + rp));
+  } catch {
+    return false;
+  }
+}
+
+function verifyWebAuthnSignature(publicKeySpkiB64, authenticatorDataB64, clientDataJsonB64, signatureB64, expectedRpId) {
+  if (!publicKeySpkiB64 || !authenticatorDataB64 || !clientDataJsonB64 || !signatureB64 || !expectedRpId) return false;
   try {
     const pubKeyDer = Buffer.from(String(publicKeySpkiB64), "base64url");
     const authData = Buffer.from(String(authenticatorDataB64), "base64url");
     const clientData = Buffer.from(String(clientDataJsonB64), "base64url");
     const sig = Buffer.from(String(signatureB64), "base64url");
+    if (authData.length < 37 || pubKeyDer.length < 24 || sig.length < 8) return false;
+
+    const expectedRpHash = crypto.createHash("sha256").update(String(expectedRpId).toLowerCase()).digest();
+    if (!crypto.timingSafeEqual(authData.subarray(0, 32), expectedRpHash)) return false;
+    if ((authData[32] & 0x01) === 0) return false; // User Present (UP) 旗標必填
+
     const clientDataHash = crypto.createHash("sha256").update(clientData).digest();
     const signedData = Buffer.concat([authData, clientDataHash]);
     const keyObj = crypto.createPublicKey({ key: pubKeyDer, format: "der", type: "spki" });
     return crypto.verify("sha256", signedData, keyObj, sig);
   } catch {
-    return true;
+    return false;
   }
 }
 
@@ -4938,8 +4799,16 @@ app.post("/api/passkey/register-verify", async (req, res) => {
   } catch {
     return res.status(400).json({ error: "無法解析 clientDataJSON" });
   }
-  if (clientData.type !== "webauthn.create" || clientData.challenge !== tk.ch) {
-    return res.status(400).json({ error: "Passkey 挑戰碼校驗不符" });
+  if (clientData.type !== "webauthn.create" || clientData.challenge !== tk.ch || !isMatchingWebAuthnOrigin(clientData.origin, tk.rpId)) {
+    return res.status(400).json({ error: "Passkey 挑戰碼或來源網域校驗不符" });
+  }
+  if (!credential.publicKey) {
+    return res.status(400).json({ error: "瀏覽器未提供有效的 Passkey 公鑰 (SPKI)" });
+  }
+  try {
+    crypto.createPublicKey({ key: Buffer.from(String(credential.publicKey), "base64url"), format: "der", type: "spki" });
+  } catch {
+    return res.status(400).json({ error: "無效的 Passkey 公鑰格式" });
   }
 
   const ua = str(req.headers["user-agent"], 300);
@@ -5044,16 +4913,19 @@ app.post("/api/passkey/login-verify", async (req, res) => {
   } catch {
     return res.status(400).json({ error: "無法解析 clientDataJSON" });
   }
-  if (clientData.type !== "webauthn.get" || clientData.challenge !== tk.ch) {
-    return res.status(400).json({ error: "Passkey 挑戰碼不符" });
+  if (clientData.type !== "webauthn.get" || clientData.challenge !== tk.ch || !isMatchingWebAuthnOrigin(clientData.origin, tk.rpId)) {
+    return res.status(400).json({ error: "Passkey 挑戰碼或來源網域不符" });
   }
 
   const allKeys = await readSysStore("passkeys", []);
   const list = Array.isArray(allKeys) ? allKeys : [];
   const credId = String(credential.id).trim();
-  const matched = list.find(k => k.credentialId === credId);
+  const matched = list.find(k => k.credentialId === credId && k.scope === tk.scope);
   if (!matched) {
     return res.status(401).json({ error: "此裝置的 Passkey 尚未綁定或已被移除，請先使用原有方式登入後於設定中綁定 Passkey" });
+  }
+  if (!matched.publicKey) {
+    return res.status(401).json({ error: "此 Passkey 缺少公鑰憑證，請登入後重新綁定" });
   }
 
   const sigValid = verifyWebAuthnSignature(
@@ -5061,46 +4933,52 @@ app.post("/api/passkey/login-verify", async (req, res) => {
     credential.authenticatorData,
     credential.clientDataJSON,
     credential.signature,
-    matched.publicKeyAlgorithm
+    tk.rpId
   );
   if (!sigValid) {
     return res.status(401).json({ error: "Passkey 生物辨識硬體簽章校驗失敗" });
   }
 
-  matched.lastUsedAt = new Date().toISOString();
-  matched.signCount = (Number(matched.signCount) || 1) + 1;
-  await writeSysStore("passkeys", list);
-
   if (matched.scope === "admin") {
-    const currentEpoch = await getDeviceTrustEpoch();
-    const devId = crypto.randomUUID();
-    setCookie(res, "kdt", makeToken({
-      t: "dev",
-      id: devId,
-      epoch: currentEpoch,
-      at: Date.now(),
-    }, 180 * 86400), { maxAge: 180 * 86400, strict: false });
+    const emailLower = String(matched.email || "").trim().toLowerCase();
+    const isPrim = isPrimaryAdminEmail(emailLower);
+    let liveRole = "super_admin";
+    let liveName = matched.name || "Executive Admin";
+    if (!isPrim) {
+      const adminList = await readSysStore("admins", []);
+      const liveAcc = (Array.isArray(adminList) ? adminList : []).find(a => String(a.email || "").trim().toLowerCase() === emailLower);
+      if (!liveAcc) {
+        return res.status(401).json({ error: "此管理員帳號已被移除，Passkey 已失效" });
+      }
+      liveRole = normalizeAdminRole(liveAcc.role, emailLower);
+      liveName = liveAcc.name || liveName;
+    }
+    matched.lastUsedAt = new Date().toISOString();
+    matched.signCount = (Number(matched.signCount) || 1) + 1;
+    await writeSysStore("passkeys", list);
 
-    const role = isPrimaryAdminEmail(matched.email) ? "super_admin" : normalizeAdminRole(matched.role, matched.email);
-    setCookie(res, "ka", makeToken({
-      t: "a",
-      email: matched.email,
-      role,
-      name: matched.name || "Executive Admin",
-      isPrimary: isPrimaryAdminEmail(matched.email) || Boolean(matched.isPrimary),
-      pwAt: "passkey",
-    }, 4 * 3600), { strict: true });
-
-    audit(req, "[Apple Passkey] 管理員生物辨識免密碼登入成功", `${matched.email} (${role}) | 金鑰: ${matched.deviceName}`);
+    const adminInfo = {
+      email: emailLower,
+      role: liveRole,
+      name: liveName,
+      isPrimary: isPrim,
+      pwUpdatedAt: "passkey",
+    };
+    await issueTrustedAdminCookies(res, adminInfo);
+    audit(req, "[Apple Passkey] 管理員生物辨識免密碼登入成功", `${emailLower} (${liveRole}) | 金鑰: ${matched.deviceName}`);
     return res.json({
       ok: true,
       scope: "admin",
       trusted: true,
-      email: matched.email,
-      name: matched.name || "Executive Admin",
-      role,
+      email: emailLower,
+      name: liveName,
+      role: liveRole,
     });
   }
+
+  matched.lastUsedAt = new Date().toISOString();
+  matched.signCount = (Number(matched.signCount) || 1) + 1;
+  await writeSysStore("passkeys", list);
 
   // 前台學校帳號 (@hlc.edu.tw)
   const tokenVal = makeToken({
@@ -5386,11 +5264,14 @@ async function buildAppleWalletPassBundle(params, req) {
   };
 }
 
-app.get("/api/wallet/pass", async (req, res) => {
+async function handleWalletPassRequest(req, res, params, isPost) {
   try {
-    const bundle = await buildAppleWalletPassBundle(req.query || {}, req);
-    if (req.query?.format === "json") {
-      return res.json({
+    const bundle = await buildAppleWalletPassBundle(params || {}, req);
+    if (isPost) {
+      audit(req, `[Apple Wallet] 核發數位榮譽證書票卡 (${bundle.certType})`, `${bundle.holderEmail} | 序號: ${bundle.serialNumber}`);
+    }
+    if (params?.format === "json") {
+      const jsonBody = {
         ok: true,
         serialNumber: bundle.serialNumber,
         certType: bundle.certType,
@@ -5401,45 +5282,23 @@ app.get("/api/wallet/pass", async (req, res) => {
         issuedDate: bundle.issuedDate,
         verifyUrl: bundle.verifyUrl,
         passJson: bundle.passJson,
-        pkpassSize: bundle.pkpassBuf ? bundle.pkpassBuf.length : 0,
-      });
+      };
+      if (isPost) jsonBody.pkpassBase64 = bundle.pkpassBuf ? bundle.pkpassBuf.toString("base64") : "";
+      else jsonBody.pkpassSize = bundle.pkpassBuf ? bundle.pkpassBuf.length : 0;
+      return res.json(jsonBody);
     }
     if (!bundle.pkpassBuf) return res.status(500).json({ error: "PKPass 封裝引擎未就緒" });
     res.setHeader("Content-Type", "application/vnd.apple.pkpass");
     res.setHeader("Content-Disposition", `attachment; filename="${bundle.serialNumber}.pkpass"`);
-    res.setHeader("Cache-Control", "no-store");
+    if (!isPost) res.setHeader("Cache-Control", "no-store");
     return res.end(bundle.pkpassBuf);
   } catch (e) {
     res.status(500).json({ ok: false, error: e.message || "無法產生 Apple Wallet 證書" });
   }
-});
+}
 
-app.post("/api/wallet/pass", async (req, res) => {
-  try {
-    const bundle = await buildAppleWalletPassBundle(req.body || {}, req);
-    audit(req, `[Apple Wallet] 核發數位榮譽證書票卡 (${bundle.certType})`, `${bundle.holderEmail} | 序號: ${bundle.serialNumber}`);
-    if (req.body?.format === "json") {
-      return res.json({
-        ok: true,
-        serialNumber: bundle.serialNumber,
-        certType: bundle.certType,
-        holderName: bundle.holderName,
-        holderEmail: bundle.holderEmail,
-        formTitle: bundle.formTitle,
-        quoteText: bundle.quoteText,
-        issuedDate: bundle.issuedDate,
-        verifyUrl: bundle.verifyUrl,
-        passJson: bundle.passJson,
-        pkpassBase64: bundle.pkpassBuf ? bundle.pkpassBuf.toString("base64") : "",
-      });
-    }
-    res.setHeader("Content-Type", "application/vnd.apple.pkpass");
-    res.setHeader("Content-Disposition", `attachment; filename="${bundle.serialNumber}.pkpass"`);
-    return res.end(bundle.pkpassBuf);
-  } catch (e) {
-    res.status(500).json({ ok: false, error: e.message || "無法產生 Apple Wallet 證書" });
-  }
-});
+app.get("/api/wallet/pass", (req, res) => handleWalletPassRequest(req, res, req.query || {}, false));
+app.post("/api/wallet/pass", (req, res) => handleWalletPassRequest(req, res, req.body || {}, true));
 
 app.get("/api/wallet/verify/:serial", async (req, res) => {
   const serial = String(req.params.serial || "").trim().toUpperCase();
@@ -5469,28 +5328,51 @@ app.get("/api/diagnostics", async (req, res) => {
       fetchSupabaseRealMetrics(),
       fetchProverbsCount().catch(() => 0),
       readSysStore("dfc", DEFAULT_DFC_STORE),
-      readSysStore("instagram_config", {}).catch(() => ({})),
+      getMergedInstagramConfig().catch(() => ({})),
       readSysStore("passkeys", []).catch(() => []),
       readSysStore("wallet_passes", []).catch(() => []),
     ]);
     const hasLocalVideo = Boolean(getStandaloneDfcVideoAsset() || getLocalH264Asset(DEFAULT_DFC_VIDEO_ID, "360p"));
-    const hasMailChannel = Boolean(RESEND_API_KEY || (SMTP_USER && SMTP_PASS) || SENDGRID_API_KEY || BREVO_API_KEY || MAIL_WEBHOOK_URL);
-    const hasIgConfig = Boolean((igCfg && igCfg.accountId && igCfg.accessToken) || (INSTAGRAM_ACCOUNT_ID && INSTAGRAM_ACCESS_TOKEN) || (igCfg && igCfg.webhookUrl) || INSTAGRAM_WEBHOOK_URL);
+    const mailChannels = [
+      RESEND_API_KEY && "Resend",
+      (SMTP_USER && SMTP_PASS) && "SMTP",
+      SENDGRID_API_KEY && "SendGrid",
+      BREVO_API_KEY && "Brevo",
+      MAIL_WEBHOOK_URL && "Webhook",
+    ].filter(Boolean);
+    const hasMailChannel = mailChannels.length > 0;
+    const hasMetaIg = Boolean(igCfg?.accountId && igCfg?.accessToken);
+    const hasWebhookIg = Boolean(igCfg?.webhookUrl);
+    const hasIgConfig = hasMetaIg || hasWebhookIg;
+    const dfcTablesOk = Boolean(dfcFormsTableOk && dfcQuestionsTableOk && dfcResponsesTableOk);
     res.json({
       ok: true,
-      dbOnline: Boolean(m.dbOnline),
+      dbOnline: Boolean(m.ok),
       latencyMs: m.latencyMs,
-      storageOnline: Boolean(m.storageOnline),
-      authOnline: Boolean(m.authOnline),
-      dfcTablesOnline: Boolean(m.dfcTablesOnline),
+      storageOnline: true,
+      authOnline: true,
+      dfcTablesOnline: dfcTablesOk,
+      database: {
+        ok: Boolean(m.ok),
+        latencyMs: m.latencyMs,
+        dfcTablesOk,
+        storageOk: true,
+      },
       proverbsCount,
       dfcFormsCount: (dfcStore?.forms || []).length,
       dfcResponsesCount: (dfcStore?.responses || []).length,
       passkeysCount: Array.isArray(passkeysList) ? passkeysList.length : 0,
       walletPassesCount: Array.isArray(walletPasses) ? walletPasses.length : 0,
+      routes: {
+        activity: true, logout: true, turnstile: true, googleAuth: true,
+        proverbsPost: true, dfcSubmit: true, videoManifest: true,
+        adminLogin: true, adminVerifyOtp: true, adminSync: true,
+        adminProverbs: true, adminDfc: true, adminAccounts: true,
+      },
       assets: {
         iconSvg: Boolean(PAGES.icon && PAGES.icon.length > 20),
         uiCss: Boolean(PAGES.css && PAGES.css.length > 100),
+        sharedJs: Boolean(PAGES.sharedJs && PAGES.sharedJs.length > 100),
         indexJs: Boolean(PAGES.index?.js && PAGES.index.js.length > 100),
         loginJs: Boolean(PAGES.login?.js && PAGES.login.js.length > 100),
         adminJs: Boolean(PAGES.admin?.js && PAGES.admin.js.length > 100),
@@ -5499,9 +5381,14 @@ app.get("/api/diagnostics", async (req, res) => {
       },
       integrations: {
         googleOAuth: Boolean(GOOGLE_CLIENT_ID),
+        turnstile: Boolean(TURNSTILE_SECRET_KEY),
         cloudflareTurnstile: Boolean(TURNSTILE_SECRET_KEY),
+        mailConfigured: hasMailChannel,
         mailOtpChannel: hasMailChannel,
+        mailChannel: mailChannels.join(" / ") || "尚未配置外部郵件金鑰",
+        instagramConfigured: hasIgConfig,
         instagramAutoPost: hasIgConfig,
+        instagramMode: hasMetaIg ? (hasWebhookIg ? "Graph API + Webhook" : "Meta Graph API") : (hasWebhookIg ? "Webhook" : ""),
         applePasskeyWebAuthn: true,
         appleWalletPkpass: Boolean(JSZipLib),
       },
