@@ -853,12 +853,12 @@ s1120002
     <div class="studio-head">
       <div>
         <span class="apple-eyebrow" style="margin-bottom:2px">時間軸與題目編導</span>
-        <h3 id="formConfigModalTitle" style="margin:0;font-size:19px;display:flex;align-items:center;gap:8px;letter-spacing:-0.02em">🎬 DFC 互動時間軸與題目編導工作室</h3>
+        <h3 id="formConfigModalTitle" style="margin:0;font-size:19px;display:flex;align-items:center;gap:8px;letter-spacing:-0.02em">DFC 互動時間軸與題目編導工作室</h3>
         <p class="sub" style="margin:2px 0 0;font-size:12.5px">即時預覽影片時間軸、精準釘選互動錨點與題型選項，所有變更直接同步至 Supabase 雲端資料庫。</p>
       </div>
       <div class="studio-tabs">
-        <button type="button" class="studio-tab-btn active" id="tabStudioTimeline">⏱️ 時間軸與題目編導</button>
-        <button type="button" class="studio-tab-btn" id="tabStudioGeneral">📌 劇場屬性與防快轉策略</button>
+        <button type="button" class="studio-tab-btn active" id="tabStudioTimeline">時間軸與題目編導</button>
+        <button type="button" class="studio-tab-btn" id="tabStudioGeneral">劇場屬性與防快轉策略</button>
       </div>
     </div>
 
@@ -918,15 +918,15 @@ s1120002
         <!-- 題目列表標頭工具列 -->
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px">
           <div>
-            <strong style="font-size:15px">📝 時間軸互動錨點清單</strong>
+            <strong style="font-size:15px">時間軸互動錨點清單</strong>
             <span style="font-size:12.5px;color:var(--muted);margin-left:6px" id="studioQuestionCountText">共 0 題</span>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button type="button" class="btn ghost sm" id="downloadQTemplateBtn" title="下載 CSV 題目空白範本，可在 Excel 編輯後直接匯入">📤 下載題目範本 (CSV)</button>
-            <button type="button" class="btn ghost sm" id="importQuestionsBtn" title="支援上傳 CSV 檔或直接貼上從 Excel 複製的題目內容">📥 批次匯入題目 (CSV / Excel)</button>
-            <button type="button" class="btn ghost sm" id="clearAllQuestionsBtn" style="color:var(--err)" title="清空目前這份問卷的所有題目">🗑️ 清空全部題目</button>
-            <button type="button" class="btn ghost sm" id="studioSortCheckpointsBtn" title="依照時間點秒數由小到大自動重新排序">⏱️ 依時間軸自動排序</button>
-            <button type="button" class="btn sm" id="addCheckpointBtn">➕ 新增時間點題目</button>
+            <button type="button" class="btn ghost sm" id="downloadQTemplateBtn" title="下載 CSV 題目空白範本，可在 Excel 編輯後直接匯入">下載範本 (CSV)</button>
+            <button type="button" class="btn ghost sm" id="importQuestionsBtn" title="支援上傳 CSV 檔或直接貼上從 Excel 複製的題目內容">批次匯入 (CSV)</button>
+            <button type="button" class="btn ghost sm" id="clearAllQuestionsBtn" style="color:var(--err)" title="清空目前這份問卷的所有題目">清空全部題目</button>
+            <button type="button" class="btn ghost sm" id="studioSortCheckpointsBtn" title="依照時間點秒數由小到大自動重新排序">依時間排序</button>
+            <button type="button" class="btn sm" id="addCheckpointBtn">新增時間點題目</button>
           </div>
         </div>
 
@@ -968,7 +968,7 @@ s1120002
 
         <div style="background:var(--bg);padding:14px 16px;border-radius:var(--r-md);margin:14px 0;border-left:4px solid var(--green, #34c759)">
           <div style="font-weight:700;font-size:13.5px;color:var(--ink);display:flex;align-items:center;gap:6px">
-            <span>🟢 Supabase PostgreSQL 原生雲端持久儲存</span>
+            <span>Supabase PostgreSQL 原生雲端持久儲存</span>
           </div>
           <p style="margin:4px 0 0;font-size:12.5px;color:var(--ink-secondary);line-height:1.6">
             問卷結構與學生時間軸作答紀錄皆直接儲存於 <code>public.dfc_forms</code> 與 <code>public.dfc_responses</code>，支援後台即時交叉統計與 CSV 報表匯出。
@@ -985,7 +985,7 @@ s1120002
         <!-- 自訂播放器控制與防快轉設定 -->
         <div style="margin-top:20px;padding-top:18px;border-top:1px solid var(--line)">
           <div style="font-size:14px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px">
-            <span>🎛️ 劇院播放器防快轉與專注學習策略</span>
+            <span>劇院播放器防快轉與專注學習策略</span>
             <span style="font-size:11.5px;background:var(--blue-soft);color:var(--blue);padding:2px 8px;border-radius:var(--r-pill);font-weight:600">Cinema Playback Guard</span>
           </div>
           <p style="font-size:12.5px;color:var(--ink-secondary);margin:0 0 14px">
@@ -996,17 +996,17 @@ s1120002
             <label class="field" style="margin-top:0">
               <span class="lbl">時間軸拖曳控制權限</span>
               <select class="input" id="cfgAllowSeek">
-                <option value="watched">🔒 防快轉學習模式（推薦：僅可回看已觀看片段，禁止超前快轉）</option>
-                <option value="locked">⛔ 嚴格鎖定模式（鎖定進度條拖曳，僅能使用「↺ 10s」倒退重看）</option>
-                <option value="free">🎬 自由探索模式（允許自由拖曳，遇未答時間點仍自動暫停攔截）</option>
+                <option value="watched">防快轉學習模式（推薦：僅可回看已觀看片段，禁止超前快轉）</option>
+                <option value="locked">嚴格鎖定模式（鎖定進度條拖曳，僅能使用「↺ 10s」倒退重看）</option>
+                <option value="free">自由探索模式（允許自由拖曳，遇未答時間點仍自動暫停攔截）</option>
               </select>
             </label>
 
             <label class="field" style="margin-top:0">
               <span class="lbl">倍速播放權限</span>
               <select class="input" id="cfgAllowSpeed">
-                <option value="false">🔒 固定 1.0x 原速播放（禁止切換倍速，防止跳略觀影）</option>
-                <option value="true">⚡ 開放切換倍速（支援 0.75x / 1.0x / 1.25x / 1.5x）</option>
+                <option value="false">固定 1.0x 原速播放（禁止切換倍速，防止跳略觀影）</option>
+                <option value="true">開放切換倍速（支援 0.75x / 1.0x / 1.25x / 1.5x）</option>
               </select>
             </label>
           </div>
@@ -1028,10 +1028,10 @@ s1120002
 
     <!-- 工作室底部按鈕列 -->
     <div class="studio-foot">
-      <span style="font-size:12.5px;color:var(--muted)">💡 儲存後前台「DFC 互動劇場」將即時套用最新時間軸錨點與播放策略。</span>
+      <span style="font-size:12.5px;color:var(--muted)">儲存後前台「DFC 互動劇場」將即時套用最新時間軸錨點與播放策略。</span>
       <div style="display:flex;gap:10px">
         <button type="button" class="btn ghost" id="cancelFormCfgBtn">取消關閉</button>
-        <button type="button" class="btn primary" id="saveFormCfgBtn">💾 儲存並發布設定</button>
+        <button type="button" class="btn primary" id="saveFormCfgBtn">儲存並發布設定</button>
       </div>
     </div>
   </div>
@@ -1044,10 +1044,10 @@ s1120002
       <div>
         <span class="apple-eyebrow" style="margin-bottom:2px">批次題庫匯入</span>
         <h3 id="importQuestionsTitle" style="margin:0;font-size:19px;display:flex;align-items:center;gap:8px">
-          📥 批次匯入時間軸題目 (CSV / Excel)
+          批次匯入時間軸題目 (CSV / Excel)
         </h3>
       </div>
-      <button type="button" class="btn ghost sm" id="closeImportQModalBtn">✕ 關閉</button>
+      <button type="button" class="btn ghost sm" id="closeImportQModalBtn">關閉</button>
     </div>
     
     <p style="font-size:13px;color:var(--ink-secondary);margin:0 0 14px;line-height:1.6">
@@ -1058,10 +1058,10 @@ s1120002
     <!-- 檔案上傳與模式設定列 -->
     <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
       <label class="btn ghost sm" style="cursor:pointer">
-        📁 選擇 CSV / TSV 檔案上傳
+        選擇 CSV / TSV 檔案上傳
         <input type="file" id="importQFileInput" accept=".csv,.tsv,.txt" style="display:none">
       </label>
-      <button type="button" class="btn ghost sm" id="downloadQTemplateInModalBtn">📤 下載標準範本 (CSV)</button>
+      <button type="button" class="btn ghost sm" id="downloadQTemplateInModalBtn">下載標準範本 (CSV)</button>
       <div style="display:inline-flex;gap:12px;margin-left:auto;align-items:center;font-size:13px">
         <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer">
           <input type="radio" name="importQMode" value="replace" checked>
@@ -1083,7 +1083,7 @@ s1120002
     <!-- 即時預覽區 -->
     <div id="importQPreviewWrap" class="hide" style="margin-top:14px">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-        <strong style="font-size:13.5px;color:var(--ink)">🔍 題目結構解析預覽（共 <span id="importQPreviewCount">0</span> 題）</strong>
+        <strong style="font-size:13.5px;color:var(--ink)">題目結構解析預覽（共 <span id="importQPreviewCount">0</span> 題）</strong>
         <span style="font-size:12px;color:var(--muted)">確認下方解析結果無誤後，點選「確認匯入題目」即可寫入</span>
       </div>
       <div style="max-height:220px;overflow-y:auto;border:1px solid var(--line);border-radius:12px">
@@ -1105,8 +1105,8 @@ s1120002
     </div>
 
     <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px">
-      <button type="button" class="btn ghost" id="previewImportQBtn">🔍 預覽解析結果</button>
-      <button type="button" class="btn primary" id="confirmImportQBtn">✓ 確認匯入題目</button>
+      <button type="button" class="btn ghost" id="previewImportQBtn">預覽解析結果</button>
+      <button type="button" class="btn primary" id="confirmImportQBtn">確認匯入題目</button>
     </div>
   </div>
 </div>
@@ -1117,7 +1117,7 @@ s1120002
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
       <div>
         <span class="apple-eyebrow" style="margin-bottom:2px">作答明細檢視</span>
-        <h3 id="respDetailTitle" style="margin:0;font-size:19px">📝 學員作答紀錄完整檢視</h3>
+        <h3 id="respDetailTitle" style="margin:0;font-size:19px">學員作答紀錄完整檢視</h3>
       </div>
       <button type="button" class="btn ghost sm" id="closeRespDetailBtn">關閉</button>
     </div>
@@ -1154,10 +1154,10 @@ s1120002
       <div>
         <span class="apple-eyebrow" style="margin-bottom:2px">單題快速編輯</span>
         <h3 id="quickQuestionTitle" style="margin:0;font-size:19px;display:flex;align-items:center;gap:8px">
-          ✏️ 快速編輯時間軸題目 (即時同步 Supabase)
+          快速編輯時間軸題目 (即時同步 Supabase)
         </h3>
       </div>
-      <button type="button" class="btn ghost sm" id="closeQuickQModalBtn">✕ 關閉</button>
+      <button type="button" class="btn ghost sm" id="closeQuickQModalBtn">關閉</button>
     </div>
 
     <input type="hidden" id="quickQId">
@@ -1174,13 +1174,13 @@ s1120002
       <label class="field" style="margin-top:0">
         <span class="lbl">互動題型 <b>*</b></span>
         <select class="input" id="quickQType">
-          <option value="radio">🔘 單選題 (Single Choice)</option>
-          <option value="checkbox">☑️ 多選題 (Multiple Choice)</option>
-          <option value="rating">⭐ 5星評分量表 (1~5 Stars)</option>
-          <option value="dropdown">▾ 下拉選單 (Dropdown)</option>
-          <option value="boolean">⚖️ 是非題 (是 / 否)</option>
-          <option value="text">💬 簡答題 (Short Text)</option>
-          <option value="textarea">📝 詳答題 (Paragraph)</option>
+          <option value="radio">單選題 (Single Choice)</option>
+          <option value="checkbox">多選題 (Multiple Choice)</option>
+          <option value="rating">5 星評分量表 (1~5 Stars)</option>
+          <option value="dropdown">下拉選單 (Dropdown)</option>
+          <option value="boolean">是非題 (是 / 否)</option>
+          <option value="text">簡答題 (Short Text)</option>
+          <option value="textarea">詳答題 (Paragraph)</option>
         </select>
       </label>
     </div>
@@ -1227,7 +1227,7 @@ s1120002
       </label>
       <div style="display:flex;gap:10px">
         <button type="button" class="btn ghost" id="cancelQuickQBtn">取消</button>
-        <button type="button" class="btn primary" id="saveQuickQBtn">💾 儲存並同步至雲端</button>
+        <button type="button" class="btn primary" id="saveQuickQBtn">儲存並同步至雲端</button>
       </div>
     </div>
   </div>
@@ -1548,10 +1548,10 @@ function renderIgLogs(logs) {
     const isSuccess = l.status === "success";
     const isSkipped = l.status === "skipped";
     const statusChip = isSuccess
-      ? `<span class="post-style-chip" style="background:#dcfce7;color:#15803d;font-weight:700">✓ 成功</span>`
+      ? `<span class="post-style-chip ig-status-ok">✓ 成功</span>`
       : isSkipped
-        ? `<span class="post-style-chip" style="background:#f1f5f9;color:#64748b">略過</span>`
-        : `<span class="post-style-chip" style="background:#fee2e2;color:#b91c1c;font-weight:700">✕ 失敗</span>`;
+        ? `<span class="post-style-chip ig-status-skip">略過</span>`
+        : `<span class="post-style-chip ig-status-err">✕ 失敗</span>`;
     const timeStr = l.created_at ? new Date(l.created_at).toLocaleString("zh-TW", { hour12: false }) : "—";
     const thumbHtml = l.image_url
       ? `<img class="ig-log-thumb-img" src="${esc(l.image_url)}" data-lightbox-src="${esc(l.image_url)}" alt="貼文縮圖" style="width:42px;height:42px;border-radius:6px;object-fit:cover;cursor:pointer;border:1px solid var(--line)"><div class="ig-log-thumb-fallback hide" style="width:42px;height:42px;border-radius:6px;background:var(--surface-muted);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink-tertiary)"><svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></div>`
@@ -1637,7 +1637,7 @@ function initInstagramControls() {
         });
         const resJson = await resp.json().catch(() => ({}));
         btn.disabled = false;
-        btn.textContent = "💾 儲存 Instagram 設定";
+        btn.textContent = "儲存發布設定";
         if (resp.ok) {
           toast("✓ Instagram 自動發布設定已儲存！");
           if (resJson.data) applyInstagramSync(resJson.data);
@@ -1647,7 +1647,7 @@ function initInstagramControls() {
         }
       } catch (err) {
         btn.disabled = false;
-        btn.textContent = "💾 儲存 Instagram 設定";
+        btn.textContent = "儲存發布設定";
         toast("網路錯誤: " + err.message, true);
       }
     };

@@ -1619,7 +1619,7 @@
         const drw = $("inspireChipsDrawer");
         if (!drw) return;
         const isHidden = drw.classList.toggle("hide");
-        $("toggleInspireDrawerBtn").textContent = isHidden ? "✨ 靈感庫 ▾" : "✨ 收合靈感 ▴";
+        $("toggleInspireDrawerBtn").textContent = isHidden ? "靈感庫 ▾" : "收合靈感 ▴";
       });
 
       // 綁定格言工坊四合一分段美學切換列
@@ -2839,13 +2839,13 @@
       const title = $("dfcFsLockTitle");
       const desc = $("dfcFsLockDesc");
       if (isWinKey) {
-        if (badge) badge.textContent = "⚠️ 溫馨提醒 · 請保持全螢幕專注模式";
-        if (icon) icon.textContent = "🔊";
+        if (badge) badge.textContent = "專注模式提醒 · 請保持全螢幕";
+        if (icon) icon.innerHTML = '<svg class="ui-ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
         if (title) title.textContent = "請完整觀看並完成問卷作答";
         if (desc) desc.innerHTML = "為維護良好學習體驗，<strong>觀看影片與填答期間請保持全螢幕</strong>。<br>系統已自動將影片暫停並進行語音提醒，請點擊下方按鈕或畫面任意處，立即恢復全螢幕繼續作答。";
       } else {
-        if (badge) badge.textContent = "🔒 專注模式 · 請保持全螢幕觀看";
-        if (icon) icon.textContent = "📺";
+        if (badge) badge.textContent = "專注模式 · 請保持全螢幕觀看";
+        if (icon) icon.innerHTML = '<svg class="ui-ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>';
         if (title) title.textContent = "請保持全螢幕觀看與作答";
         if (desc) desc.innerHTML = "為了維持最佳的影音沉浸感與專注學習體驗，觀看影片及題目作答期間請保持全螢幕模式。<br>請點擊下方按鈕或畫面任意處，立即恢復全螢幕繼續。";
       }
@@ -2861,7 +2861,7 @@
       const volSlider = $("dfcVolSlider");
       if (volSlider) volSlider.value = 1;
       const muteBtn = $("dfcMuteBtn");
-      if (muteBtn) muteBtn.textContent = "🔊";
+      if (muteBtn) muteBtn.innerHTML = '<svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
 
       // 2. Web Audio 警示提示音 (最大音量，先發出高辨識度提示音)
       try {
@@ -3523,7 +3523,7 @@
       dfcState.activeCheckpointIndex = -1;
 
       $("dfcStage").classList.remove("split-active");
-      if ($("dfcToggleQBtn")) $("dfcToggleQBtn").textContent = "📝 填寫問卷";
+      if ($("dfcToggleQBtn")) $("dfcToggleQBtn").textContent = "填寫問卷";
       $("dfcPlayBtn").disabled = false;
       renderDfcStepPills();
       renderDfcMarkers();
@@ -5195,11 +5195,11 @@
       $("dfcToggleQBtn").onclick = () => {
         if ($("dfcStage").classList.contains("split-active")) {
           $("dfcStage").classList.remove("split-active");
-          $("dfcToggleQBtn").textContent = "📝 填寫問卷";
+          $("dfcToggleQBtn").textContent = "填寫問卷";
         } else {
           const cps = DFC_CONFIG.checkpoints || [];
           if (!cps.length) {
-            showDfcLockToast("📋 目前此問卷尚未設定任何時間點題目");
+            showDfcLockToast("目前此問卷尚未設定任何時間點題目");
             return;
           }
           const targetIdx = dfcState.activeCheckpointIndex >= 0
@@ -5210,11 +5210,11 @@
           const targetCp = cps[targetIdx];
           const seekMode = DFC_CONFIG.allowSeek || "watched";
           if (targetCp && !dfcState.answeredIds.has(targetCp.id) && seekMode !== "free" && dfcState.maxWatchedTime + 0.5 < targetCp.time) {
-            showDfcLockToast(`🔒 請先觀看影片至 ${fmtSec(targetCp.time)}，將自動展開第 ${targetIdx + 1} 題`);
+            showDfcLockToast(`請先觀看影片至 ${fmtSec(targetCp.time)}，將自動展開第 ${targetIdx + 1} 題`);
             return;
           }
           triggerCheckpointQuestion(targetIdx);
-          $("dfcToggleQBtn").textContent = "✕ 收合問卷";
+          $("dfcToggleQBtn").textContent = "收合問卷";
         }
       };
     }
@@ -5521,7 +5521,7 @@
       $("dfcCompleteBox").classList.add("hide");
       if ($("dfcSummaryCard")) $("dfcSummaryCard").classList.add("hide");
       $("dfcStage").classList.remove("split-active");
-      if ($("dfcToggleQBtn")) $("dfcToggleQBtn").textContent = "📝 填寫問卷";
+      if ($("dfcToggleQBtn")) $("dfcToggleQBtn").textContent = "填寫問卷";
       $("dfcPlayBtn").disabled = false;
       renderDfcStepPills();
       renderDfcMarkers();
@@ -5594,7 +5594,7 @@
         $("dfcCompleteBox").classList.add("hide");
         if ($("dfcSummaryCard")) $("dfcSummaryCard").classList.add("hide");
         $("dfcStage").classList.remove("split-active");
-        if ($("dfcToggleQBtn")) $("dfcToggleQBtn").textContent = "📝 填寫問卷";
+        if ($("dfcToggleQBtn")) $("dfcToggleQBtn").textContent = "填寫問卷";
         $("dfcPlayBtn").disabled = false;
 
         updateDfcPlayerControlUi();

@@ -3835,7 +3835,7 @@ nav.admin-dock {
 /* DFC 問卷活動與設定規格化排版 */
 .dfc-meta-info-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
   gap: 12px;
   background: var(--bg);
   padding: 16px 18px;
@@ -3871,7 +3871,7 @@ nav.admin-dock {
 
 .dfc-cp-card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 12px;
 }
 
@@ -5968,6 +5968,7 @@ canvas.admin-card-cv:hover {
 .user-card-head {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
 }
 
@@ -7933,14 +7934,14 @@ body {
 }
 .dfc-telemetry-details {
   margin-top: 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--line);
   padding-top: 8px;
 }
 .dfc-telemetry-summary {
   list-style: none;
   cursor: pointer;
   font-size: 11.5px;
-  color: rgba(235, 235, 245, 0.55);
+  color: var(--ink-secondary);
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -8723,6 +8724,30 @@ html[data-device-ui="mobile"] .modal {
   padding: 22px 18px !important;
   border-radius: 22px !important;
 }
+html[data-device-ui="mobile"] .modal.modal-lg {
+  padding: 18px 16px !important;
+}
+html[data-device-ui="mobile"] .modal.modal-xl {
+  padding: 0 !important;
+  max-height: 94vh !important;
+}
+html[data-device-ui="mobile"] .studio-head,
+html[data-device-ui="mobile"] .studio-body,
+html[data-device-ui="mobile"] .studio-foot {
+  padding: 14px 16px !important;
+}
+html[data-device-ui="mobile"] .user-card-ops {
+  width: 100% !important;
+  justify-content: flex-end !important;
+  margin-top: 4px !important;
+}
+@media (max-width: 520px) {
+  .user-card-ops {
+    width: 100%;
+    justify-content: flex-end;
+    margin-top: 4px;
+  }
+}
 
 html[data-device-ui="mobile"] #backToTopFab {
   bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
@@ -9137,6 +9162,30 @@ html[data-device-ui="mobile"] .canvas-zoom-hint {
 }
 .admin-empty-state {
   grid-column: 1 / -1;
+}
+.ig-status-ok {
+  background: rgba(36, 138, 61, 0.12) !important;
+  color: #1d7a32 !important;
+  border-color: rgba(36, 138, 61, 0.28) !important;
+  font-weight: 700 !important;
+}
+.ig-status-skip {
+  background: var(--surface-muted) !important;
+  color: var(--ink-secondary) !important;
+}
+.ig-status-err {
+  background: rgba(255, 59, 48, 0.12) !important;
+  color: #d70015 !important;
+  border-color: rgba(255, 59, 48, 0.28) !important;
+  font-weight: 700 !important;
+}
+[data-theme="dark"] .ig-status-ok {
+  background: rgba(48, 209, 88, 0.16) !important;
+  color: #4ade80 !important;
+}
+[data-theme="dark"] .ig-status-err {
+  background: rgba(255, 69, 58, 0.16) !important;
+  color: #ff6961 !important;
 }
 
 
