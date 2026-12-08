@@ -789,7 +789,7 @@ s1120002
     <button type="button" class="lightbox-close-btn" id="lightboxCloseBtn" title="關閉預覽 (Esc)">✕</button>
     <img id="lightboxImg" class="lightbox-preview-img" alt="卡片高解析度預覽">
     <div id="lightboxFallback" class="media-fallback-slate hide" style="min-width:280px;background:var(--surface-solid)">
-      <div class="media-fallback-icon">🖼️</div>
+      <div class="media-fallback-icon"><svg class="ui-ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></div>
       <div class="media-fallback-title">影像資源暫時無法載入</div>
       <div class="media-fallback-desc">影像物件可能已由雲端清理或網路受限，點選背景即可關閉視窗。</div>
     </div>
@@ -800,7 +800,7 @@ s1120002
 <!-- 刪除確認彈窗 -->
 <div id="confirmModal" class="modal-bg hide" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
   <div class="modal confirm-modal-box">
-    <div class="confirm-warning-badge">⚠️</div>
+    <div class="confirm-warning-badge"><svg class="ui-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div>
     <h3 id="confirmTitle" class="confirm-title">確定要執行永久移除？</h3>
     <p id="confirmDesc" class="confirm-desc">移除後此筆雲端紀錄將無法復原。</p>
     <div class="confirm-actions-row">
@@ -1243,6 +1243,7 @@ KKShared.initThemeController();
 
 window.addEventListener("error", (e) => {
   if (e.target && e.target.tagName === "IMG") {
+    if (!e.target.getAttribute("src")) return;
     e.target.classList.add("img-load-error");
     if (e.target.id === "lightboxImg") {
       e.target.classList.add("hide");
@@ -1294,7 +1295,7 @@ function toast(msg, isErr = false) {
   t.innerHTML = "";
   const iconSpan = document.createElement("span");
   iconSpan.className = "toast-icon";
-  iconSpan.textContent = isErr ? "⚠️" : "✓";
+  iconSpan.textContent = isErr ? "!" : "✓";
   const textSpan = document.createElement("span");
   textSpan.className = "toast-text";
   textSpan.textContent = msg;
@@ -1308,6 +1309,7 @@ function safeImgSrc(url) {
   const s = String(url || "").trim();
   if (/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/i.test(s)) return s;
   if (/^https:\/\/[^\s"'<>]+$/i.test(s)) return s;
+  if (/^\/(?!\/)[^\s"'<>]+$/.test(s)) return s;
   return "";
 }
 
@@ -1316,7 +1318,7 @@ function openLightbox(src) {
   if (!safe) return;
   const img = $("lightboxImg");
   const fb = $("lightboxFallback");
-  img.classList.remove("hide");
+  img.classList.remove("hide", "img-load-error");
   if (fb) fb.classList.add("hide");
   img.onerror = () => {
     img.classList.add("hide");
@@ -1328,9 +1330,9 @@ function openLightbox(src) {
 $("lightbox").onclick = () => {
   $("lightbox").classList.add("hide");
   const lbImg = $("lightboxImg");
-  lbImg.src = "";
+  lbImg.removeAttribute("src");
   lbImg.onerror = null;
-  lbImg.classList.remove("hide");
+  lbImg.classList.remove("hide", "img-load-error");
   $("lightboxFallback")?.classList.add("hide");
 };
 $("lightboxCloseBtn")?.addEventListener("click", (e) => {
@@ -1552,8 +1554,8 @@ function renderIgLogs(logs) {
         : `<span class="post-style-chip" style="background:#fee2e2;color:#b91c1c;font-weight:700">✕ 失敗</span>`;
     const timeStr = l.created_at ? new Date(l.created_at).toLocaleString("zh-TW", { hour12: false }) : "—";
     const thumbHtml = l.image_url
-      ? `<img src="${esc(l.image_url)}" style="width:42px;height:42px;border-radius:6px;object-fit:cover;cursor:pointer" onclick="openLightbox('${esc(l.image_url)}')">`
-      : `<div style="width:42px;height:42px;border-radius:6px;background:var(--surface-muted);display:flex;align-items:center;justify-content:center;font-size:18px">🖼️</div>`;
+      ? `<img class="ig-log-thumb-img" src="${esc(l.image_url)}" data-lightbox-src="${esc(l.image_url)}" alt="貼文縮圖" style="width:42px;height:42px;border-radius:6px;object-fit:cover;cursor:pointer;border:1px solid var(--line)"><div class="ig-log-thumb-fallback hide" style="width:42px;height:42px;border-radius:6px;background:var(--surface-muted);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink-tertiary)"><svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></div>`
+      : `<div style="width:42px;height:42px;border-radius:6px;background:var(--surface-muted);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ink-tertiary)"><svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></div>`;
     const permalinkHtml = l.ig_permalink
       ? `<a href="${esc(l.ig_permalink)}" target="_blank" rel="noopener" style="color:#e1306c;font-weight:600;text-decoration:none" title="在 Instagram 開啟貼文">查看貼文 ↗</a>`
       : (l.ig_media_id ? `<span class="mono" style="font-size:11px">${esc(l.ig_media_id)}</span>` : `<span style="color:var(--ink-tertiary)">—</span>`);
@@ -1572,6 +1574,16 @@ function renderIgLogs(logs) {
       </tr>
     `;
   }).join("");
+  tbody.querySelectorAll(".ig-log-thumb-img").forEach(img => {
+    img.onclick = () => {
+      const src = img.getAttribute("data-lightbox-src");
+      if (src) openLightbox(src);
+    };
+    img.addEventListener("error", () => {
+      img.classList.add("hide");
+      img.nextElementSibling?.classList.remove("hide");
+    }, { once: true });
+  });
 }
 
 function initInstagramControls() {
@@ -1932,10 +1944,9 @@ async function render() {
     const isFiltered = Boolean(searchQuery || currentLayoutFilter !== "all");
     grid.innerHTML = `
       <div class="admin-empty-state">
-        <div class="admin-empty-icon">${isFiltered ? "🔍" : "📭"}</div>
         <h4 class="admin-empty-title">${isFiltered ? "找不到符合條件的投稿" : "目前尚無投稿紀錄"}</h4>
         <p class="admin-empty-sub">${isFiltered ? "請嘗試調整或清除搜尋關鍵字、切換版面風格分類" : "當前系統中尚未有使用者送出名言投稿"}</p>
-        ${isFiltered ? `<button type="button" class="btn ghost sm" id="resetPostFilterBtn">🔄 清除篩選條件</button>` : ""}
+        ${isFiltered ? `<button type="button" class="btn ghost sm" id="resetPostFilterBtn">清除篩選條件</button>` : ""}
       </div>`;
     const rBtn = $("resetPostFilterBtn");
     if (rBtn) {
@@ -1961,18 +1972,18 @@ async function render() {
     const cardStyle = metaObj?.cardStyle || { layout: "classic", bg: "#f4f2ee", text: "#1c1917", sub: "#6b665d", accent: "#0071e3" };
     const postLayout = cardStyle.layout || "classic";
     const postLayoutChip = {
-      classic: "🏛️ 居中",
-      vertical: "📜 直排",
-      quote: "💬 引言",
-      framed: "🖼️ 雙框",
-      poster: "🎨 海報"
-    }[postLayout] || "🏛️ 居中";
+      classic: "居中",
+      vertical: "直排",
+      quote: "引言",
+      framed: "雙框",
+      poster: "海報"
+    }[postLayout] || "居中";
 
     const isIgPosted = Boolean(r.ig_permalink || r.ig_status === "posted" || metaObj?.igPermalink || metaObj?.igPostId);
     const igPermalink = r.ig_permalink || metaObj?.igPermalink;
     const igBadgeHtml = isIgPosted
-      ? `<a href="${esc(igPermalink || 'https://instagram.com')}" target="_blank" rel="noopener" class="post-style-chip ig-chip" style="background:rgba(225,48,108,0.12);color:#e1306c;border:1px solid rgba(225,48,108,0.3);text-decoration:none;font-weight:700" title="在 Instagram 查看公開貼文">📸 已發布至 IG ↗</a>`
-      : `<span class="post-style-chip ig-chip" style="opacity:0.65" title="尚未發布至 Instagram">📸 未發布至 IG</span>`;
+      ? `<a href="${esc(igPermalink || 'https://instagram.com')}" target="_blank" rel="noopener" class="post-style-chip ig-chip ig-chip-posted" title="在 Instagram 查看公開貼文">已發布至 IG ↗</a>`
+      : `<span class="post-style-chip ig-chip ig-chip-pending" title="尚未發布至 Instagram">未發布 IG</span>`;
 
     const el = document.createElement("div"); el.className = "post-item-card"; el.dataset.fname = fname(r);
     el._cardStyle = cardStyle;
@@ -1988,8 +1999,8 @@ async function render() {
           <span class="post-time-text" title="${new Date(r.created_at).toLocaleString()}">${new Date(r.created_at).toLocaleDateString()}</span>
         </div>
         <div class="post-item-meta-sub">
-          <span class="meta-tag meta-email" title="${esc(r.user_email)}">📧 ${esc(r.user_email)}</span>
-          <span class="meta-tag meta-device" title="${esc(r.device_info)}">💻 ${esc(r.device_info || "未知設備")}</span>
+          <span class="meta-tag meta-email" title="${esc(r.user_email)}">${esc(r.user_email)}</span>
+          <span class="meta-tag meta-device" title="${esc(r.device_info)}">${esc(r.device_info || "未知設備")}</span>
         </div>
       </div>
       <canvas class="admin-card-cv" title="點擊預覽放大卡片"></canvas>
@@ -2002,15 +2013,15 @@ async function render() {
       </div>
       <div class="post-item-actions">
         <div class="post-actions-group">
-          <button type="button" class="btn ghost sm copy-text" title="複製金句與署名文字">📋 複製文字</button>
-          <button type="button" class="btn ghost sm copy-img" title="複製卡片圖片至剪貼簿">🖼️ 複製圖檔</button>
-          <button type="button" class="btn ghost sm dl" title="下載 PNG 卡片圖檔">⬇️ 下載圖檔</button>
-          <button type="button" class="btn ghost sm publish-ig" style="color:#e1306c" title="手動將此名言卡片發布至 Instagram 官方貼文">📸 發布至 IG</button>
+          <button type="button" class="btn ghost sm copy-text" title="複製金句與署名文字">複製文字</button>
+          <button type="button" class="btn ghost sm copy-img" title="複製卡片圖片至剪貼簿">複製圖檔</button>
+          <button type="button" class="btn ghost sm dl" title="下載 PNG 卡片圖檔">下載圖檔</button>
+          <button type="button" class="btn ghost sm publish-ig" style="color:#e1306c" title="手動將此名言卡片發布至 Instagram 官方貼文">發布至 IG</button>
         </div>
         ${canEdit ? `
         <div class="post-actions-group admin-ops">
-          <button type="button" class="btn primary sm save-edit" title="儲存此投稿變更">💾 儲存修改</button>
-          <button type="button" class="btn danger sm del" title="刪除此投稿">🗑️ 刪除</button>
+          <button type="button" class="btn primary sm save-edit" title="儲存此投稿變更">儲存修改</button>
+          <button type="button" class="btn danger sm del" title="刪除此投稿">刪除</button>
         </div>` : ""}
       </div>`;
 
@@ -2085,7 +2096,7 @@ async function render() {
           });
           const resJson = await resp.json().catch(() => ({}));
           igBtn.disabled = false;
-          igBtn.textContent = "📸 發布至 IG";
+          igBtn.textContent = "發布至 IG";
           if (resp.ok && resJson.ok) {
             toast(`✓ 投稿 #${r.id} 已成功發布至 Instagram！`);
             load(true);
@@ -2094,7 +2105,7 @@ async function render() {
           }
         } catch (err) {
           igBtn.disabled = false;
-          igBtn.textContent = "📸 發布至 IG";
+          igBtn.textContent = "發布至 IG";
           toast("連線失敗: " + err.message, true);
         }
       };
@@ -2167,10 +2178,9 @@ function renderUsers() {
     const isFiltered = Boolean(searchQuery);
     ug.innerHTML = `
       <div class="admin-empty-state">
-        <div class="admin-empty-icon">${isFiltered ? "🔍" : "👥"}</div>
         <h4 class="admin-empty-title">${isFiltered ? "找不到符合條件的帳號" : "目前尚無任何登入帳號"}</h4>
         <p class="admin-empty-sub">${isFiltered ? "請確認輸入的姓名、信箱或設備關鍵字是否正確" : "尚未有使用者透過 Google OAuth 登入系統"}</p>
-        ${isFiltered ? `<button type="button" class="btn ghost sm" id="resetUserFilterBtn">🔄 清除搜尋關鍵字</button>` : ""}
+        ${isFiltered ? `<button type="button" class="btn ghost sm" id="resetUserFilterBtn">清除搜尋關鍵字</button>` : ""}
       </div>`;
     const rBtn = $("resetUserFilterBtn");
     if (rBtn) {
@@ -2188,7 +2198,7 @@ function renderUsers() {
     const displayName = u.name || (u.email || "").split("@")[0] || "未命名";
     const pic = safeImgSrc(u.picture);
     const avHtml = pic
-      ? `<img class="user-avatar-circle u-av-img" data-zoom="${esc(pic)}" src="${esc(pic)}" alt="" referrerpolicy="no-referrer" onerror="this.onerror=null;this.classList.add('hide');if(this.nextElementSibling)this.nextElementSibling.classList.remove('hide');"><div class="user-avatar-circle hide">${esc(displayName[0]?.toUpperCase() || "U")}</div>`
+      ? `<img class="user-avatar-circle u-av-img" data-zoom="${esc(pic)}" src="${esc(pic)}" alt="" referrerpolicy="no-referrer"><div class="user-avatar-circle hide">${esc(displayName[0]?.toUpperCase() || "U")}</div>`
       : `<div class="user-avatar-circle">${esc(displayName[0]?.toUpperCase() || "U")}</div>`;
     const lastLogin = u.last_sign_in_at ? new Date(u.last_sign_in_at).toLocaleString() : "未知";
     const createdAt = u.created_at ? new Date(u.created_at).toLocaleString() : "未知";
@@ -2202,8 +2212,8 @@ function renderUsers() {
 
     const isDfcAllowed = Boolean(matchedAdm) || isEmailAllowedInDfc(u.email);
     const dfcBadgeHtml = isDfcAllowed
-      ? `<span class="role-chip" style="background:#ecfdf5;color:#047857;border:1px solid #a7f3d0">🎬 已授權觀看 DFC</span>`
-      : `<span class="role-chip readonly" style="background:#fffbeb;color:#b45309;border:1px solid #fde68a">🔒 DFC 防暴雷限制</span>`;
+      ? `<span class="role-chip dfc-ok">已授權觀看 DFC</span>`
+      : `<span class="role-chip readonly dfc-lock">DFC 防暴雷限制</span>`;
 
     const setAdminBtnHtml = isSuper()
       ? (matchedAdm && !matchedAdm.isPrimary
@@ -2214,7 +2224,7 @@ function renderUsers() {
       : "";
 
     const toggleDfcBtnHtml = (isSuper() && !matchedAdm)
-      ? `<button type="button" class="btn ${isDfcAllowed ? "ghost" : "primary"} sm u-toggle-dfc" style="padding:4px 10px;font-size:12px">${isDfcAllowed ? "🔒 取消 DFC 授權" : "🔓 授權觀看 DFC"}</button>`
+      ? `<button type="button" class="btn ${isDfcAllowed ? "ghost" : "primary"} sm u-toggle-dfc" style="padding:4px 10px;font-size:12px">${isDfcAllowed ? "取消 DFC 授權" : "授權觀看 DFC"}</button>`
       : "";
 
     el.innerHTML = `
@@ -2236,10 +2246,10 @@ function renderUsers() {
       </div>
       <div class="user-detail-section">
         <div class="section-badge-title">帳號與環境資訊</div>
-        <div class="user-detail-row"><span>⏱️ 最後登入</span><b>${esc(lastLogin)}</b></div>
-        <div class="user-detail-row"><span>📅 首次註冊</span><b>${esc(createdAt)}</b></div>
-        <div class="user-detail-row"><span>🌐 IP 與定位</span><b>${esc(u.last_ip || "—")} (${fmtGeo(u.geo)})</b></div>
-        <div class="user-detail-row"><span>💻 登入環境</span><b title="${esc(u.last_device)}">${esc(u.last_device || "—")}</b></div>
+        <div class="user-detail-row"><span>最後登入</span><b>${esc(lastLogin)}</b></div>
+        <div class="user-detail-row"><span>首次註冊</span><b>${esc(createdAt)}</b></div>
+        <div class="user-detail-row"><span>IP 與定位</span><b>${esc(u.last_ip || "—")} (${fmtGeo(u.geo)})</b></div>
+        <div class="user-detail-row"><span>登入環境</span><b title="${esc(u.last_device)}">${esc(u.last_device || "—")}</b></div>
       </div>`;
 
     // CSP-safe 圖片防破圖 fallback 綁定

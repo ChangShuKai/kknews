@@ -1106,10 +1106,10 @@ h1, h2, h3 {
 .modal-bg {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(0, 0, 0, 0.48);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  z-index: 999;
+  z-index: 9500 !important;
   display: grid;
   place-items: center;
   padding: 20px;
@@ -4318,6 +4318,9 @@ canvas.live-cv:hover {
   align-items: center;
   justify-content: center;
 }
+[data-theme="dark"] .layout-icon-thumb {
+  background: rgba(255, 255, 255, 0.05);
+}
 .layout-card-btn.active .layout-icon-thumb {
   background: var(--surface-solid);
   border-color: var(--blue);
@@ -5917,12 +5920,14 @@ canvas.admin-card-cv:hover {
 .post-actions-group {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
 .post-actions-group .btn {
-  flex: 1;
-  padding: 5px 6px;
+  flex: 1 1 calc(50% - 4px);
+  min-width: 96px;
+  padding: 6px 8px;
   font-size: 11.5px;
   font-weight: 600;
   white-space: nowrap;
@@ -6805,14 +6810,23 @@ body {
   transform: translateY(-1px);
 }
 .btn.ghost {
-  background: rgba(0, 0, 0, 0.04) !important;
+  background: rgba(0, 0, 0, 0.045) !important;
   color: var(--ink) !important;
   border: 1px solid var(--line) !important;
   box-shadow: none !important;
 }
 .btn.ghost:hover:not(:disabled) {
-  background: rgba(0, 0, 0, 0.08) !important;
+  background: rgba(0, 0, 0, 0.085) !important;
   border-color: var(--line-strong) !important;
+}
+[data-theme="dark"] .btn.ghost {
+  background: rgba(255, 255, 255, 0.075) !important;
+  color: var(--ink) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+[data-theme="dark"] .btn.ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
 }
 
 /* Entry Login Gate (Apple ID Portal Style) */
@@ -8748,15 +8762,16 @@ body {
 
 /* 頂部 Header：Linear / Vercel 級細邊與空間留白 */
 .top-header, header.admin-header {
-  height: 58px !important;
-  padding: 0 24px !important;
-  background: rgba(255, 255, 255, 0.78) !important;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.065) !important;
+  min-height: 58px !important;
+  height: auto !important;
+  padding: 6px 24px !important;
+  background: rgba(251, 251, 253, 0.84) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07) !important;
   box-shadow: none !important;
 }
 [data-theme="dark"] .top-header, [data-theme="dark"] header.admin-header {
-  background: rgba(12, 12, 14, 0.78) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: rgba(14, 14, 16, 0.84) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
 }
 .top-nav-minimal {
   background: rgba(0, 0, 0, 0.035) !important;
@@ -9053,6 +9068,75 @@ summary:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+/* 確保隱藏圖片與未載入空圖片絕不顯示破圖虛線框 */
+.hide,
+img.hide,
+img.img-load-error.hide,
+.av.hide,
+.user-avatar-circle.hide,
+img:not([src]),
+img[src=""],
+img[src="#"] {
+  display: none !important;
+}
+
+/* 燈箱窄螢幕換行防裁切 + 觸控裝置隱藏 hover 提示 */
+@media (max-width: 600px) {
+  .card-lightbox-overlay {
+    padding: 12px !important;
+  }
+  .card-lightbox-dialog {
+    max-width: 96vw !important;
+  }
+  .card-lightbox-header {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    padding: 12px 14px !important;
+  }
+  .card-lightbox-actions {
+    width: 100% !important;
+    justify-content: flex-end !important;
+  }
+}
+html[data-device-ui="mobile"] .canvas-zoom-hint {
+  display: none !important;
+}
+
+/* 權限與狀態晶片深淺模式雙適配 */
+.role-chip.dfc-ok {
+  background: rgba(36, 138, 61, 0.12);
+  color: #1d7a32;
+  border: 1px solid rgba(36, 138, 61, 0.28);
+}
+.role-chip.dfc-lock {
+  background: rgba(217, 119, 6, 0.12);
+  color: #b45309;
+  border: 1px solid rgba(217, 119, 6, 0.28);
+}
+[data-theme="dark"] .role-chip.dfc-ok {
+  background: rgba(48, 209, 88, 0.14);
+  color: #4ade80;
+  border-color: rgba(48, 209, 88, 0.28);
+}
+[data-theme="dark"] .role-chip.dfc-lock {
+  background: rgba(251, 191, 36, 0.14);
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.28);
+}
+.ig-chip-posted {
+  background: rgba(225, 48, 108, 0.12) !important;
+  color: #e1306c !important;
+  border: 1px solid rgba(225, 48, 108, 0.28) !important;
+  text-decoration: none;
+  font-weight: 700 !important;
+}
+.ig-chip-pending {
+  opacity: 0.72;
+}
+.admin-empty-state {
+  grid-column: 1 / -1;
 }
 
 

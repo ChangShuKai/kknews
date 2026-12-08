@@ -565,10 +565,10 @@
                       </button>
                       <div id="customImgPreviewRow" class="hide" style="margin-top:8px;display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:var(--surface-muted);border-radius:10px">
                         <div style="display:flex;align-items:center;gap:8px;overflow:hidden">
-                          <img id="customImgThumb" src="" style="width:34px;height:34px;border-radius:6px;object-fit:cover;border:1px solid var(--line)" alt="底圖預覽">
+                          <img id="customImgThumb" style="width:34px;height:34px;border-radius:6px;object-fit:cover;border:1px solid var(--line)" alt="底圖預覽">
                           <span id="customImgName" style="font-size:12px;color:var(--ink-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:160px">已載入影像</span>
                         </div>
-                        <button type="button" class="btn ghost sm" id="removeCustomImgBtn" style="padding:2px 8px;font-size:11.5px;color:var(--red)">✕ 移除</button>
+                        <button type="button" class="btn ghost sm" id="removeCustomImgBtn" style="padding:2px 8px;font-size:11.5px;color:var(--red)">移除</button>
                       </div>
                     </div>
                   </div>
@@ -1007,7 +1007,7 @@
         </div>
       </div>
       <div class="card-lightbox-content">
-        <img id="cardLightboxImg" src="" alt="諺語卡片高解析度預覽圖">
+        <img id="cardLightboxImg" alt="諺語卡片高解析度預覽圖">
       </div>
     </div>
   </div>
@@ -1153,6 +1153,7 @@
     window.addEventListener("error", function(ev) {
       const target = ev.target;
       if (target && target.tagName === "IMG") {
+        if (!target.getAttribute("src")) return;
         target.classList.add("img-load-error");
         if (target.id === "topAvImg") {
           target.classList.add("hide");
@@ -2107,7 +2108,10 @@
       currentCustomImgData = null;
       currentCustomImgEl = null;
       if ($("customCardImgInput")) $("customCardImgInput").value = "";
-      if ($("customImgThumb")) $("customImgThumb").src = "";
+      if ($("customImgThumb")) {
+        $("customImgThumb").removeAttribute("src");
+        $("customImgThumb").classList.remove("img-load-error");
+      }
       if ($("customImgPreviewRow")) $("customImgPreviewRow").classList.add("hide");
       if ($("customImgBadge")) $("customImgBadge").textContent = "無自訂圖";
       renderLivePreviewCard();
@@ -2373,6 +2377,7 @@
       const img = $("cardLightboxImg");
       const specs = $("cardLightboxSpecs");
       if (!modal || !img) return;
+      img.classList.remove("img-load-error", "hide");
       img.src = cv.toDataURL("image/png");
       const lName = CARD_LAYOUT_NAMES[currentCardStyle.layout] || "經典居中";
       const fName = CARD_FONT_NAMES[currentCardStyle.font || "reggae"] || "律動書風";
