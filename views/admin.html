@@ -3227,7 +3227,7 @@ function renderDfcCsvTable() {
               <td><b>${c}</b> 人</td>
               <td><b>${pct}%</b></td>
               <td>
-                <div style="height:7px;background:#e2e8f0;border-radius:99px;overflow:hidden;width:120px">
+                <div style="height:7px;background:var(--line);border-radius:99px;overflow:hidden;width:120px">
                   <div style="height:100%;width:${pct}%;background:${sClr}"></div>
                 </div>
               </td>
@@ -3242,7 +3242,7 @@ function renderDfcCsvTable() {
               ${pieChartHtml}
               <div>
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:6px">
-                  <h5 style="margin:0;font-size:12.5px;color:var(--ink-secondary)">⭐ 星級評分分佈圖表</h5>
+                  <h5 style="margin:0;font-size:12.5px;color:var(--ink-secondary)">星級評分分佈圖表</h5>
                   <span style="font-size:16px;font-weight:800;color:#d97706">平均得分：${avgScore} ★ <small style="font-size:12px;color:var(--muted)">(${ratedC} 人參與)</small></span>
                 </div>
                 ${barsHtml}
@@ -3250,7 +3250,7 @@ function renderDfcCsvTable() {
             </div>
           </div>
           <div>
-            <h5 style="margin:14px 0 8px;font-size:12.5px;color:var(--ink-secondary)">📋 各星級人數與填答者名單表格</h5>
+            <h5 style="margin:14px 0 8px;font-size:12.5px;color:var(--ink-secondary)">各星級人數與填答者名單表格</h5>
             <table class="mini-tbl">
               <thead>
                 <tr>
@@ -3287,27 +3287,27 @@ function renderDfcCsvTable() {
         const boolPieHtml = buildSvgPieChart([
           { label: "是 / 贊成", value: yesC, color: "#10b981" },
           { label: "否 / 反對", value: noC, color: "#ef4444" },
-        ], { title: "🥧 是非立場佔比圓餅圖", unit: "票" });
+        ], { title: "是非立場佔比圓餅圖", unit: "票" });
 
         chartAndTableHtml = `
           <div class="q-chart-box">
             <div class="q-chart-split">
               ${boolPieHtml}
               <div>
-                <h5 style="margin:0 0 12px;font-size:12.5px;color:var(--ink-secondary)">⚖️ 是非立場得票分佈</h5>
+                <h5 style="margin:0 0 12px;font-size:12.5px;color:var(--ink-secondary)">是非立場得票分佈</h5>
                 <div class="q-bar-row">
-                  <div class="q-bar-meta"><span class="q-bar-opt-text" style="color:#059669">👍 是 / 贊成</span><span class="q-bar-stat" style="color:#059669">${yesC} 票 (${yesPct}%)</span></div>
+                  <div class="q-bar-meta"><span class="q-bar-opt-text" style="color:#059669">是 / 贊成</span><span class="q-bar-stat" style="color:#059669">${yesC} 票 (${yesPct}%)</span></div>
                   <div class="q-bar-track"><div class="q-bar-fill" style="width:${yesPct}%;background:#10b981"></div></div>
                 </div>
                 <div class="q-bar-row">
-                  <div class="q-bar-meta"><span class="q-bar-opt-text" style="color:#dc2626">👎 否 / 反對</span><span class="q-bar-stat" style="color:#dc2626">${noC} 票 (${noPct}%)</span></div>
+                  <div class="q-bar-meta"><span class="q-bar-opt-text" style="color:#dc2626">否 / 反對</span><span class="q-bar-stat" style="color:#dc2626">${noC} 票 (${noPct}%)</span></div>
                   <div class="q-bar-track"><div class="q-bar-fill" style="width:${noPct}%;background:#ef4444"></div></div>
                 </div>
               </div>
             </div>
           </div>
           <div>
-            <h5 style="margin:14px 0 8px;font-size:12.5px;color:var(--ink-secondary)">📋 是非立場數據與填答者名單</h5>
+            <h5 style="margin:14px 0 8px;font-size:12.5px;color:var(--ink-secondary)">是非立場數據與填答者名單</h5>
             <table class="mini-tbl">
               <thead>
                 <tr>
@@ -3320,17 +3320,17 @@ function renderDfcCsvTable() {
               </thead>
               <tbody>
                 <tr>
-                  <td><b style="color:#059669">👍 是 / 贊成</b></td>
+                  <td><b style="color:#059669">是 / 贊成</b></td>
                   <td><b>${yesC}</b> 票</td>
                   <td><b>${yesPct}%</b></td>
-                  <td><div style="height:7px;background:#e2e8f0;border-radius:99px;width:120px"><div style="height:100%;width:${yesPct}%;background:#10b981"></div></div></td>
+                  <td><div style="height:7px;background:var(--line);border-radius:99px;width:120px"><div style="height:100%;width:${yesPct}%;background:#10b981"></div></div></td>
                   <td>${yesUsers.slice(0, 4).map(u => `<span class="user-tag-pill">${esc(u)}</span>`).join("")}</td>
                 </tr>
                 <tr>
-                  <td><b style="color:#dc2626">👎 否 / 反對</b></td>
+                  <td><b style="color:#dc2626">否 / 反對</b></td>
                   <td><b>${noC}</b> 票</td>
                   <td><b>${noPct}%</b></td>
-                  <td><div style="height:7px;background:#e2e8f0;border-radius:99px;width:120px"><div style="height:100%;width:${noPct}%;background:#ef4444"></div></div></td>
+                  <td><div style="height:7px;background:var(--line);border-radius:99px;width:120px"><div style="height:100%;width:${noPct}%;background:#ef4444"></div></div></td>
                   <td>${noUsers.slice(0, 4).map(u => `<span class="user-tag-pill">${esc(u)}</span>`).join("")}</td>
                 </tr>
               </tbody>
@@ -3364,7 +3364,7 @@ function renderDfcCsvTable() {
           { label: "精簡關鍵字 (<10字)", value: shortCount, color: "#f59e0b" },
           ...(unansweredTextCount > 0 ? [{ label: "未填寫", value: unansweredTextCount, color: "#94a3b8" }] : []),
         ];
-        const textPieHtml = buildSvgPieChart(textPieSlices, { title: "🥧 作答參與及內容深度圓餅圖", unit: "人" });
+        const textPieHtml = buildSvgPieChart(textPieSlices, { title: "作答參與及內容深度圓餅圖", unit: "人" });
 
         const totalTextBase = Math.max(1, formResps.length);
         const textBarsHtml = textPieSlices.map(s => {
@@ -3389,7 +3389,7 @@ function renderDfcCsvTable() {
           ? textEntries.map(e => `
             <tr>
               <td><b>${esc(e.userName)}</b><br><small style="color:var(--muted)">${esc(e.userEmail)}</small></td>
-              <td><div style="background:#f8fafc;padding:8px 12px;border-radius:8px;border:1px solid #e2e8f0;line-height:1.5">💭 ${esc(e.content)}</div></td>
+              <td><div class="idea-quote-box">${esc(e.content)}</div></td>
               <td style="white-space:nowrap;font-size:12px;color:var(--muted)">${esc(e.time)}</td>
               <td style="font-size:12px;color:var(--muted)">${esc(e.device)}</td>
               <td><button type="button" class="btn ghost sm copy-single-idea-btn" data-idea="${esc(e.content)}">複製</button></td>
@@ -3404,15 +3404,15 @@ function renderDfcCsvTable() {
             <div class="q-chart-split">
               ${textPieHtml}
               <div>
-                <h5 style="margin:0 0 12px;font-size:12.5px;color:var(--ink-secondary)">📊 文字回答深度與填答比例分佈</h5>
+                <h5 style="margin:0 0 12px;font-size:12.5px;color:var(--ink-secondary)">文字回答深度與填答比例分佈</h5>
                 ${textBarsHtml}
               </div>
             </div>
           </div>
           <div>
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px">
-              <h5 style="margin:0;font-size:13px;color:var(--ink-secondary)">💬 填答者想法與深度心得列表 (共 ${textEntries.length} 則)</h5>
-              <button type="button" class="btn ghost sm copy-all-btn">📋 一鍵複製本題全部想法</button>
+              <h5 style="margin:0;font-size:13px;color:var(--ink-secondary)">填答者想法與深度心得列表 (共 ${textEntries.length} 則)</h5>
+              <button type="button" class="btn ghost sm copy-all-btn">複製本題全部想法</button>
             </div>
             <table class="mini-tbl">
               <thead>
@@ -3443,7 +3443,7 @@ function renderDfcCsvTable() {
           <div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
               <span class="q-num-pill">Q${idx + 1}</span>
-              <span class="q-time-pill">⏱️ ${formatMmSs(cp.time)} 出現</span>
+              <span class="q-time-pill">${formatMmSs(cp.time)} 出現</span>
               <span class="q-type-pill">${typeBadge}</span>
               <span style="font-size:12px;font-weight:600;color:var(--ink-secondary)">${esc(cp.stepLabel || `階段 ${idx + 1}`)}</span>
             </div>
@@ -3619,17 +3619,17 @@ function openResponseDetailModal(r, form) {
       const stars = Number(val) || 0;
       formattedVal = `<span style="color:#f59e0b;font-weight:700">${"★".repeat(stars)}${"☆".repeat(Math.max(0, 5 - stars))} (${stars} 星)</span>`;
     } else if (Array.isArray(val)) {
-      formattedVal = val.map(v => `<span style="display:inline-block;background:#3b82f61a;color:#1d4ed8;padding:2px 8px;border-radius:6px;margin:2px 4px 2px 0;font-weight:600">✓ ${esc(v)}</span>`).join("");
+      formattedVal = val.map(v => `<span class="detail-ans-pill">✓ ${esc(v)}</span>`).join("");
     } else {
       formattedVal = esc(String(val || "（未作答）"));
     }
 
     const spentSec = spentMap[cp.id] ?? spentMap[cp.entryId] ?? "";
-    const spentBadge = spentSec !== "" ? `<span style="font-size:11.5px;color:var(--blue);font-weight:600;margin-left:8px">⏱️ 本題思考作答：${spentSec} 秒</span>` : "";
+    const spentBadge = spentSec !== "" ? `<span style="font-size:11.5px;color:var(--blue);font-weight:600;margin-left:8px">思考耗時：${spentSec}s</span>` : "";
 
     card.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-        <div style="font-size:12px;color:var(--ink-tertiary);font-weight:600">⏱️ ${formatMmSs(cp.time)} · ${esc(cp.stepLabel || `問題 ${idx + 1}`)}</div>
+        <div style="font-size:12px;color:var(--ink-tertiary);font-weight:600">${formatMmSs(cp.time)} · ${esc(cp.stepLabel || `問題 ${idx + 1}`)}</div>
         ${spentBadge}
       </div>
       <div class="detail-q-title">Q${idx + 1}. ${esc(cp.title)}</div>
