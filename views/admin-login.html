@@ -133,7 +133,7 @@
   </a>
   <div style="display:flex;align-items:center;gap:10px">
     <span class="device-profile-badge" id="adminLoginDeviceBadge" style="font-size:11.5px;color:var(--ink-tertiary)">桌面視窗</span>
-    <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="切換深淺色外觀" aria-label="切換深淺色外觀">🌙</button>
+    <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="切換深淺色外觀" aria-label="切換深淺色外觀"><svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
   </div>
 </header>
 
@@ -162,8 +162,8 @@
         <label class="field" style="margin-top:16px">
           <span class="lbl" style="display:flex;justify-content:space-between;align-items:center">
             <span>登入密碼</span>
-            <button type="button" id="togglePwBtn" style="background:none;border:0;color:var(--blue);font:inherit;font-size:12px;font-weight:500;cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:4px">
-              <span id="togglePwIcon">👁️</span>
+            <button type="button" id="togglePwBtn" style="background:none;border:0;color:var(--blue);font:inherit;font-size:12px;font-weight:500;cursor:pointer;padding:0;display:inline-flex;align-items:center;gap:5px">
+              <span id="togglePwIcon" style="display:inline-flex;align-items:center"><svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg></span>
               <span id="togglePwText">顯示密碼</span>
             </button>
           </span>
@@ -175,7 +175,7 @@
 
       <div class="entry-minimal-links" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:center">
         <button type="button" class="minimal-link-btn" id="adminPasskeyLoginBtn">
-          <span>🔑</span>
+          <svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
           <span>使用 Passkey (Face ID / Touch ID) 登入</span>
         </button>
       </div>
@@ -185,7 +185,7 @@
     <div id="stepOtp" class="hide">
       <div style="text-align:center;margin-bottom:18px">
         <span class="apple-eyebrow" style="justify-content:center">雙重安全驗證</span>
-        <h1 style="margin:4px 0 8px;font-size:24px;font-weight:700;letter-spacing:-0.02em">輸入 6 位數安全驗證碼。</h1>
+        <h1 style="margin:4px 0 8px;font-size:24px;font-weight:700;letter-spacing:-0.02em">輸入 6 位數安全驗證碼</h1>
         <p class="sub" style="margin:0 auto;font-size:13.5px;line-height:1.55;color:var(--ink-secondary)">
           系統已偵測到新裝置連線，並將一次性安全驗證碼傳送至安全主管信箱：<br>
           <strong id="otpTargetEmail" style="color:var(--blue);font-family:ui-monospace,SFMono-Regular,monospace;font-size:13.5px;display:inline-block;margin-top:4px">kai1010210@gmail.com</strong>
@@ -272,7 +272,7 @@ function applyLoginDeviceProfile() {
   document.documentElement.setAttribute("data-layout", layout);
   document.documentElement.setAttribute("data-device-ui", isPortrait916 ? "mobile" : "desktop");
   document.body?.classList.toggle("mobile-916-mode", isPortrait916);
-  const label = isPortrait916 ? "📱 9:16 行動版" : layout === "tablet" ? "📟 平板版" : "💻 桌面版";
+  const label = isPortrait916 ? "9:16 行動版" : layout === "tablet" ? "平板版" : "桌面版";
   if ($("adminLoginDeviceBadge")) $("adminLoginDeviceBadge").textContent = label;
 }
 applyLoginDeviceProfile();
@@ -284,7 +284,11 @@ $("togglePwBtn").onclick = () => {
   const isPw = $("pw").type === "password";
   $("pw").type = isPw ? "text" : "password";
   if ($("togglePwText")) $("togglePwText").textContent = isPw ? "隱藏密碼" : "顯示密碼";
-  if ($("togglePwIcon")) $("togglePwIcon").textContent = isPw ? "🔒" : "👁️";
+  if ($("togglePwIcon")) {
+    $("togglePwIcon").innerHTML = isPw
+      ? '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg>'
+      : '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>';
+  }
 };
 
 function sayErr(t) {
@@ -486,7 +490,7 @@ if ($("adminPasskeyLoginBtn")) {
     const pkBtn = $("adminPasskeyLoginBtn");
     const origHtml = pkBtn.innerHTML;
     pkBtn.disabled = true;
-    pkBtn.textContent = "🔑 正在喚起 Face ID / Touch ID 驗證...";
+    pkBtn.textContent = "正在喚起 Face ID / Touch ID 驗證...";
     try {
       await KKShared.authenticatePasskey({ scope: "admin", email: ($("email")?.value || "").trim() });
       sayOk("✓ Passkey 生物辨識通過，正在進入管理中心...");

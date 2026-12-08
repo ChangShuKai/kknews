@@ -34,39 +34,39 @@
   <nav class="dock-bar admin-dock desktop-only-nav" id="adminDock" aria-label="後台管理導覽">
     <div class="dock-glider" id="adminDockGlider"></div>
     <button type="button" class="dock-item active" id="dockPosts">
-      <span>📝 格言</span>
+      <span>格言</span>
       <span class="dock-badge" id="pCount">0</span>
     </button>
     <button type="button" class="dock-item" id="dockUsers">
-      <span>👥 名冊</span>
+      <span>名冊</span>
       <span class="dock-badge" id="uCount">0</span>
     </button>
     <button type="button" class="dock-item" id="dockForms">
-      <span>🎬 DFC</span>
+      <span>DFC</span>
       <span class="dock-badge" id="fCount">0</span>
     </button>
     <button type="button" class="dock-item" id="dockAdmins">
-      <span>🛡️ 權限</span>
+      <span>權限</span>
       <span class="dock-badge" id="aCount">1</span>
     </button>
     <button type="button" class="dock-item" id="dockInstagram">
-      <span>📸 IG</span>
+      <span>IG</span>
       <span class="dock-badge" id="igCount">0</span>
     </button>
     <button type="button" class="dock-item" id="dockStatus">
       <span class="dot" id="sysDot"></span>
-      <span>📊 遙測</span>
+      <span>遙測</span>
     </button>
   </nav>
 
   <!-- 右上角極簡控制區：將系統檢測、縮放、版面切換與帳號整合至單一選單 -->
   <div class="acct-zone">
     <button type="button" class="ui-mode-switch-pill" id="uiModeQuickBtn" title="切換「9:16 手機專屬版」與「簡約電腦版」">
-      <span id="uiModeQuickIcon">✨</span>
+      <span id="uiModeQuickIcon"><svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span>
       <span id="uiModeQuickLabel">自動版面</span>
     </button>
 
-    <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="切換淺色或深色外觀" aria-label="切換深淺色外觀">🌙</button>
+    <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="切換淺色或深色外觀" aria-label="切換深淺色外觀"><svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
 
     <div class="hub-menu-wrap" id="adminHubMenuWrap">
       <button type="button" class="hub-capsule-trigger" id="adminHubTriggerBtn" aria-haspopup="true" aria-expanded="false" title="管理員帳號、系統檢測與畫面設定">
@@ -93,11 +93,11 @@
           <div class="hub-pop-label">系統驗收與前台入口</div>
           <div class="hub-pop-grid">
             <a href="/diagnostics" class="hub-tool-tile" style="text-decoration:none;color:inherit">
-              <span class="hub-tool-ico">🩺</span>
+              <span class="hub-tool-ico"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
               <span class="hub-tool-txt">系統檢測中心</span>
             </a>
             <a href="/" class="hub-tool-tile" style="text-decoration:none;color:inherit">
-              <span class="hub-tool-ico">🏠</span>
+              <span class="hub-tool-ico"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
               <span class="hub-tool-txt">返回前台首頁</span>
             </a>
           </div>
@@ -106,9 +106,9 @@
         <div class="hub-pop-section">
           <div class="hub-pop-label">介面比例模式（偵測手機自動切換 9:16 專屬版）</div>
           <div class="ui-mode-segmented" id="uiModeSegmented">
-            <button type="button" class="ui-mode-seg-btn active" data-ui-mode="auto">✨ 自動偵測</button>
-            <button type="button" class="ui-mode-seg-btn" data-ui-mode="mobile">📱 9:16 手機版</button>
-            <button type="button" class="ui-mode-seg-btn" data-ui-mode="desktop">💻 電腦版</button>
+            <button type="button" class="ui-mode-seg-btn active" data-ui-mode="auto">自動偵測</button>
+            <button type="button" class="ui-mode-seg-btn" data-ui-mode="mobile">9:16 手機</button>
+            <button type="button" class="ui-mode-seg-btn" data-ui-mode="desktop">電腦版</button>
           </div>
         </div>
 
@@ -120,7 +120,7 @@
           <div class="resolution-zoom-pill" id="resolutionZoomPill" style="width:100%;justify-content:space-between">
             <button type="button" class="zoom-btn zoom-out" id="zoomOutBtn" title="縮小畫面 (Alt + -)" aria-label="縮小畫面">−</button>
             <button type="button" class="zoom-display-btn" id="zoomDisplayBtn" title="設定畫面縮放比例" aria-haspopup="true" aria-expanded="false">
-              <span class="zoom-icon">🔍</span>
+              <span class="zoom-icon"><svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
               <span class="zoom-text" id="zoomText">100%</span>
               <span class="zoom-auto-badge" id="zoomAutoBadge">自動</span>
             </button>
@@ -128,7 +128,7 @@
 
             <div class="zoom-dropdown hide" id="zoomDropdown" role="menu">
               <button type="button" class="zoom-opt-btn active" data-zoom-val="auto">
-                <span>✨ 依顯示器自動最佳化</span>
+                <span>依顯示器自動最佳化</span>
                 <span class="zoom-opt-hint" id="zoomAutoCalcHint">100%</span>
               </button>
               <div class="zoom-dropdown-divider"></div>
@@ -138,7 +138,7 @@
               <button type="button" class="zoom-opt-btn" data-zoom-val="1.10">110% · 放大</button>
               <button type="button" class="zoom-opt-btn" data-zoom-val="1.20">120% · 2K</button>
               <button type="button" class="zoom-opt-btn" data-zoom-val="1.35">135% · 4K</button>
-              <button type="button" class="zoom-opt-btn reset-btn" data-zoom-val="reset">🔄 還原自動</button>
+              <button type="button" class="zoom-opt-btn reset-btn" data-zoom-val="reset">還原自動設定</button>
             </div>
           </div>
         </div>
@@ -150,27 +150,27 @@
 <!-- ==================== 9:16 手機專屬後台底部導覽列 (免轉橫向，直立單手完整切換 6 大模組) ==================== -->
 <nav class="mobile-916-bottom-dock admin-mob-dock" id="adminMobileBottomDock" aria-label="手機版後台底部導覽列">
   <button type="button" class="mob-dock-item active" data-admin-mob-tab="posts">
-    <span class="mob-dock-ico">📝<sup class="mob-dock-badge" id="mobPCount">0</sup></span>
+    <span class="mob-dock-ico"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg><sup class="mob-dock-badge" id="mobPCount">0</sup></span>
     <span class="mob-dock-lbl">格言</span>
   </button>
   <button type="button" class="mob-dock-item" data-admin-mob-tab="users">
-    <span class="mob-dock-ico">👥<sup class="mob-dock-badge" id="mobUCount">0</sup></span>
+    <span class="mob-dock-ico"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><sup class="mob-dock-badge" id="mobUCount">0</sup></span>
     <span class="mob-dock-lbl">名冊</span>
   </button>
   <button type="button" class="mob-dock-item" data-admin-mob-tab="forms">
-    <span class="mob-dock-ico">🎬<sup class="mob-dock-badge" id="mobFCount">0</sup></span>
+    <span class="mob-dock-ico"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><sup class="mob-dock-badge" id="mobFCount">0</sup></span>
     <span class="mob-dock-lbl">DFC</span>
   </button>
   <button type="button" class="mob-dock-item" data-admin-mob-tab="admins">
-    <span class="mob-dock-ico">🛡️<sup class="mob-dock-badge" id="mobACount">1</sup></span>
+    <span class="mob-dock-ico"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg><sup class="mob-dock-badge" id="mobACount">1</sup></span>
     <span class="mob-dock-lbl">權限</span>
   </button>
   <button type="button" class="mob-dock-item" data-admin-mob-tab="instagram">
-    <span class="mob-dock-ico">📸<sup class="mob-dock-badge" id="mobIgCount">0</sup></span>
+    <span class="mob-dock-ico"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><sup class="mob-dock-badge" id="mobIgCount">0</sup></span>
     <span class="mob-dock-lbl">IG</span>
   </button>
   <button type="button" class="mob-dock-item" data-admin-mob-tab="status">
-    <span class="mob-dock-ico">📊</span>
+    <span class="mob-dock-ico"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>
     <span class="mob-dock-lbl">遙測</span>
   </button>
 </nav>
@@ -185,20 +185,20 @@
   <div class="action-toolbar" id="mainToolbar">
     <div class="action-toolbar-group" style="flex:1;min-width:200px">
       <div style="position:relative;width:100%;max-width:440px;display:flex;align-items:center">
-        <input type="search" id="searchInput" class="search-box" placeholder="🔍 搜尋格言、署名、信箱或版型..." style="width:100%;padding-right:42px;border-radius:980px">
+        <input type="search" id="searchInput" class="search-box" placeholder="搜尋格言、署名、信箱或版型..." style="width:100%;padding-right:42px;border-radius:980px">
         <kbd class="search-kbd-pill" title="快捷鍵：按下 / 或 ⌘K 快速聚焦搜尋">⌘K</kbd>
       </div>
     </div>
     <div class="action-toolbar-group">
-      <button type="button" id="reload" class="btn ghost sm" title="立即向雲端同步最新資料">🔄 同步</button>
-      <button type="button" id="dlAll" class="btn primary sm" title="將全校格言卡片打包為高解析度 ZIP 壓縮檔">📦 打包 ZIP</button>
+      <button type="button" id="reload" class="btn ghost sm" title="立即向雲端同步最新資料">同步資料</button>
+      <button type="button" id="dlAll" class="btn primary sm" title="將全校格言卡片打包為高解析度 ZIP 壓縮檔">打包下載 ZIP</button>
 
       <!-- 次要匯出與字級調整整合至極簡下拉選單 -->
       <div class="preview-more-wrap" id="adminToolbarMoreWrap">
         <button type="button" class="btn ghost sm" id="adminToolbarMoreBtn">⋯ 匯出與顯示</button>
         <div class="preview-more-popover hide" id="adminToolbarMorePopover">
-          <button type="button" id="exportPostsCsvBtn" class="pop-menu-item">📑 匯出格言作品 CSV</button>
-          <button type="button" id="exportUsersCsvBtn" class="pop-menu-item hide">👥 匯出學員名冊 CSV</button>
+          <button type="button" id="exportPostsCsvBtn" class="pop-menu-item">匯出格言作品 CSV</button>
+          <button type="button" id="exportUsersCsvBtn" class="pop-menu-item hide">匯出學員名冊 CSV</button>
           <div class="pop-menu-field" id="szWrap">
             <span>卡片預覽字級</span>
             <div style="display:flex;align-items:center;gap:4px">
@@ -214,11 +214,11 @@
   <!-- 格言版面構圖篩選列 -->
   <div class="layout-filter-strip" id="postLayoutFilterStrip">
     <button type="button" class="filter-chip active" data-filter="all">全部 (<span id="chipAllCount">0</span>)</button>
-    <button type="button" class="filter-chip" data-filter="classic">🏛️ 經典居中</button>
-    <button type="button" class="filter-chip" data-filter="vertical">📜 文青直排</button>
-    <button type="button" class="filter-chip" data-filter="quote">💬 現代引言</button>
-    <button type="button" class="filter-chip" data-filter="framed">🖼️ 典雅雙框</button>
-    <button type="button" class="filter-chip" data-filter="poster">🎨 潮流海報</button>
+    <button type="button" class="filter-chip" data-filter="classic">經典居中</button>
+    <button type="button" class="filter-chip" data-filter="vertical">文青直排</button>
+    <button type="button" class="filter-chip" data-filter="quote">現代引言</button>
+    <button type="button" class="filter-chip" data-filter="framed">典雅雙框</button>
+    <button type="button" class="filter-chip" data-filter="poster">潮流海報</button>
   </div>
 
   <!-- 分頁 1：格言畫廊作品網格 -->
@@ -237,21 +237,21 @@
           <p id="dfcDbStatsText" style="font-size:12.5px;color:var(--ink-secondary);margin:4px 0 0">正在連接雲端資料表...</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center" id="superFormActions">
-          <button type="button" class="btn primary sm" id="editActiveFormBtn">⚙️ 題庫工作室</button>
-          <button type="button" class="btn ghost sm" id="panelAddQuestionBtn">➕ 新增單題</button>
-          <button type="button" class="btn ghost sm" id="previewActiveFormBtn" title="於新分頁直接體驗此問卷">👁️ 預覽</button>
+          <button type="button" class="btn primary sm" id="editActiveFormBtn">題庫工作室</button>
+          <button type="button" class="btn ghost sm" id="panelAddQuestionBtn">新增單題</button>
+          <button type="button" class="btn ghost sm" id="previewActiveFormBtn" title="於新分頁直接體驗此問卷">預覽問卷</button>
 
           <!-- 將其餘 7 個次要管理按鈕整合至單一「⋯ 單元操作」選單，徹底消除按鈕堆疊 -->
           <div class="preview-more-wrap" id="dfcFormMoreWrap">
             <button type="button" class="btn ghost sm" id="dfcFormMoreBtn">⋯ 單元與匯出入</button>
             <div class="preview-more-popover hide" id="dfcFormMorePopover" style="min-width:210px">
-              <button type="button" class="pop-menu-item" id="addNewFormBtn">➕ 新增問卷單元</button>
-              <button type="button" class="pop-menu-item" id="setActiveFormBtn">🌟 設為前台主推單元</button>
-              <button type="button" class="pop-menu-item" id="dupActiveFormBtn">📑 複製此問卷單元</button>
-              <button type="button" class="pop-menu-item" id="syncDbBtn">⚡ 立即同步至雲端</button>
-              <button type="button" class="pop-menu-item" id="exportQuestionsCsvBtn">📤 匯出題庫 (CSV)</button>
-              <button type="button" class="pop-menu-item" id="importQuestionsFromPanelBtn">📥 匯入題庫 (CSV)</button>
-              <button type="button" class="pop-menu-item hide" id="delActiveFormBtn" style="color:var(--red)">🗑️ 刪除問卷單元</button>
+              <button type="button" class="pop-menu-item" id="addNewFormBtn">新增問卷單元</button>
+              <button type="button" class="pop-menu-item" id="setActiveFormBtn">設為前台主推單元</button>
+              <button type="button" class="pop-menu-item" id="dupActiveFormBtn">複製此問卷單元</button>
+              <button type="button" class="pop-menu-item" id="syncDbBtn">立即同步至雲端</button>
+              <button type="button" class="pop-menu-item" id="exportQuestionsCsvBtn">匯出題庫 (CSV)</button>
+              <button type="button" class="pop-menu-item" id="importQuestionsFromPanelBtn">匯入題庫 (CSV)</button>
+              <button type="button" class="pop-menu-item hide" id="delActiveFormBtn" style="color:var(--red)">刪除問卷單元</button>
             </div>
           </div>
         </div>
@@ -263,11 +263,11 @@
       <!-- 題目清單頂部篩選與操作列 -->
       <div style="display:flex;align-items:center;justify-content:space-between;margin:14px 0 12px;flex-wrap:wrap;gap:10px">
         <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:220px;max-width:460px">
-          <input type="search" id="qFilterInput" class="search-box" placeholder="🔍 搜尋題目內容、題型或 DFC 四步驟..." style="width:100%;font-size:13px;padding:8px 14px;border-radius:980px">
+          <input type="search" id="qFilterInput" class="search-box" placeholder="搜尋題目內容、題型或 DFC 四步驟..." style="width:100%;font-size:13px;padding:8px 14px;border-radius:980px">
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
           <span style="font-size:12.5px;color:var(--ink-secondary);font-weight:600" id="panelQuestionCountBadge">共 0 題</span>
-          <button type="button" class="btn ghost sm" id="panelSortQuestionsBtn" title="依照影片時間點秒數由小到大排序">⏱️ 排序</button>
+          <button type="button" class="btn ghost sm" id="panelSortQuestionsBtn" title="依照影片時間點秒數由小到大排序">依時間排序</button>
         </div>
       </div>
 
@@ -279,12 +279,12 @@
       <div class="panel-surface-head">
         <div>
           <span class="apple-eyebrow">防暴雷與觀看名單控管</span>
-          <h3 style="display:flex;align-items:center;gap:8px;font-size:20px">DFC 劇院防暴雷與觀看白名單管理。</h3>
+          <h3 style="display:flex;align-items:center;gap:8px;font-size:20px">DFC 劇院防暴雷與觀看白名單管理</h3>
           <p>精準設定可進入 DFC 劇院之學校帳號（自動同步寫入雲端設定與 <code>public.dfc_access_list</code>），未授權帳號將啟動防暴雷保護艙。</p>
         </div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          <span class="role-chip" id="dfcAccessSummaryBadge">🔒 白名單防暴雷模式</span>
-          <button type="button" class="btn primary sm" id="saveDfcAccessBtn">💾 儲存權限設定</button>
+          <span class="role-chip" id="dfcAccessSummaryBadge">白名單防暴雷模式</span>
+          <button type="button" class="btn primary sm" id="saveDfcAccessBtn">儲存權限設定</button>
         </div>
       </div>
 
@@ -293,9 +293,9 @@
           <label class="field" style="margin-top:0">
             <span class="lbl">1. 劇院存取權限模式 (Access Mode)</span>
             <select id="dfcAccessModeSelect" class="input" style="font-weight:600">
-              <option value="whitelist">🔒 規定帳號白名單模式（僅下方授權名單與管理員可觀看）</option>
-              <option value="all_school">🏫 全校開放模式（所有 @hlc.edu.tw 教育帳號皆可觀看）</option>
-              <option value="closed">⛔ 封閉預備模式（僅管理員可預覽，暫停對外開放）</option>
+              <option value="whitelist">規定帳號白名單模式（僅下方授權名單與管理員可觀看）</option>
+              <option value="all_school">全校開放模式（所有 @hlc.edu.tw 教育帳號皆可觀看）</option>
+              <option value="closed">封閉預備模式（僅管理員可預覽，暫停對外開放）</option>
             </select>
           </label>
 
@@ -305,12 +305,12 @@
               <select id="dfcQuickAddUserSelect" class="input" style="flex:1;min-width:180px">
                 <option value="">— 選擇已登入之教育帳號 —</option>
               </select>
-              <button type="button" class="btn ghost sm" id="dfcQuickAddUserBtn">➕ 加入白名單</button>
+              <button type="button" class="btn ghost sm" id="dfcQuickAddUserBtn">加入白名單</button>
             </div>
           </div>
 
           <div class="dfc-tips-box">
-            <strong>💡 三重白名單自動合併機制：</strong>
+            <strong>三重白名單自動合併機制</strong>
             <div>1. <b>管理中心設定</b>：於右側編輯名單並儲存（亦可在「學員名冊」分頁單鍵授權）</div>
             <div>2. <b>Supabase 資料表</b>：於 <code>public.dfc_access_list</code> 新增規則</div>
             <div>3. <b>環境變數</b>：於伺服器 <code>.env</code> 設定 <code>DFC_ALLOWED_EMAILS</code></div>
@@ -340,14 +340,14 @@ s1120002
       <div class="panel-surface-head">
         <div>
           <span class="apple-eyebrow blue">作答數據與交叉統計</span>
-          <h3 style="font-size:20px">探究作答成果與深度圖表分析。</h3>
+          <h3 style="font-size:20px">探究作答成果與深度圖表分析</h3>
           <p id="csvSourceHint">即時呈現 <code>public.dfc_responses</code> 中之填答明細、觀看完成率與各題統計圖表。</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button type="button" class="btn ghost sm" id="syncCsvBtn">🔄 同步最新作答</button>
-          <button type="button" class="btn primary sm" id="exportCsvBtn">📥 匯出作答 CSV</button>
-          <button type="button" class="btn ghost sm" id="openImportCsvBtn">📤 匯入 CSV 數據</button>
-          <button type="button" class="btn danger sm" id="clearResponsesBtn">🗑️ 清空本單元紀錄</button>
+          <button type="button" class="btn ghost sm" id="syncCsvBtn">同步最新作答</button>
+          <button type="button" class="btn primary sm" id="exportCsvBtn">匯出作答 CSV</button>
+          <button type="button" class="btn ghost sm" id="openImportCsvBtn">匯入 CSV 數據</button>
+          <button type="button" class="btn danger sm" id="clearResponsesBtn">清空本單元紀錄</button>
         </div>
       </div>
 
@@ -355,21 +355,21 @@ s1120002
 
       <!-- 回傳結果即時搜尋與篩選列 -->
       <div class="response-filter-bar" style="display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap;background:var(--bg);padding:10px 14px;border-radius:16px;border:1px solid var(--line)">
-        <div style="flex:1;min-width:240px">
-          <input type="search" id="respSearchInput" class="search-box" placeholder="🔍 搜尋填答學員姓名、信箱或作答文字..." style="width:100%;font-size:13px;padding:7px 14px;border-radius:980px">
+        <div style="flex:1;min-width:220px">
+          <input type="search" id="respSearchInput" class="search-box" placeholder="搜尋填答學員姓名、信箱或作答文字..." style="width:100%;font-size:13px;padding:7px 14px;border-radius:980px">
         </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
           <select id="respDeviceFilter" class="input" style="font-size:12.5px;padding:6px 10px;height:auto;border-radius:980px">
-            <option value="all">📱 全部裝置類型</option>
-            <option value="desktop">💻 Mac / 桌面電腦</option>
-            <option value="mobile">📱 iPhone / 行動裝置</option>
-            <option value="tablet">📟 iPad / 平板電腦</option>
+            <option value="all">全部裝置類型</option>
+            <option value="desktop">Mac / 桌面電腦</option>
+            <option value="mobile">iPhone / 行動裝置</option>
+            <option value="tablet">iPad / 平板電腦</option>
           </select>
           <select id="respWatchFilter" class="input" style="font-size:12.5px;padding:6px 10px;height:auto;border-radius:980px">
-            <option value="all">🎬 全部觀看完成率</option>
-            <option value="high">🟢 ≥90% 完整觀看</option>
-            <option value="mid">🟡 50~89% 大部分觀看</option>
-            <option value="low">🔴 &lt;50% 部分觀看</option>
+            <option value="all">全部觀看完成率</option>
+            <option value="high">≥90% 完整觀看</option>
+            <option value="mid">50~89% 大部分觀看</option>
+            <option value="low">&lt;50% 部分觀看</option>
           </select>
           <span style="font-size:12.5px;color:var(--ink-secondary);font-weight:600" id="respFilterCountBadge">顯示 0 / 0 筆</span>
         </div>
@@ -380,7 +380,7 @@ s1120002
         <div id="dfcKpiBar" class="dfc-kpi-bar"></div>
         <div id="dfcOverallPieBar" class="dfc-overall-pies-grid"></div>
         <div style="display:flex;align-items:center;justify-content:space-between;margin:16px 0 10px;flex-wrap:wrap;gap:8px">
-          <strong style="font-size:15px;color:var(--ink)">🥧 各題作答分佈圓餅圖、長條圖與填答學員明細</strong>
+          <strong style="font-size:15px;color:var(--ink)">各題作答分佈與填答學員明細</strong>
           <div id="dfcQuestionFilterTabs" style="display:flex;gap:6px;flex-wrap:wrap"></div>
         </div>
         <div id="dfcPerQuestionAnalytics" class="dfc-analytics-wrap"></div>
@@ -397,19 +397,19 @@ s1120002
 
   <!-- 分頁 4：管理員權限與安全審計中心 -->
   <section id="adminsPanel" class="hide" aria-label="管理員權限與安全審計">
-    <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:22px;align-items:start">
-      <div style="display:flex;flex-direction:column;gap:18px">
+    <div class="admin-split-grid">
+      <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
         <!-- 雙重認證與裝置信任安全卡片 -->
         <div class="panel-surface" id="deviceTrustSecurityCard">
           <div class="panel-surface-head" style="margin-bottom:12px">
             <div>
               <span class="apple-eyebrow blue">雙重認證與裝置信任</span>
-              <h3 style="margin:0 0 4px;font-size:20px">雙重認證與受信任裝置管理。</h3>
+              <h3 style="margin:0 0 4px;font-size:20px">雙重認證與受信任裝置管理</h3>
               <p style="margin:0;font-size:13px;color:var(--ink-secondary)">新裝置登入強制傳送 6 位數驗證碼至安全主管信箱，通過一次驗證即自動納入受信任裝置。</p>
             </div>
           </div>
 
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
+          <div class="admin-two-col">
             <div style="background:var(--bg);padding:12px 14px;border-radius:16px;border:1px solid var(--line)">
               <div style="font-size:11.5px;font-weight:600;color:var(--ink-tertiary);margin-bottom:4px">管理中心專屬入口</div>
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
@@ -419,8 +419,8 @@ s1120002
             </div>
             <div style="background:var(--bg);padding:12px 14px;border-radius:16px;border:1px solid var(--line)">
               <div style="font-size:11.5px;font-weight:600;color:var(--ink-tertiary);margin-bottom:4px">安全驗證碼接收信箱</div>
-              <div style="display:flex;align-items:center;gap:6px">
-                <span style="font-size:13px;font-weight:700;color:var(--blue);font-family:monospace" id="displayAdminOtpEmail">kai1010210@gmail.com</span>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                <span style="font-size:13px;font-weight:700;color:var(--blue);font-family:monospace;word-break:break-all" id="displayAdminOtpEmail">kai1010210@gmail.com</span>
                 <span class="role-chip" style="font-size:10px;padding:2px 6px">中央控管</span>
               </div>
             </div>
@@ -428,9 +428,9 @@ s1120002
 
           <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:10px;border-top:1px solid var(--line)">
             <div style="font-size:12.5px;color:var(--ink-secondary)">
-              💻 此裝置目前狀態：<strong style="color:var(--ok)">已受信任</strong>（免重複輸入 OTP 驗證碼）
+              此裝置目前狀態：<strong style="color:var(--ok)">已受信任</strong>（免重複輸入 OTP 驗證碼）
             </div>
-            <div style="display:flex;align-items:center;gap:8px">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
               <button type="button" class="btn ghost sm" id="revokeMyDeviceBtn" style="font-size:12px;color:var(--orange)" title="清除此瀏覽器上的信任憑證">撤銷此裝置信任</button>
               <button type="button" class="btn danger sm" id="revokeAllDevicesBtn" style="font-size:12px" title="強制所有管理員下次登入重新驗證 OTP">撤銷全體裝置信任</button>
             </div>
@@ -440,7 +440,7 @@ s1120002
         <div class="panel-surface">
           <div class="panel-surface-head">
             <div>
-              <h3>授權管理員名冊。</h3>
+              <h3>授權管理員名冊</h3>
               <p>自由配置「一般管理員 Admin（唯讀審計）」或「Super Admin（完整權限）」。</p>
             </div>
           </div>
@@ -450,11 +450,11 @@ s1120002
         <div class="panel-surface">
           <div class="panel-surface-head" style="flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
             <div>
-              <h3>全站安全審計軌跡 (Audit Logs)。</h3>
+              <h3>全站安全審計軌跡 (Audit Logs)</h3>
               <p>結構化記錄使用者登入、格言創作、DFC 作答與管理員操作歷程。</p>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-              <input type="text" id="auditSearchInput" class="input" placeholder="🔍 搜尋動作、帳號或 IP..." style="width:200px;padding:6px 12px;font-size:12.5px;border-radius:980px">
+              <input type="text" id="auditSearchInput" class="input" placeholder="搜尋動作、帳號或 IP..." style="width:200px;padding:6px 12px;font-size:12.5px;border-radius:980px">
               <select id="auditFilterType" class="input" style="width:130px;padding:6px 10px;font-size:12.5px;border-radius:980px">
                 <option value="all">全部審計紀錄</option>
                 <option value="user">僅學員動作</option>
@@ -480,7 +480,7 @@ s1120002
         <div class="panel-surface-head">
           <div>
             <span class="apple-eyebrow">權限分級管理</span>
-            <h3>新增協同管理員。</h3>
+            <h3>新增協同管理員</h3>
             <p>可手動輸入信箱，或從已登入之學校帳號快速帶入。</p>
           </div>
         </div>
@@ -526,7 +526,7 @@ s1120002
             將您當前的裝置（Touch ID / Face ID / Windows Hello）綁定為管理員硬體生物辨識金鑰，日後於後台登入頁可免密碼一鍵進入。
           </p>
           <button type="button" class="apple-passkey-btn" id="bindAdminPasskeyBtn" style="margin-bottom:10px">
-            <span>🔑</span>
+            <svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
             <span>綁定當前裝置 Face ID / Touch ID 通行密鑰</span>
           </button>
           <div id="adminPasskeyListWrap" style="font-size:12.5px;color:var(--ink-secondary)"></div>
@@ -566,12 +566,12 @@ s1120002
         </div>
       </div>
 
-      <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:22px;align-items:start">
+      <div class="ig-split-grid">
         <div class="panel-surface">
           <div class="panel-surface-head">
             <div>
               <span class="apple-eyebrow">社群自動同步</span>
-              <h3>Instagram 自動發布設定。</h3>
+              <h3>Instagram 自動發布設定</h3>
               <p>支援 Meta 官方 Instagram Graph API 或 Make / Zapier / n8n Webhook 雙軌自動發布。</p>
             </div>
           </div>
@@ -617,8 +617,8 @@ s1120002
             </label>
 
             <div style="display:flex;gap:10px;margin-top:10px">
-              <button type="button" class="btn primary" id="saveIgConfigBtn" style="flex:1">💾 儲存發布設定</button>
-              <button type="button" class="btn ghost" id="testIgConnectionBtn" style="flex:1">🧪 測試 API 連線</button>
+              <button type="button" class="btn primary" id="saveIgConfigBtn" style="flex:1">儲存發布設定</button>
+              <button type="button" class="btn ghost" id="testIgConnectionBtn" style="flex:1">測試 API 連線</button>
             </div>
           </form>
         </div>
@@ -628,25 +628,25 @@ s1120002
             <div class="panel-surface-head" style="margin-bottom:8px">
               <div>
                 <span class="apple-eyebrow blue">高畫質圖檔合成</span>
-                <h4 style="margin:0 0 4px;font-size:17px">Meta 官方影像規格自動適配。</h4>
+                <h4 style="margin:0 0 4px;font-size:17px">Meta 官方影像規格自動適配</h4>
               </div>
             </div>
             <ul style="margin:0;padding-left:18px;font-size:13px;line-height:1.7;color:var(--ink-secondary)">
               <li><strong>4:5 劇院級比例鎖定</strong>：自動以 1080 × 1350 高解析度渲染輸出，完美契合 Instagram 視覺版面。</li>
               <li><strong>純淨 JPEG 編碼</strong>：自動轉譯為高畫質 JPEG 並託管於 Supabase Storage 全球 CDN。</li>
-              <li><strong>單鍵手動補發</strong>：可隨時於「格言畫廊」對任意作品點選「📸 發布至 IG」。</li>
+              <li><strong>單鍵手動補發</strong>：可隨時於「格言畫廊」對任意作品點選「發布至 IG」。</li>
             </ul>
           </div>
 
           <div class="panel-surface">
             <div class="panel-surface-head" style="margin-bottom:8px">
               <div>
-                <h4 style="margin:0 0 4px;font-size:17px">發送測試貼文。</h4>
+                <h4 style="margin:0 0 4px;font-size:17px">發送測試貼文</h4>
                 <p style="font-size:12.5px;color:var(--ink-secondary)">立即發送一張測試格言卡至 Instagram，驗證完整雲端發布流程。</p>
               </div>
             </div>
             <button type="button" class="btn ghost block" id="publishTestCardBtn" style="margin-top:8px">
-              🚀 發布測試卡片至 Instagram
+              發布測試卡片至 Instagram
             </button>
           </div>
         </div>
@@ -655,10 +655,10 @@ s1120002
       <div class="panel-surface">
         <div class="panel-surface-head" style="flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
           <div>
-            <h3>Instagram 發布歷史紀錄。</h3>
-            <p>即時追蹤每一張格言卡片同步至 Instagram 的發布狀態与貼文永久連結。</p>
+            <h3>Instagram 發布歷史紀錄</h3>
+            <p>即時追蹤每一張格言卡片同步至 Instagram 的發布狀態與貼文永久連結。</p>
           </div>
-          <button type="button" class="btn ghost sm" id="reloadIgLogsBtn">🔄 重新整理紀錄</button>
+          <button type="button" class="btn ghost sm" id="reloadIgLogsBtn">重新整理紀錄</button>
         </div>
 
         <div class="table-scroll-container" style="max-height:420px;overflow-y:auto;margin-top:12px">
@@ -689,10 +689,10 @@ s1120002
         <div class="panel-surface-head" style="margin-bottom:14px;padding-bottom:12px">
           <div>
             <span class="apple-eyebrow green">資料庫叢集監控</span>
-            <h3>Supabase 雲端資料庫叢集。</h3>
+            <h3>Supabase 雲端資料庫叢集</h3>
             <p>即時監控 PostgreSQL 實例連線池與硬體資源負載。</p>
           </div>
-          <span class="role-chip" style="background:var(--green-soft);color:var(--ok);border-color:rgba(52,199,89,0.28)">🟢 叢集運行正常</span>
+          <span class="role-chip" style="background:var(--green-soft);color:var(--ok);border-color:rgba(52,199,89,0.28)">叢集運行正常</span>
         </div>
 
         <div class="sys-db-header">
@@ -739,10 +739,10 @@ s1120002
         <div class="panel-surface-head" style="margin-bottom:14px;padding-bottom:12px">
           <div>
             <span class="apple-eyebrow blue">系統效能與吞吐量</span>
-            <h3>效能指標與吞吐量。</h3>
+            <h3>效能指標與吞吐量</h3>
             <p>API 延遲回應時間、快取命中率與 Node.js 執行環境指標。</p>
           </div>
-          <a href="/diagnostics" class="btn primary sm" style="text-decoration:none;font-size:12px">🩺 前往全功能檢測頁面 ›</a>
+          <a href="/diagnostics" class="btn primary sm" style="text-decoration:none;font-size:12px">前往全功能檢測頁面 ›</a>
         </div>
 
         <div class="sys-metric-items">
@@ -5652,7 +5652,11 @@ function applyAdminUiMode(modePref, metrics) {
   document.documentElement.setAttribute("data-ui-pref", userUiModePref);
   document.body?.classList.toggle("mobile-916-mode", effectiveMode === "mobile");
 
-  if ($("uiModeQuickIcon")) $("uiModeQuickIcon").textContent = effectiveMode === "mobile" ? "📱" : "💻";
+  if ($("uiModeQuickIcon")) {
+    $("uiModeQuickIcon").innerHTML = effectiveMode === "mobile"
+      ? '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>'
+      : '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>';
+  }
   if ($("uiModeQuickLabel")) {
     $("uiModeQuickLabel").textContent = userUiModePref === "auto"
       ? (effectiveMode === "mobile" ? "9:16 行動版" : "桌面簡約版")

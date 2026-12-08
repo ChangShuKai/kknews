@@ -54,9 +54,9 @@
         <span class="device-profile-badge hide" id="loginDeviceBadge"></span>
       </div>
 
-      <h1 class="entry-gate-title" id="entryGateTitle">靈感，在此匯聚。</h1>
+      <h1 class="entry-gate-title" id="entryGateTitle">校園創作與探究空間</h1>
       <p class="entry-gate-subtitle">
-        使用花蓮縣 <strong>@hlc.edu.tw</strong> 教育帳號進入創作與探究空間。
+        使用花蓮縣 <strong>@hlc.edu.tw</strong> 教育帳號登入，開始格言排版與 DFC 影音學習。
       </p>
 
       <div class="entry-action-box">
@@ -76,11 +76,13 @@
 
         <div class="entry-minimal-links">
           <button type="button" class="minimal-link-btn" id="entryPasskeyLoginBtn" title="使用 Face ID / Touch ID 通行密鑰免密碼登入">
-            <span>🔑 Passkey 登入</span>
+            <svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+            <span>Passkey 登入</span>
           </button>
           <span class="minimal-dot-sep">·</span>
           <button type="button" class="minimal-link-btn" id="entryOpenWalletBtn" title="開啟 Apple Wallet 數位榮譽證書票卡">
-            <span> Wallet 證書</span>
+            <svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+            <span>Wallet 證書</span>
           </button>
         </div>
 
@@ -117,11 +119,11 @@
     <!-- 右上角極簡控制區：將所有次要工具、憑證、縮放與帳號巧妙整合至單一膠囊選單 -->
     <div class="acct-zone">
       <button type="button" class="ui-mode-switch-pill" id="uiModeQuickBtn" title="點擊切換「9:16 手機專屬版」與「簡約電腦版」">
-        <span id="uiModeQuickIcon">✨</span>
+        <span id="uiModeQuickIcon"><svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span>
         <span id="uiModeQuickLabel">自動版面</span>
       </button>
 
-      <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="切換淺色或深色外觀" aria-label="切換深淺色外觀">🌙</button>
+      <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="切換淺色或深色外觀" aria-label="切換深淺色外觀"><svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
 
       <!-- 整合式極簡控制中心膠囊按鈕 -->
       <div class="hub-menu-wrap" id="hubMenuWrap">
@@ -148,15 +150,15 @@
             <div class="hub-pop-label">數位憑證與安全工具</div>
             <div class="hub-pop-grid">
               <button type="button" class="hub-tool-tile" id="topWalletBtn" title="開啟 Apple Wallet 數位榮譽證書與票卡工作室 (.pkpass)">
-                <span class="hub-tool-ico"></span>
+                <span class="hub-tool-ico"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span>
                 <span class="hub-tool-txt">Wallet 證書</span>
               </button>
               <button type="button" class="hub-tool-tile" id="topPasskeyBtn" title="管理 Passkey (Face ID / Touch ID) 生物辨識通行密鑰">
-                <span class="hub-tool-ico">🔑</span>
+                <span class="hub-tool-ico"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg></span>
                 <span class="hub-tool-txt">Passkey 密鑰</span>
               </button>
               <button type="button" class="hub-tool-tile hide" id="topDiagBtn" title="管理員專屬：開啟全系統 API、圖片與功能檢測驗收矩陣">
-                <span class="hub-tool-ico">🩺</span>
+                <span class="hub-tool-ico"><svg class="ui-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
                 <span class="hub-tool-txt">系統檢測中心</span>
               </button>
             </div>
@@ -165,9 +167,9 @@
           <div class="hub-pop-section">
             <div class="hub-pop-label">介面比例模式（偵測手機自動切換 9:16 專屬版）</div>
             <div class="ui-mode-segmented" id="uiModeSegmented">
-              <button type="button" class="ui-mode-seg-btn active" data-ui-mode="auto">✨ 自動偵測</button>
-              <button type="button" class="ui-mode-seg-btn" data-ui-mode="mobile">📱 9:16 手機版</button>
-              <button type="button" class="ui-mode-seg-btn" data-ui-mode="desktop">💻 電腦版</button>
+              <button type="button" class="ui-mode-seg-btn active" data-ui-mode="auto">自動偵測</button>
+              <button type="button" class="ui-mode-seg-btn" data-ui-mode="mobile">9:16 手機</button>
+              <button type="button" class="ui-mode-seg-btn" data-ui-mode="desktop">電腦版</button>
             </div>
           </div>
 
@@ -180,7 +182,7 @@
             <div class="resolution-zoom-pill" id="resolutionZoomPill" style="width:100%;justify-content:space-between">
               <button type="button" class="zoom-btn zoom-out" id="zoomOutBtn" title="縮小畫面 (Alt + -)" aria-label="縮小畫面">−</button>
               <button type="button" class="zoom-display-btn" id="zoomDisplayBtn" title="設定畫面縮放比例" aria-haspopup="true" aria-expanded="false">
-                <span class="zoom-icon">🔍</span>
+                <span class="zoom-icon"><svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
                 <span class="zoom-text" id="zoomText">100%</span>
                 <span class="zoom-auto-badge" id="zoomAutoBadge">自動</span>
               </button>
@@ -188,7 +190,7 @@
 
               <div class="zoom-dropdown hide" id="zoomDropdown" role="menu">
                 <button type="button" class="zoom-opt-btn active" data-zoom-val="auto">
-                  <span>✨ 依顯示器自動最佳化</span>
+                  <span>依顯示器自動最佳化</span>
                   <span class="zoom-opt-hint" id="zoomAutoCalcHint">100%</span>
                 </button>
                 <div class="zoom-dropdown-divider"></div>
@@ -198,7 +200,7 @@
                 <button type="button" class="zoom-opt-btn" data-zoom-val="1.10">110% · 放大</button>
                 <button type="button" class="zoom-opt-btn" data-zoom-val="1.20">120% · 2K</button>
                 <button type="button" class="zoom-opt-btn" data-zoom-val="1.35">135% · 4K</button>
-                <button type="button" class="zoom-opt-btn reset-btn" data-zoom-val="reset">🔄 還原自動</button>
+                <button type="button" class="zoom-opt-btn reset-btn" data-zoom-val="reset">還原自動設定</button>
               </div>
             </div>
           </div>
@@ -210,23 +212,23 @@
   <!-- ==================== 9:16 手機專屬底部懸浮導覽列 (Mobile 9:16 Portrait Dock) ==================== -->
   <nav class="mobile-916-bottom-dock" id="mobileBottomDock" aria-label="手機版底部導覽列">
     <button type="button" class="mob-dock-item active" data-mob-nav="home">
-      <span class="mob-dock-ico">🏠</span>
+      <span class="mob-dock-ico"><svg class="ui-ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
       <span class="mob-dock-lbl">首頁</span>
     </button>
     <button type="button" class="mob-dock-item" data-mob-nav="post">
-      <span class="mob-dock-ico">✍️</span>
+      <span class="mob-dock-ico"><svg class="ui-ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg></span>
       <span class="mob-dock-lbl">格言創作</span>
     </button>
     <button type="button" class="mob-dock-item" data-mob-nav="dfc">
-      <span class="mob-dock-ico">🎬</span>
+      <span class="mob-dock-ico"><svg class="ui-ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span>
       <span class="mob-dock-lbl">DFC 劇院</span>
     </button>
     <button type="button" class="mob-dock-item" data-mob-nav="status">
-      <span class="mob-dock-ico">📊</span>
-      <span class="mob-dock-lbl">雲端狀態</span>
+      <span class="mob-dock-ico"><svg class="ui-ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>
+      <span class="mob-dock-lbl">系統狀態</span>
     </button>
     <button type="button" class="mob-dock-item" id="mobDockMenuBtn">
-      <span class="mob-dock-ico">✦</span>
+      <span class="mob-dock-ico"><svg class="ui-ico" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg></span>
       <span class="mob-dock-lbl">憑證設定</span>
     </button>
   </nav>
@@ -239,19 +241,19 @@
       <div class="home-minimal-container">
         <div class="mission-banner">
           <div class="mission-head">
-            <span class="apple-eyebrow">KKNews · 校園共創空間</span>
-            <h1 class="mission-title">創作有深度，學習有溫度。</h1>
+            <span class="apple-eyebrow">KKNews · 花蓮校園工作台</span>
+            <h1 class="mission-title">格言卡片排版與 DFC 影音探究</h1>
             <span class="device-profile-badge hide" id="homeDeviceBadge"></span>
           </div>
           <p class="mission-desc">
-            即時卡片排版美學與 Design For Change 互動探究劇院。
+            即時格言卡片排版、四步驟影音問答與系統運行遙測整合平台。
           </p>
         </div>
 
         <div class="hub-square-grid">
           <button type="button" class="hub-square-btn" id="hubBtnPost">
             <div class="hub-square-top">
-              <div class="hub-square-icon">✍️</div>
+              <div class="hub-square-icon"><svg class="ui-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg></div>
               <span class="hub-square-badge ok">即時排版</span>
             </div>
             <div class="hub-square-body">
@@ -266,8 +268,8 @@
 
           <button type="button" class="hub-square-btn" id="hubBtnDfc">
             <div class="hub-square-top">
-              <div class="hub-square-icon">🎬</div>
-              <span class="hub-square-badge lock" id="hubDfcAccessBadge">🔒 權限驗證中</span>
+              <div class="hub-square-icon"><svg class="ui-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></div>
+              <span class="hub-square-badge lock" id="hubDfcAccessBadge">權限驗證中</span>
             </div>
             <div class="hub-square-body">
               <h2 class="hub-square-title">DFC 互動劇院</h2>
@@ -281,7 +283,7 @@
 
           <button type="button" class="hub-square-btn" id="hubBtnStatus">
             <div class="hub-square-top">
-              <div class="hub-square-icon">📊</div>
+              <div class="hub-square-icon"><svg class="ui-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></div>
               <span class="hub-square-badge ok" id="hubStatusBadge">連線正常</span>
             </div>
             <div class="hub-square-body">
@@ -299,24 +301,24 @@
         <div class="minimal-home-footer-bar">
           <div class="minimal-home-quick-pills">
             <button type="button" class="minimal-pill-action" id="homeOpenWalletBtn">
-              <span></span>
+              <svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
               <span>Apple Wallet 數位證書</span>
             </button>
             <button type="button" class="minimal-pill-action" id="homeOpenPasskeyBtn">
-              <span>🔑</span>
+              <svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
               <span>Passkey 通行密鑰</span>
             </button>
           </div>
 
           <details class="minimal-guide-drawer">
             <summary class="minimal-guide-summary">
-              <span>✦ 探索三步驟流程與 DFC 核心精神</span>
+              <span>探索操作流程與 DFC 核心精神</span>
               <span class="drawer-arrow">▾</span>
             </summary>
             <div class="home-guide-strip" style="margin-top:14px">
               <div class="home-guide-card">
                 <span class="apple-eyebrow blue">創作與探究三步驟</span>
-                <h3 class="home-guide-title">讓靈感優雅落地。</h3>
+                <h3 class="home-guide-title">從靈感構圖到完課認證</h3>
                 <ul class="home-guide-list" style="margin-top:10px">
                   <li><strong>01. 雕琢卡片</strong> — 切換五款版型與朱砂印章，即時預覽高畫質卡片。</li>
                   <li><strong>02. 影音探究</strong> — 觀看 DFC 影片並於關鍵時間點完成六大互動題型。</li>
@@ -328,7 +330,7 @@
               </div>
               <div class="home-guide-card">
                 <span class="apple-eyebrow green">DFC 設計思考精神</span>
-                <h3 class="home-guide-title">把「我做不到」化為「我們可以怎麼做」。</h3>
+                <h3 class="home-guide-title">把「我做不到」化為「我們可以怎麼做」</h3>
                 <p class="home-guide-quote">透過感受 Feel · 想像 Imagine · 實踐 Do · 分享 Share，讓思考成為改變的起點。</p>
                 <div style="margin-top:12px">
                   <button type="button" class="btn ghost sm" id="homeQuickStartDfc">進入 DFC 劇院 ›</button>
@@ -351,19 +353,22 @@
             </div>
           </div>
           <div style="display:flex;align-items:center;gap:8px">
-            <button type="button" class="inspire-chip surprise-btn" id="randomQuoteBtn" title="隨機挑選一句精選金句並自動配對美學版型">🎲 隨機靈感</button>
-            <button type="button" class="btn ghost sm" id="toggleInspireDrawerBtn" title="展開或收合精選靈感金句庫">✨ 靈感庫 ▾</button>
+            <button type="button" class="inspire-chip surprise-btn" id="randomQuoteBtn" title="隨機挑選一句精選金句並自動配對美學版型">
+              <svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+              <span>隨機靈感</span>
+            </button>
+            <button type="button" class="btn ghost sm" id="toggleInspireDrawerBtn" title="展開或收合精選靈感金句庫">靈感庫 ▾</button>
           </div>
         </div>
 
         <!-- 收合式靈感抽屜 (預設隱藏，點擊展開，保持版面極簡乾淨) -->
         <div class="inspire-chips-container hide" id="inspireChipsDrawer" aria-label="精選格言靈感庫">
           <span class="inspire-chip-label">精選金句：</span>
-          <button type="button" class="inspire-chip" data-quote="生活不是等待風暴過去，而是學會在雨中跳舞。" data-author="校園生活">🌧️ 雨中跳舞</button>
-          <button type="button" class="inspire-chip" data-quote="每一個不曾起舞的日子，都是對生命的辜負。" data-author="尼采">💃 迎風起舞</button>
-          <button type="button" class="inspire-chip" data-quote="千里之行，始於足下；勇於探索，收穫微光。" data-author="勵志格言">🌱 始於足下</button>
-          <button type="button" class="inspire-chip" data-quote="心之所向，素履以往；生如逆旅，一葦以航。" data-author="七堇年">⛵ 素履以往</button>
-          <button type="button" class="inspire-chip" data-quote="把『我做不到』變成『我們可以怎麼做』。" data-author="DFC 設計思考">💡 思考轉念</button>
+          <button type="button" class="inspire-chip" data-quote="生活不是等待風暴過去，而是學會在雨中跳舞。" data-author="校園生活">雨中跳舞</button>
+          <button type="button" class="inspire-chip" data-quote="每一個不曾起舞的日子，都是對生命的辜負。" data-author="尼采">迎風起舞</button>
+          <button type="button" class="inspire-chip" data-quote="千里之行，始於足下；勇於探索，收穫微光。" data-author="勵志格言">始於足下</button>
+          <button type="button" class="inspire-chip" data-quote="心之所向，素履以往；生如逆旅，一葦以航。" data-author="七堇年">素履以往</button>
+          <button type="button" class="inspire-chip" data-quote="把『我做不到』變成『我們可以怎麼做』。" data-author="DFC 設計思考">思考轉念</button>
         </div>
 
         <div id="loadingView">
@@ -408,10 +413,10 @@
               <!-- 極簡四合一分段美學選擇器 (不再將 35 個按鈕垂直堆疊在同一畫面) -->
               <div class="studio-segmented-Inspector">
                 <div class="studio-seg-tabs" id="studioInspectorTabs" role="tablist">
-                  <button type="button" class="studio-seg-tab active" data-studio-tab="presets">🎨 主題風格</button>
-                  <button type="button" class="studio-seg-tab" data-studio-tab="layout">📐 構圖字體</button>
-                  <button type="button" class="studio-seg-tab" data-studio-tab="color">🌈 色彩底圖</button>
-                  <button type="button" class="studio-seg-tab" data-studio-tab="seal">🔖 字級落款</button>
+                  <button type="button" class="studio-seg-tab active" data-studio-tab="presets">主題風格</button>
+                  <button type="button" class="studio-seg-tab" data-studio-tab="layout">構圖字體</button>
+                  <button type="button" class="studio-seg-tab" data-studio-tab="color">色彩底圖</button>
+                  <button type="button" class="studio-seg-tab" data-studio-tab="seal">字級落款</button>
                 </div>
 
                 <!-- 分頁 1：大師級主題套餐 -->
@@ -424,27 +429,27 @@
                     <div class="style-presets-grid" id="stylePresetPicker">
                       <button type="button" class="preset-card-chip" data-preset="japanese" title="文青直排 · 莫蘭迪綠 · 律動書風">
                         <span class="preset-chip-dot" style="background:#536b55"></span>
-                        <span class="preset-chip-name">📜 和風書畫</span>
+                        <span class="preset-chip-name">和風書畫</span>
                       </button>
                       <button type="button" class="preset-card-chip" data-preset="reader" title="現代引言 · 經典米白 · 典雅宋體">
                         <span class="preset-chip-dot" style="background:#0071e3"></span>
-                        <span class="preset-chip-name">📖 人文讀者</span>
+                        <span class="preset-chip-name">人文讀者</span>
                       </button>
                       <button type="button" class="preset-card-chip" data-preset="minimal" title="潮流海報 · 曜石極黑 · 現代黑體">
                         <span class="preset-chip-dot" style="background:#38bdf8"></span>
-                        <span class="preset-chip-name">🌌 曜石極簡</span>
+                        <span class="preset-chip-name">曜石極簡</span>
                       </button>
                       <button type="button" class="preset-card-chip" data-preset="sakura" title="典雅雙框 · 櫻花粉霧 · 律動書風">
                         <span class="preset-chip-dot" style="background:#d946ef"></span>
-                        <span class="preset-chip-name">🌸 春櫻手札</span>
+                        <span class="preset-chip-name">春櫻手札</span>
                       </button>
                       <button type="button" class="preset-card-chip" data-preset="sunset" title="經典居中 · 落日暖杏 · 典雅宋體">
                         <span class="preset-chip-dot" style="background:#ea580c"></span>
-                        <span class="preset-chip-name">🌅 落日文青</span>
+                        <span class="preset-chip-name">落日文青</span>
                       </button>
                       <button type="button" class="preset-card-chip" data-preset="azure" title="現代引言 · 晨曦蔚藍 · 現代黑體">
                         <span class="preset-chip-dot" style="background:#0284c7"></span>
-                        <span class="preset-chip-name">🌊 晨曦蔚藍</span>
+                        <span class="preset-chip-name">晨曦蔚藍</span>
                       </button>
                     </div>
                   </div>
@@ -549,13 +554,14 @@
 
                   <div class="style-block" style="margin-bottom:0">
                     <div class="style-head">
-                      <span class="style-title">📷 自訂影像底圖</span>
+                      <span class="style-title">自訂影像底圖</span>
                       <span class="style-active-badge" id="customImgBadge">無自訂圖</span>
                     </div>
                     <div class="custom-img-upload-box">
                       <input type="file" id="customCardImgInput" accept="image/png,image/jpeg,image/webp" style="display:none">
                       <button type="button" class="btn ghost sm" id="pickCustomImgBtn" style="width:100%;display:flex;align-items:center;justify-content:center;gap:6px;border:1.5px dashed var(--line-strong);border-radius:14px;padding:10px">
-                        <span>🖼️ 選擇相片或插畫作為底圖</span>
+                        <svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                        <span>選擇相片或插畫作為底圖</span>
                       </button>
                       <div id="customImgPreviewRow" class="hide" style="margin-top:8px;display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:var(--surface-muted);border-radius:10px">
                         <div style="display:flex;align-items:center;gap:8px;overflow:hidden">
@@ -612,24 +618,24 @@
                   即時預覽
                 </span>
                 <div class="preview-actions-minimal">
-                  <button type="button" class="btn ghost sm" id="enlargePreviewBtn" style="padding:4px 10px;font-size:12px" title="全螢幕檢視高解析度卡片">🔍 放大</button>
-                  <button type="button" class="home-status-link" id="dlPreviewBtn" style="font-size:12.5px;font-weight:600">⬇ 下載 PNG</button>
+                  <button type="button" class="btn ghost sm" id="enlargePreviewBtn" style="padding:4px 10px;font-size:12px" title="全螢幕檢視高解析度卡片">放大</button>
+                  <button type="button" class="home-status-link" id="dlPreviewBtn" style="font-size:12.5px;font-weight:600">下載 PNG</button>
 
                   <!-- 次要動作收合至「⋯」極簡選單，不再擠在同一排 -->
                   <div class="preview-more-wrap" id="previewMoreWrap">
                     <button type="button" class="btn ghost sm" id="previewMoreBtn" style="padding:4px 10px;font-size:12px" title="更多分享與輸出動作">⋯ 更多</button>
                     <div class="preview-more-popover hide" id="previewMorePopover">
-                      <button type="button" class="pop-menu-item" id="copyCardImgBtn">🖼️ 複製高清卡片影像</button>
-                      <button type="button" class="pop-menu-item" id="copyProverbBtn">📋 複製格言文字與署名</button>
-                      <button type="button" class="pop-menu-item" id="postOpenWalletBtn"> 匯出 Apple Wallet 證書</button>
-                      <button type="button" class="pop-menu-item" id="resetCardStyleBtn" style="color:var(--red)">↺ 重設為預設樣式</button>
+                      <button type="button" class="pop-menu-item" id="copyCardImgBtn">複製高清卡片影像</button>
+                      <button type="button" class="pop-menu-item" id="copyProverbBtn">複製格言文字與署名</button>
+                      <button type="button" class="pop-menu-item" id="postOpenWalletBtn">匯出 Apple Wallet 證書</button>
+                      <button type="button" class="pop-menu-item" id="resetCardStyleBtn" style="color:var(--red)">重設為預設樣式</button>
                     </div>
                   </div>
                 </div>
               </div>
               <div class="canvas-gallery-frame" id="canvasGalleryFrame" title="點擊展開全螢幕高畫質預覽">
                 <canvas id="liveCardCanvas" class="live-cv" width="768" height="1024"></canvas>
-                <div class="canvas-zoom-hint"><span>🔍 點擊展開全螢幕預覽</span></div>
+                <div class="canvas-zoom-hint"><span>點擊展開全螢幕預覽</span></div>
               </div>
             </div>
           </div>
@@ -654,9 +660,9 @@
 
         <!-- 防暴雷保護艙 (Spoiler Vault) -->
         <div class="spoiler-vault-card hide" id="dfcRestrictedBox">
-          <div class="spoiler-vault-icon">🛡️</div>
-          <div class="spoiler-vault-badge">🔒 DFC 劇院存取權限保護</div>
-          <h3 class="spoiler-vault-title">此帳號目前尚未開放觀看本單元影片。</h3>
+          <div class="spoiler-vault-icon"><svg class="ui-ico" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></div>
+          <div class="spoiler-vault-badge">DFC 劇院存取權限保護</div>
+          <h3 class="spoiler-vault-title">此帳號目前尚未開放觀看本單元影片</h3>
           <p class="spoiler-vault-desc" id="dfcRestrictedMsg">
             為確保各班級循序漸進的探究體驗與防暴雷保護，本互動影音僅開放指定班級與授權學員參與。
           </p>
@@ -666,7 +672,7 @@
           </div>
           <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
             <button type="button" class="btn primary" id="dfcRestrictedBackBtn">‹ 返回首頁總覽</button>
-            <button type="button" class="btn ghost" id="dfcRestrictedRetryBtn" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.2)">🔄 重新檢查授權狀態</button>
+            <button type="button" class="btn ghost" id="dfcRestrictedRetryBtn">重新檢查授權狀態</button>
           </div>
         </div>
 
@@ -698,10 +704,10 @@
                 <canvas id="dfcDemoCanvas" width="1280" height="720"></canvas>
                 <div class="video-error-overlay hide" id="dfcVideoError">
                   <div class="video-error-card">
-                    <div class="video-error-icon">📡</div>
+                    <div class="video-error-icon"><svg class="ui-ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M12 20h.01"/></svg></div>
                     <h3 class="video-error-title">正在重新建立影音串流連線</h3>
                     <p class="video-error-desc">若校園網路品質波動導致載入延遲，請點選下方按鈕立即重新連接串流伺服器。</p>
-                    <button type="button" class="btn primary sm" id="dfcRetryStreamBtn">🔄 重新連接影片串流</button>
+                    <button type="button" class="btn primary sm" id="dfcRetryStreamBtn">重新連接影片串流</button>
                   </div>
                 </div>
               </div>
@@ -717,19 +723,19 @@
                   <div id="dfcMarkers"></div>
                 </div>
                 <span class="cinema-time-label" id="dfcTimeLabel">00:00 / 06:03</span>
-                <button type="button" class="cinema-quality-pill" id="dfcQualityBtn" title="ABR 智慧畫質切換">⚡ 自動畫質</button>
+                <button type="button" class="cinema-quality-pill" id="dfcQualityBtn" title="ABR 智慧畫質切換">自動畫質</button>
                 <div class="cinema-vol-wrap">
-                  <button type="button" class="cinema-icon-btn" id="dfcMuteBtn" title="靜音 / 開啟聲音" style="padding:0 8px">🔊</button>
+                  <button type="button" class="cinema-icon-btn" id="dfcMuteBtn" title="靜音 / 開啟聲音" style="padding:0 8px"><svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></button>
                   <input type="range" class="cinema-vol-slider" id="dfcVolSlider" min="0" max="1" step="0.05" value="1" aria-label="音量調整">
                 </div>
                 <button type="button" class="cinema-icon-btn hide" id="dfcSpeedBtn" title="調整播放速率">1.0x</button>
-                <button type="button" class="cinema-icon-btn" id="dfcFsBtn" title="全螢幕模式" style="padding:0 8px">⛶</button>
+                <button type="button" class="cinema-icon-btn" id="dfcFsBtn" title="全螢幕模式" style="padding:0 8px"><svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
                 <button type="button" class="btn ghost sm" id="dfcToggleQBtn"
-                  style="white-space:nowrap;font-size:12.5px;font-weight:600" title="展開或收合思考問題卡">📝 問答</button>
+                  style="white-space:nowrap;font-size:12.5px;font-weight:600" title="展開或收合思考問題卡">問答</button>
               </div>
 
               <details class="dfc-telemetry-details" style="margin-top:8px;font-size:12px">
-                <summary style="cursor:pointer;color:var(--ink-tertiary);user-select:none;padding:2px 0">ⓘ 串流緩衝狀態與劇院快捷鍵</summary>
+                <summary style="cursor:pointer;color:var(--ink-tertiary);user-select:none;padding:2px 0">串流緩衝狀態與劇院快捷鍵</summary>
                 <div class="dfc-preload-telemetry" id="dfcPreloadTelemetry" style="margin-top:6px">
                   <div class="dfc-preload-row">
                     <span class="dfc-preload-status-text" id="dfcPreloadStatusText">串流緩衝就緒</span>
@@ -739,7 +745,7 @@
                     <div class="dfc-preload-bar-fill" id="dfcPreloadBarFill"></div>
                   </div>
                   <div class="cinema-shortcuts-bar" style="margin-top:6px">
-                    <span>⌨️ 快捷鍵：<b>Space</b> 播放/暫停 · <b>←/→</b> 微調 5 秒 · <b>F</b> 全螢幕 · <b>M</b> 靜音</span>
+                    <span>快捷鍵：<b>Space</b> 播放/暫停 · <b>←/→</b> 微調 5 秒 · <b>F</b> 全螢幕 · <b>M</b> 靜音</span>
                   </div>
                 </div>
               </details>
@@ -766,15 +772,15 @@
             <!-- 全螢幕專注學習鎖定遮罩 -->
             <div class="dfc-fs-lock-overlay hide" id="dfcFsLockOverlay">
               <div class="dfc-fs-lock-box">
-                <span class="dfc-fs-lock-badge" id="dfcFsLockBadge">🔒 全螢幕專注學習模式</span>
-                <div class="dfc-fs-lock-icon" id="dfcFsLockIcon">📺</div>
+                <span class="dfc-fs-lock-badge" id="dfcFsLockBadge">全螢幕專注學習模式</span>
+                <div class="dfc-fs-lock-icon" id="dfcFsLockIcon"><svg class="ui-ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></div>
                 <h3 class="dfc-fs-lock-title" id="dfcFsLockTitle">請保持全螢幕模式以繼續探究</h3>
                 <p class="dfc-fs-lock-desc" id="dfcFsLockDesc">
                   為維持最佳的劇院級沉浸體驗與思考連貫性，觀看影片與作答期間請保持全螢幕狀態。<br>
                   請點選下方按鈕或畫面任意處，立即恢復全螢幕並繼續播放。
                 </p>
                 <button type="button" class="dfc-fs-lock-btn" id="dfcFsResumeBtn">
-                  <span>⛶</span> 恢復全螢幕並繼續觀看
+                  恢復全螢幕並繼續觀看
                 </button>
                 <button type="button" class="dfc-fs-lock-quit" id="dfcFsQuitBtn">離開劇院並返回首頁</button>
               </div>
@@ -782,21 +788,21 @@
           </div>
 
           <!-- 探究完成與榮譽證書頒發 -->
-          <div class="alert ok hide" id="dfcCompleteBox" style="margin-top:24px;padding:22px 26px;border-radius:22px">
+          <div class="alert ok hide" id="dfcCompleteBox" style="margin-top:24px;padding:22px 26px;border-radius:20px">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
               <div>
-                <h3 style="margin:0 0 4px;font-size:19px;color:var(--ok)" id="dfcCompleteTitle">🎉 恭喜完成本次 DFC 設計思考影音探究！</h3>
+                <h3 style="margin:0 0 4px;font-size:19px;color:var(--ok)" id="dfcCompleteTitle">已完成本次 DFC 設計思考影音探究</h3>
                 <p style="margin:0;font-size:13.5px;color:var(--ink-secondary)" id="dfcCompleteDesc">
                   您的每一道思考與回答皆已安全收錄於雲端學習歷程資料庫。</p>
               </div>
               <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-                <button type="button" class="apple-wallet-badge-btn" id="dfcWalletCertBtn"> 加入 Apple Wallet 完課證書 (.pkpass)</button>
-                <button type="button" class="btn primary sm" id="dfcCertBtn" style="background:linear-gradient(135deg,#d4af37,#aa7c11);border:none;color:#fff;box-shadow:0 4px 12px rgba(170,124,17,0.28)">🎓 下載 DFC 結業榮譽證書 (PNG)</button>
-                <button type="button" class="btn ghost sm" id="dfcReplayBtn">🔄 重新觀看並作答</button>
+                <button type="button" class="apple-wallet-badge-btn" id="dfcWalletCertBtn">加入 Apple Wallet (.pkpass)</button>
+                <button type="button" class="btn primary sm" id="dfcCertBtn" style="background:linear-gradient(135deg,#b5891b,#8f6810);border:none;color:#fff">下載結業證書 (PNG)</button>
+                <button type="button" class="btn ghost sm" id="dfcReplayBtn">重新觀看並作答</button>
               </div>
             </div>
             <div class="dfc-summary-card hide" id="dfcSummaryCard">
-              <div style="font-size:13.5px;font-weight:700;color:var(--ok);margin-bottom:8px">📋 本次探究作答紀錄摘要：</div>
+              <div style="font-size:13.5px;font-weight:700;color:var(--ok);margin-bottom:8px">本次探究作答紀錄摘要</div>
               <div id="dfcSummaryItems"></div>
             </div>
           </div>
@@ -814,11 +820,11 @@
         <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap">
           <div>
             <span class="apple-eyebrow blue">雲端架構與即時監測</span>
-            <h2 class="apple-section-title" style="margin:0 0 4px">雲端核心，即時脈動。</h2>
+            <h2 class="apple-section-title" style="margin:0 0 4px">雲端核心與即時運行狀態</h2>
             <p class="apple-section-sub" style="font-size:14.5px">Supabase PostgreSQL 雲端叢集與伺服器連線指標，每 4 秒自動同步更新。</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button type="button" class="btn ghost sm" id="manualRefreshStatusBtn">🔄 立即同步指標</button>
+            <button type="button" class="btn ghost sm" id="manualRefreshStatusBtn">立即同步指標</button>
           </div>
         </div>
 
@@ -899,7 +905,7 @@
       <div class="diag-shell">
         <div class="subpage-nav">
           <a href="/adminusercontrol" class="subpage-back-btn" id="diagBackHomeBtn" style="text-decoration:none">‹ 返回後台管理中心</a>
-          <span style="font-size:12.5px;color:var(--ink-secondary);font-weight:600">🛡️ 後台管理員專屬 · 全系統自動化檢測驗收矩陣</span>
+          <span style="font-size:12.5px;color:var(--ink-secondary);font-weight:600">後台管理員專屬 · 全系統自動化檢測驗收矩陣</span>
         </div>
 
         <div class="diag-hero-bar">
@@ -907,37 +913,36 @@
             <span class="apple-eyebrow blue">全站功能與資源即時驗收</span>
             <h1 class="apple-section-title" style="margin:0 0 8px">全系統功能與資源檢測中心</h1>
             <p class="apple-section-sub" style="max-width:720px">
-              即時檢測全站 API 回應、頁面圖片與向量圖示、Canvas 2D 排版渲染、DFC 影音六大題型、後台資安防護及未來擴充功能。<br>
-              <strong>可以的功能標示綠色勾勾（✅）、不行的功能標示紅色叉叉（❌）、沒做或沒加上的功能標示灰色問號（❓）。</strong>
+              即時檢測全站 API 回應、頁面圖片與向量圖示、Canvas 2D 排版渲染、DFC 影音六大題型、後台資安防護及系統模組狀態。
             </p>
           </div>
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-            <button type="button" class="btn primary" id="runAllDiagBtn">🔄 重新執行全系統檢測</button>
-            <button type="button" class="btn ghost sm" id="exportDiagJsonBtn">📥 匯出檢測報告</button>
+            <button type="button" class="btn primary" id="runAllDiagBtn">重新執行全系統檢測</button>
+            <button type="button" class="btn ghost sm" id="exportDiagJsonBtn">匯出檢測報告</button>
           </div>
         </div>
 
         <!-- 四格 Bento 統計總覽 -->
         <div class="diag-bento-summary">
           <div class="diag-kpi-card">
-            <div class="diag-kpi-lbl"><span>檢測項目總計</span><span>📋</span></div>
+            <div class="diag-kpi-lbl"><span>檢測項目總計</span></div>
             <div class="diag-kpi-val" id="diagTotalCount">0</div>
-            <div class="diag-kpi-sub" id="diagLastRunTime">涵蓋 API、圖片、前後台與構想功能</div>
+            <div class="diag-kpi-sub" id="diagLastRunTime">涵蓋 API、圖片、前後台與系統功能</div>
           </div>
           <div class="diag-kpi-card ok">
-            <div class="diag-kpi-lbl"><span>可以的功能（綠色勾勾）</span><span>✅</span></div>
+            <div class="diag-kpi-lbl"><span>運作正常</span></div>
             <div class="diag-kpi-val" id="diagOkCount">0</div>
-            <div class="diag-kpi-sub">API 回應、頁面圖片與功能運作正常</div>
+            <div class="diag-kpi-sub">API 回應、頁面圖片與功能正常</div>
           </div>
           <div class="diag-kpi-card err">
-            <div class="diag-kpi-lbl"><span>不行的功能（紅色叉叉）</span><span>❌</span></div>
+            <div class="diag-kpi-lbl"><span>檢測異常</span></div>
             <div class="diag-kpi-val" id="diagErrCount">0</div>
-            <div class="diag-kpi-sub">檢測失敗、破圖或連線異常項目</div>
+            <div class="diag-kpi-sub">連線失敗、破圖或回應異常項目</div>
           </div>
           <div class="diag-kpi-card na">
-            <div class="diag-kpi-lbl"><span>沒做或沒加上（灰色問號）</span><span>❓</span></div>
+            <div class="diag-kpi-lbl"><span>尚未啟用</span></div>
             <div class="diag-kpi-val" id="diagNaCount">0</div>
-            <div class="diag-kpi-sub">尚未實作或未加上的外掛與進階構想</div>
+            <div class="diag-kpi-sub">尚未實作或未開啟的選用模組</div>
           </div>
         </div>
 
@@ -950,12 +955,12 @@
         <div class="diag-controls-bar">
           <div class="diag-filter-pills" id="diagFilterPills">
             <button type="button" class="diag-filter-btn active" data-diag-filter="all">全部項目</button>
-            <button type="button" class="diag-filter-btn" data-diag-filter="ok">✅ 可以的 (綠色勾勾)</button>
-            <button type="button" class="diag-filter-btn" data-diag-filter="err">❌ 不行的 (紅色叉叉)</button>
-            <button type="button" class="diag-filter-btn" data-diag-filter="na">❓ 沒做或沒加上 (灰色問號)</button>
+            <button type="button" class="diag-filter-btn" data-diag-filter="ok">運作正常</button>
+            <button type="button" class="diag-filter-btn" data-diag-filter="err">檢測異常</button>
+            <button type="button" class="diag-filter-btn" data-diag-filter="na">尚未啟用</button>
           </div>
           <div style="flex:1;min-width:220px;max-width:340px">
-            <input type="search" id="diagSearchInput" class="input" placeholder="🔍 搜尋 API、頁面圖片或功能名稱..." style="padding:7px 14px;font-size:13px;border-radius:980px">
+            <input type="search" id="diagSearchInput" class="input" placeholder="搜尋 API、頁面圖片或功能名稱..." style="padding:7px 14px;font-size:13px;border-radius:980px">
           </div>
         </div>
 
@@ -996,8 +1001,8 @@
           <span class="card-lightbox-specs" id="cardLightboxSpecs">經典居中 · 律動書風 · 經典米白</span>
         </div>
         <div class="card-lightbox-actions">
-          <button type="button" class="btn ghost sm" id="modalCopyImgBtn" style="color:#fff;border-color:rgba(255,255,255,0.3)">📋 複製影像</button>
-          <button type="button" class="btn primary sm" id="modalDlImgBtn">⬇ 下載 PNG</button>
+          <button type="button" class="btn ghost sm" id="modalCopyImgBtn" style="color:#fff;border-color:rgba(255,255,255,0.3)">複製影像</button>
+          <button type="button" class="btn primary sm" id="modalDlImgBtn">下載 PNG</button>
           <button type="button" class="card-lightbox-close" id="modalCloseBtn" aria-label="關閉預覽">✕</button>
         </div>
       </div>
@@ -1009,13 +1014,13 @@
 
   <!-- ==================== Passkey (WebAuthn / Face ID / Touch ID) 生物辨識管理彈窗 ==================== -->
   <div id="passkeyModal" class="modal-bg hide" role="dialog" aria-modal="true" aria-labelledby="passkeyModalTitle">
-    <div class="modal" style="max-width:480px;border-radius:28px;padding:32px">
+    <div class="modal" style="max-width:480px;border-radius:26px;padding:30px">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
         <div>
           <span class="apple-eyebrow blue" style="margin-bottom:2px">生物辨識通行密鑰 · Passkey</span>
           <h3 id="passkeyModalTitle" style="margin:0;font-size:21px;font-weight:700;letter-spacing:-0.02em">Face ID / Touch ID 通行密鑰</h3>
         </div>
-        <button type="button" class="btn ghost sm" id="closePasskeyModalBtn">✕ 關閉</button>
+        <button type="button" class="btn ghost sm" id="closePasskeyModalBtn">關閉</button>
       </div>
       <p style="font-size:13.5px;color:var(--ink-secondary);line-height:1.55;margin:0 0 16px">
         將您的學校教育帳號 (<code>@hlc.edu.tw</code>) 與當前裝置的硬體安全晶片生物辨識（Touch ID / Face ID / Windows Hello）綁定，日後即可免密碼一鍵安全登入。
@@ -1027,10 +1032,11 @@
 
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
         <button type="button" class="btn primary" id="bindUserPasskeyBtn" style="flex:1">
-          🔑 綁定此裝置 Face ID / Touch ID
+          <svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+          <span>綁定此裝置 Face ID / Touch ID</span>
         </button>
         <button type="button" class="btn ghost" id="testUserPasskeyBtn" style="flex:1">
-          ⚡ 測試 Passkey 生物辨識登入
+          <span>測試 Passkey 登入</span>
         </button>
       </div>
 
@@ -1042,16 +1048,16 @@
 
   <!-- ==================== Apple Wallet (.pkpass) 數位榮譽證書與票卡工作室彈窗 ==================== -->
   <div id="appleWalletModal" class="modal-bg hide" role="dialog" aria-modal="true" aria-labelledby="appleWalletModalTitle">
-    <div class="modal modal-lg" style="max-width:820px;border-radius:30px;padding:32px">
+    <div class="modal modal-lg" style="max-width:820px;border-radius:26px;padding:30px">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px">
         <div>
           <span class="apple-eyebrow blue" style="margin-bottom:2px">數位榮譽證書與票卡工作室 · .pkpass</span>
-          <h3 id="appleWalletModalTitle" style="margin:0;font-size:22px;font-weight:700;letter-spacing:-0.02em"> Apple Wallet 數位榮譽證書票卡</h3>
+          <h3 id="appleWalletModalTitle" style="margin:0;font-size:21px;font-weight:700;letter-spacing:-0.02em">Apple Wallet 數位榮譽證書票卡</h3>
         </div>
-        <button type="button" class="btn ghost sm" id="closeAppleWalletModalBtn">✕ 關閉</button>
+        <button type="button" class="btn ghost sm" id="closeAppleWalletModalBtn">關閉</button>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;align-items:center">
+      <div class="wallet-modal-grid">
         <!-- 左側：Apple Wallet 實體票卡即時預覽 -->
         <div>
           <div class="ios-wallet-card" id="iosWalletCardPreview">
@@ -1096,8 +1102,8 @@
           <label class="field" style="margin-top:0">
             <span class="lbl">證書票卡類型</span>
             <select class="input" id="walletCertTypeSel">
-              <option value="dfc">🎬 DFC 設計思考影音探究完課榮譽證書</option>
-              <option value="proverb">✍️ 格言創作工坊原創典藏證書</option>
+              <option value="dfc">DFC 設計思考影音探究完課榮譽證書</option>
+              <option value="proverb">格言創作工坊原創典藏證書</option>
             </select>
           </label>
 
@@ -1122,11 +1128,11 @@
 
           <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
             <button type="button" class="apple-wallet-badge-btn" id="downloadPkpassBtn" style="width:100%;padding:13px 20px;font-size:14.5px">
-              <span></span>
+              <svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
               <span>加入 Apple Wallet 錢包下載 (.pkpass)</span>
             </button>
             <button type="button" class="btn primary block" id="downloadWalletCertPngBtn" style="padding:12px 20px">
-              🖼️ 下載高解析度數位證書典藏卡 (PNG)
+              下載高解析度數位證書典藏卡 (PNG)
             </button>
           </div>
         </div>
@@ -1503,10 +1509,10 @@
       const quickLbl = $("uiModeQuickLabel");
       if (quickIcon && quickLbl) {
         if (metrics.activeUiMode === "mobile") {
-          quickIcon.textContent = "📱";
+          quickIcon.innerHTML = '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>';
           quickLbl.textContent = userUiModePreference === "auto" ? "9:16 手機版" : "9:16 手機(鎖定)";
         } else {
-          quickIcon.textContent = "💻";
+          quickIcon.innerHTML = '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>';
           quickLbl.textContent = userUiModePreference === "auto" ? "簡約電腦版" : "電腦版(鎖定)";
         }
       }
@@ -1543,10 +1549,10 @@
         setTimeout(renderLivePreviewCard, 60);
       }
       const modeName = userUiModePreference === "mobile"
-        ? "📱 已切換至「9:16 手機專屬版」介面"
+        ? "已切換至「9:16 手機專屬版」介面"
         : userUiModePreference === "desktop"
-          ? "💻 已切換至「簡約電腦版」介面"
-          : `✨ 已恢復自動偵測（目前為 ${res.activeUiMode === "mobile" ? "9:16 手機專屬版" : "簡約電腦版"}）`;
+          ? "已切換至「簡約電腦版」介面"
+          : `已恢復自動偵測（目前為 ${res.activeUiMode === "mobile" ? "9:16 手機專屬版" : "簡約電腦版"}）`;
       say(modeName, true);
     }
 
@@ -2504,7 +2510,7 @@
       const hubFoot = $("hubDfcFootText");
       if (hubBadge) {
         hubBadge.className = "hub-square-badge " + (isAllowed ? "ok" : "lock");
-        hubBadge.textContent = isAllowed ? "🟢 已開放探索" : "🔒 尚未開通權限";
+        hubBadge.textContent = isAllowed ? "已開放探索" : "尚未開通權限";
       }
       if (hubFoot) {
         hubFoot.textContent = isAllowed ? "開始影音探究" : "查看開放說明";
@@ -2635,7 +2641,7 @@
         if ($("topStatusBtnText")) $("topStatusBtnText").textContent = s.ok ? `系統正常 · ${s.latencyMs ?? "—"}ms` : "系統維護中";
         if ($("hubStatusBadge")) {
           $("hubStatusBadge").className = "hub-square-badge " + (s.ok ? "ok" : "lock");
-          $("hubStatusBadge").textContent = s.ok ? `🟢 正常 (${s.latencyMs ?? "—"}ms)` : "🟠 維護中";
+          $("hubStatusBadge").textContent = s.ok ? `正常 · ${s.latencyMs ?? "—"}ms` : "維護中";
         }
         if (s.metricsAvailable === false) {
           $("stCpu").textContent = "暫時無法讀取";
@@ -3723,8 +3729,8 @@
                   // 行動裝置自動靜音重試機制（繞過 iOS / Android 聲音自動播放限制）
                   v.muted = true;
                   v.play().then(() => {
-                    showDfcLockToast("🔊 已為您靜音播放，點擊右下角音量鍵即可開啟聲音");
-                    if ($("dfcMuteBtn")) $("dfcMuteBtn").textContent = "🔇";
+                    showDfcLockToast("已為您靜音播放，點擊右下角音量鍵即可開啟聲音");
+                    if ($("dfcMuteBtn")) $("dfcMuteBtn").innerHTML = '<svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>';
                     clearDfcPendingPlayTimer();
                     dfcState.videoReady = true;
                     dfcState.videoLoading = false;
@@ -4009,13 +4015,13 @@
 
       if (qBtn) {
         qBtn.textContent = dfcQualityMode === "auto"
-          ? `⚡ ${tierLabel}`
-          : `🎞️ 固定 ${dfcQualityMode}`;
+          ? `${tierLabel}`
+          : `固定 ${dfcQualityMode}`;
       }
       if (mb) {
         const seekMode = DFC_CONFIG.allowSeek || "watched";
-        const lockLabel = seekMode === "locked" ? "🔒 鎖定進度" : seekMode === "free" ? "🎬 自由探索" : "🔒 防快轉";
-        mb.textContent = `${lockLabel} · ⚡ ${tierLabel}`;
+        const lockLabel = seekMode === "locked" ? "鎖定進度" : seekMode === "free" ? "自由探索" : "防快轉";
+        mb.textContent = `${lockLabel} · ${tierLabel}`;
       }
     }
 
@@ -4972,9 +4978,13 @@
       const volSlider = $("dfcVolSlider");
       const syncVolumeUi = () => {
         if (!muteBtn) return;
-        if (v.muted || v.volume === 0) muteBtn.textContent = "🔇";
-        else if (v.volume < 0.5) muteBtn.textContent = "🔉";
-        else muteBtn.textContent = "🔊";
+        if (v.muted || v.volume === 0) {
+          muteBtn.innerHTML = '<svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>';
+        } else if (v.volume < 0.5) {
+          muteBtn.innerHTML = '<svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+        } else {
+          muteBtn.innerHTML = '<svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
+        }
       };
       if (muteBtn) {
         muteBtn.onclick = () => {
@@ -6972,7 +6982,7 @@
       const orig = btn ? btn.innerHTML : "";
       if (btn) {
         btn.disabled = true;
-        btn.textContent = " 正在封裝 Apple Wallet (.pkpass) 票卡...";
+        btn.textContent = "正在封裝 Apple Wallet (.pkpass) 票卡...";
       }
       try {
         const type = $("walletCertTypeSel")?.value || "dfc";
@@ -6990,7 +7000,7 @@
         document.body.appendChild(a);
         a.click();
         a.remove();
-        say(` 已下載 Apple Wallet 證書票卡 (${currentWalletSerial}.pkpass)`, true);
+        say(`已下載 Apple Wallet 證書票卡 (${currentWalletSerial}.pkpass)`, true);
         logAction("下載 Apple Wallet 證書 (.pkpass)", `序號: ${currentWalletSerial}`);
       } finally {
         if (btn) {
@@ -7036,7 +7046,7 @@
 
       ctx.fillStyle = "#64d2ff";
       ctx.font = "700 26px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText(" APPLE WALLET DIGITAL CERTIFICATE · KKNEWS STUDIO", 84, 118);
+      ctx.fillText("APPLE WALLET DIGITAL CERTIFICATE · KKNEWS STUDIO", 84, 118);
 
       ctx.fillStyle = "rgba(235,235,245,0.6)";
       ctx.font = "700 22px -apple-system, BlinkMacSystemFont, sans-serif";
