@@ -6144,10 +6144,10 @@ canvas.admin-card-cv:hover {
 }
 .form-tab-btn:hover { border-color: var(--line-strong); background: var(--surface-solid); }
 .form-tab-btn.active {
-  background: var(--ink);
+  background: var(--blue);
   color: #fff;
-  border-color: var(--ink);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  border-color: var(--blue);
+  box-shadow: 0 2px 8px rgba(0, 113, 227, 0.25);
 }
 .form-active-badge {
   background: var(--ok);
@@ -8736,6 +8736,18 @@ html[data-device-ui="mobile"] .studio-body,
 html[data-device-ui="mobile"] .studio-foot {
   padding: 14px 16px !important;
 }
+html[data-device-ui="mobile"] .panel-surface {
+  padding: 16px 14px !important;
+  border-radius: 18px !important;
+}
+html[data-device-ui="mobile"] .q-chart-split {
+  grid-template-columns: 1fr !important;
+  gap: 14px !important;
+}
+html[data-device-ui="mobile"] .cp-card-actions {
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+}
 html[data-device-ui="mobile"] .user-card-ops {
   width: 100% !important;
   justify-content: flex-end !important;
@@ -9162,6 +9174,34 @@ html[data-device-ui="mobile"] .canvas-zoom-hint {
 }
 .admin-empty-state {
   grid-column: 1 / -1;
+}
+.brand-icon {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  object-fit: contain;
+  display: block;
+}
+.entry-gate-icon {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  display: block;
+}
+.cp-bool-yes {
+  color: #15803d !important;
+  border-color: rgba(36, 138, 61, 0.28) !important;
+}
+.cp-bool-no {
+  color: #dc2626 !important;
+  border-color: rgba(255, 59, 48, 0.28) !important;
+}
+[data-theme="dark"] .cp-bool-yes {
+  color: #4ade80 !important;
+}
+[data-theme="dark"] .cp-bool-no {
+  color: #ff6961 !important;
 }
 .ig-status-ok {
   background: rgba(36, 138, 61, 0.12) !important;

@@ -2462,9 +2462,9 @@ function renderDfcPanel() {
     const isCurActive = f.id === activeDfcFormId;
     btn.className = "form-tab-btn" + (activeForm && activeForm.id === f.id ? " active" : "");
     btn.innerHTML = `
-      <span>📋 ${esc(f.title)}</span>
-      <span class="dock-badge">${count} 筆</span>
-      ${isCurActive ? `<span class="form-active-badge">🌟 發布中</span>` : ""}
+      <span>${esc(f.title)}</span>
+      <span class="dock-badge">${count}</span>
+      ${isCurActive ? `<span class="form-active-badge">發布中</span>` : ""}
     `;
     btn.onclick = () => {
       selectedFormId = f.id;
@@ -2481,7 +2481,7 @@ function renderDfcPanel() {
   const setActBtn = $("setActiveFormBtn");
   if (setActBtn) {
     setActBtn.disabled = isDefaultActive;
-    setActBtn.textContent = isDefaultActive ? "✓ 目前為前台主推問卷" : "🌟 設為前台主推";
+    setActBtn.textContent = isDefaultActive ? "✓ 目前為前台主推問卷" : "設為前台主推";
     setActBtn.style.opacity = isDefaultActive ? "0.6" : "1";
     setActBtn.onclick = async () => {
       if (isDefaultActive) return;
@@ -2541,23 +2541,23 @@ function renderDfcPanel() {
     </div>
     <div class="api-kv">
       <small>前台發布狀態</small>
-      <div>${isDefaultActive ? `<b style="color:var(--green, var(--ok))">🌟 前台首頁預設展示中</b>` : `<span style="color:var(--ink-tertiary)">📁 備用問卷活動</span>`}</div>
+      <div>${isDefaultActive ? `<b style="color:var(--green, var(--ok))">前台首頁預設展示中</b>` : `<span style="color:var(--ink-tertiary)">備用問卷活動</span>`}</div>
     </div>
     <div class="api-kv">
       <small>雲端資料庫儲存狀態</small>
-      <div><span style="color:var(--green, var(--ok));font-weight:600">🟢 Supabase PostgreSQL 原生資料表</span> <span style="color:var(--ink-tertiary);font-size:11.5px">(免 Google Form)</span></div>
+      <div><span style="color:var(--green, var(--ok));font-weight:600">Supabase PostgreSQL 原生資料表</span> <span style="color:var(--ink-tertiary);font-size:11.5px">(原生整合)</span></div>
     </div>
     <div class="api-kv">
       <small>題庫總數與時間點</small>
-      <div>📝 <b>${totalQCount}</b> 題時間點題目</div>
+      <div><b>${totalQCount}</b> 題時間點題目</div>
     </div>
     <div class="api-kv">
       <small>互動影片來源路徑</small>
-      <div>🎬 <code>${esc(activeForm.videoUrl || "/assets/dfc.mp4")}</code></div>
+      <div><code>${esc(activeForm.videoUrl || "/assets/dfc.mp4")}</code></div>
     </div>
     <div class="api-kv">
       <small>作答送出模式</small>
-      <div>${activeForm.submitMode === "each" ? "⚡ 逐題即時送出" : "📦 全數答完統一送出"}</div>
+      <div>${activeForm.submitMode === "each" ? "逐題即時送出" : "全數答完統一送出"}</div>
     </div>
   `;
 
@@ -2566,13 +2566,13 @@ function renderDfcPanel() {
   refreshDfcDbStatus();
 
   const typeMap = {
-    radio: "🔘 單選題",
-    checkbox: "☑️ 多選題",
-    rating: "⭐ 5星評分量表",
-    dropdown: "▾ 下拉選單",
-    boolean: "⚖️ 是非題",
-    text: "💬 簡答題",
-    textarea: "📝 詳答題",
+    radio: "單選題",
+    checkbox: "多選題",
+    rating: "5 星評分量表",
+    dropdown: "下拉選單",
+    boolean: "是非題",
+    text: "簡答題",
+    textarea: "詳答題",
   };
 
   const allCps = Array.isArray(activeForm.checkpoints) ? activeForm.checkpoints : [];
@@ -2593,17 +2593,15 @@ function renderDfcPanel() {
   if (visibleCps.length === 0) {
     const emptyMsg = qFilterTerm
       ? `<div style="grid-column:1/-1;text-align:center;padding:36px 20px;background:var(--bg);border-radius:12px;border:1px dashed var(--line);color:var(--ink-secondary)">
-           <div style="font-size:24px;margin-bottom:8px">🔍</div>
            <div style="font-weight:600">無相符題目（搜尋「${esc(dfcQuestionSearchQuery)}」）</div>
            <button type="button" class="btn ghost sm" id="clearQFilterBtn" style="margin-top:10px">重設搜尋條件</button>
          </div>`
       : `<div style="grid-column:1/-1;text-align:center;padding:48px 20px;background:var(--bg);border-radius:12px;border:2px dashed var(--line);color:var(--ink-secondary)">
-           <div style="font-size:32px;margin-bottom:8px">📝</div>
            <div style="font-weight:700;font-size:15px;margin-bottom:4px;color:var(--ink)">此問卷目前尚未建立任何題目</div>
            <p style="font-size:12.5px;color:var(--muted);margin:0 0 16px">您可以快速新增題目或使用 CSV 批次匯入至 Supabase。</p>
            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-             <button type="button" class="btn primary sm" id="emptyPanelAddQBtn">➕ 快速新增第一題</button>
-             <button type="button" class="btn ghost sm" id="emptyPanelImportQBtn">📥 匯入題目 (CSV / Excel)</button>
+             <button type="button" class="btn primary sm" id="emptyPanelAddQBtn">快速新增第一題</button>
+             <button type="button" class="btn ghost sm" id="emptyPanelImportQBtn">匯入題目 (CSV / Excel)</button>
            </div>
          </div>`;
     cpWrap.innerHTML = emptyMsg;
@@ -2626,19 +2624,19 @@ function renderDfcPanel() {
       if (["radio", "checkbox", "dropdown"].includes(cp.type) && Array.isArray(cp.options) && cp.options.length) {
         previewContentHtml = `<div style="margin-top:4px">${cp.options.map(o => `<span class="cp-opt-pill">${esc(o)}</span>`).join("")}</div>`;
       } else if (cp.type === "rating") {
-        previewContentHtml = `<div style="color:#d97706;font-size:12.5px;font-weight:600;margin-top:4px">⭐⭐⭐⭐⭐ 1~5 星滿意度評分量表</div>`;
+        previewContentHtml = `<div style="color:#d97706;font-size:12.5px;font-weight:600;margin-top:4px">1~5 星滿意度評分量表</div>`;
       } else if (cp.type === "boolean") {
-        previewContentHtml = `<div style="margin-top:4px"><span class="cp-opt-pill" style="color:#059669">👍 是 / 贊成</span><span class="cp-opt-pill" style="color:#dc2626">👎 否 / 反對</span></div>`;
+        previewContentHtml = `<div style="margin-top:4px"><span class="cp-opt-pill cp-bool-yes">是 / 贊成</span><span class="cp-opt-pill cp-bool-no">否 / 反對</span></div>`;
       } else {
-        previewContentHtml = `<div style="font-size:12px;color:var(--muted);margin-top:4px">💭 學生文字心得與簡答詳答輸入框</div>`;
+        previewContentHtml = `<div style="font-size:12px;color:var(--muted);margin-top:4px">學生文字心得與簡答詳答輸入框</div>`;
       }
 
       div.innerHTML = `
         <div class="cp-item-top">
-          <span>⏱️ <b>${formatMmSs(cp.time)}</b> (${Number(cp.time)}s) · 問題 #${originalIndex + 1}</span>
+          <span><b>${formatMmSs(cp.time)}</b> (${Number(cp.time)}s) · 問題 #${originalIndex + 1}</span>
           <div style="display:flex;gap:6px;align-items:center">
             <span class="cp-badge-type">${esc(typeMap[cp.type] || cp.type)}</span>
-            <span class="cp-req-badge ${cp.required !== false ? "required" : "optional"}">${cp.required !== false ? "🔴 必填" : "選填"}</span>
+            <span class="cp-req-badge ${cp.required !== false ? "required" : "optional"}">${cp.required !== false ? "必填" : "選填"}</span>
           </div>
         </div>
         <div style="display:flex;align-items:center;gap:6px;margin:2px 0">
@@ -2649,11 +2647,11 @@ function renderDfcPanel() {
         ${cp.desc ? `<div style="font-size:12px;color:var(--ink-secondary);line-height:1.4">${esc(cp.desc)}</div>` : ""}
         ${previewContentHtml}
         <div class="cp-card-actions">
-          <button type="button" class="btn ghost sm cp-edit-btn" title="快速編輯此題目">✏️ 編輯題目</button>
-          <button type="button" class="btn ghost sm cp-dup-btn" title="複製此題目">📑 複製</button>
-          <button type="button" class="btn ghost sm cp-up-btn" title="上移此題" ${isFirst ? "disabled" : ""}>⬆ 上移</button>
-          <button type="button" class="btn ghost sm cp-down-btn" title="下移此題" ${isLast ? "disabled" : ""}>⬇ 下移</button>
-          <button type="button" class="btn danger sm cp-del-btn" style="margin-left:auto" title="刪除此題">🗑️ 刪除</button>
+          <button type="button" class="btn ghost sm cp-edit-btn" title="快速編輯此題目">編輯題目</button>
+          <button type="button" class="btn ghost sm cp-dup-btn" title="複製此題目">複製</button>
+          <button type="button" class="btn ghost sm cp-up-btn" title="上移此題" ${isFirst ? "disabled" : ""}>↑ 上移</button>
+          <button type="button" class="btn ghost sm cp-down-btn" title="下移此題" ${isLast ? "disabled" : ""}>↓ 下移</button>
+          <button type="button" class="btn danger sm cp-del-btn" style="margin-left:auto" title="刪除此題">刪除</button>
         </div>
       `;
 
